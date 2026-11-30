@@ -369,6 +369,11 @@ html,body{transition:background-color 320ms ease}
 .feat .fi .tree{border:0;border-radius:0}
 .feat .fi img{display:block;width:100%;height:auto;transition:transform 320ms var(--ease-out)}
 .feat:hover .fi img{transform:scale(1.02)}
+.feat .fi-duo{display:grid;grid-template-columns:7fr 2fr;gap:var(--gap);border:0;background:transparent;overflow:visible;border-radius:0}
+.feat .fi-duo>img{height:100%;object-fit:cover;object-position:left top;border-radius:10px;border:1px solid var(--line)}
+.feat:hover .fi-duo>img{transform:none}
+.feat .fv{display:grid;grid-template-rows:1fr 1fr;gap:var(--gap);min-width:0}
+.feat .fv video{display:block;width:100%;height:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;background:#000}
 .go{font-weight:700;font-size:var(--t5);color:var(--acc-ink)}
 .rack.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .rack.g3 .rrow{grid-template-columns:1fr;gap:12px;align-content:start;align-items:start;padding:0 0 20px}
@@ -413,6 +418,13 @@ html,body{transition:background-color 320ms ease}
 .ai-note{font-size:var(--t5);color:var(--soft)}
 .ai-shot{margin:clamp(20px,3vw,36px) 0 0;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:var(--well)}
 .ai-shot img{display:block;width:100%;height:auto}
+.ai-top{display:grid;grid-template-columns:7fr 2fr;gap:var(--gap);margin:clamp(20px,3vw,36px) 0 0;align-items:stretch}
+.ai-top .ai-shot{margin:0}
+.ai-top .ai-shot img{height:100%;object-fit:cover;object-position:left top}
+.ai-topv{list-style:none;margin:0;padding:0;display:grid;grid-template-rows:1fr 1fr;gap:var(--gap)}
+.ai-topv li{position:relative;border-radius:var(--r);overflow:hidden;background:#000;aspect-ratio:1/1}
+.ai-topv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ai-topv span{position:absolute;left:12px;bottom:10px;font:700 12px/1 var(--face);font-variation-settings:"wdth" 125;letter-spacing:.08em;text-transform:uppercase;color:#fff;mix-blend-mode:difference}
 .ai-sec{max-width:1320px;margin-inline:auto}
 .ai-sec .h2{margin-bottom:22px;max-width:22ch}
 .ai-bar{margin:0 0 var(--gap);border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:var(--well)}
@@ -428,7 +440,7 @@ html,body{transition:background-color 320ms ease}
 .ai-end{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px;background:var(--tile);border-radius:var(--r);padding:clamp(22px,3vw,40px)}
 .ai-end .h2{margin:0;max-width:18ch}
 :lang(ko) .ai-sub,:lang(ko) .door .dd,:lang(ko) .feat .rf,:lang(ko) .facts .rf{word-break:keep-all}
-@media (max-width:860px){.ai-duo{grid-template-columns:1fr}.ai-vert{max-width:240px}.ai-vis{grid-template-columns:1fr 1fr!important}.ai-buy .btn{flex:1 1 100%}}
+@media (max-width:860px){.ai-top{grid-template-columns:1fr}.ai-topv{grid-template-rows:none;grid-template-columns:1fr 1fr}.ai-duo{grid-template-columns:1fr}.ai-vert{max-width:240px}.ai-vis{grid-template-columns:1fr 1fr!important}.ai-buy .btn{flex:1 1 100%}}
 @media (prefers-reduced-motion:reduce){.ai-word.play::after{animation:none}html,body{transition:none}}
 </style>
 <script src="/promo.js?v=2"></script>
@@ -484,7 +496,8 @@ html,body{transition:background-color 320ms ease}
       <span class="rf" data-i18n="n.ai">LUFS, true peak, spectrum and stereo for anything the computer plays, in a bar that docks to any side of the screen or of your DAW. 25 visuals move to the same sound.</span>
       <span class="rp num"><s>$29</s><b>$19</b> <span class="ai-note" data-i18n="ai.launch">launch price</span></span>
       <span class="go" data-i18n="n.aigo">See AFTERIMAGE →</span></span>
-    <span class="fi"><img src="/img/ai/mix.jpg" alt="AFTERIMAGE Mix &amp; Master screen: spectrum, levels, LUFS, loudness history, stereo scope and a card of sixteen numbers" width="2800" height="1600" loading="lazy"></span>
+    <span class="fi fi-duo"><img src="/img/ai/mix.jpg" alt="AFTERIMAGE Mix &amp; Master screen: spectrum, levels, LUFS, loudness history, stereo scope and a card of sixteen numbers" width="2800" height="1600" loading="lazy">
+      <span class="fv"><video class="av" muted loop playsinline preload="none" poster="/img/ai/v-bloom.jpg" data-src="/video/ai-bloom.mp4" width="600" height="600" aria-label="Bloom visual"></video><video class="av" muted loop playsinline preload="none" poster="/img/ai/v-wormhole.jpg" data-src="/video/ai-wormhole.mp4" width="600" height="600" aria-label="Wormhole visual"></video></span></span>
   </a>
 </section>
 
@@ -821,7 +834,13 @@ html,body{transition:background-color 320ms ease}
       <a class="btn alt press" href="https://www.instagram.com/nenaudio/" target="_blank" rel="noopener" data-i18n="ai.ig">Release news: @nenaudio</a>
     </div>
     <p class="ai-note" data-i18n="ai.trial">The first 14 days are free, with every feature.</p>
-    <figure class="ai-shot"><img src="/img/ai/mix.jpg" alt="AFTERIMAGE Mix &amp; Master screen: spectrum analyzer, level meters, short-term LUFS, loudness history, stereo scope and a card of sixteen numbers" width="2800" height="1600" fetchpriority="high"></figure>
+    <div class="ai-top">
+      <figure class="ai-shot"><img src="/img/ai/mix.jpg" alt="AFTERIMAGE Mix &amp; Master screen: spectrum analyzer, level meters, short-term LUFS, loudness history, stereo scope and a card of sixteen numbers" width="2800" height="1600" fetchpriority="high"></figure>
+      <ul class="ai-topv">
+        <li><video class="av" muted loop playsinline preload="none" poster="/img/ai/v-bloom.jpg" data-src="/video/ai-bloom.mp4" width="600" height="600" aria-label="Bloom visual"></video><span>Bloom</span></li>
+        <li><video class="av" muted loop playsinline preload="none" poster="/img/ai/v-wormhole.jpg" data-src="/video/ai-wormhole.mp4" width="600" height="600" aria-label="Wormhole visual"></video><span>Wormhole</span></li>
+      </ul>
+    </div>
   </header>
 
   <section class="sec ai-sec" aria-labelledby="ai1">
@@ -1139,6 +1158,7 @@ html,body{transition:background-color 320ms ease}
     document.documentElement.className=v==='util'?'w-util':'';
     [].slice.call(document.querySelectorAll('.links a[data-nav]')).forEach(function(a){if(a.getAttribute('data-nav')===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
     if(v==='util'){var w=document.querySelector('.ai-word');if(w){w.classList.remove('play');w.offsetWidth;w.classList.add('play')}armVis()}
+    else if(v==='home')armVis();
   }
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('a[href^="/"]');
