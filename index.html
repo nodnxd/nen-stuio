@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="NEN STUDIO makes small tools for finishing songs. AFTERIMAGE: meters and a visualizer for Mac and Windows. Max for Live devices for Ableton Live: Set Monitor, Strip Silence, Drum Slicer, Elsewhere, Elsewhen, Name Tag, and three free ones: HUB, a start window; Deliver, every version of a song in one go; Set Monitor Lite. Bundles: Space &amp; Time, Cut &amp; Slice, NEN Complete.">
+<meta name="description" content="NEN STUDIO makes small tools for finishing songs. AFTERIMAGE: meters and a visualizer for Mac and Windows. Collect &amp; Sort: one clean project per song from a Live projects folder. Max for Live devices for Ableton Live: Set Monitor, Strip Silence, Drum Slicer, Elsewhere, Elsewhen, Name Tag, and three free ones: HUB, a start window; Deliver, every version of a song in one go; Set Monitor Lite. Bundles: Space &amp; Time, Cut &amp; Slice, NEN Complete.">
 <link rel="icon" href="/favicon.png">
 <title>NEN STUDIO</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -363,9 +363,10 @@ html,body{transition:background-color 320ms ease}
 .feat{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,44px);align-items:center;background:var(--tile);border-radius:var(--r);padding:clamp(20px,3vw,40px);text-decoration:none;color:var(--ink);transition:background-color 180ms ease}
 .feat:hover{background:var(--tile-2)}
 .feat .ft{display:grid;gap:12px;align-content:center}
-.feat .fn{font-size:clamp(34px,4.4vw,64px);font-weight:900;font-variation-settings:"wdth" 125;letter-spacing:-.03em;line-height:.9;text-transform:uppercase}
+.feat .fn{margin:0;font-size:clamp(34px,4.4vw,64px);font-weight:900;font-variation-settings:"wdth" 125;letter-spacing:-.03em;line-height:.9;text-transform:uppercase}
 .feat .rf{font-size:var(--t4);max-width:44ch}
-.feat .fi{margin:0;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--well)}
+.feat .fi{margin:0;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--well);min-width:0}
+.feat .fi .tree{border:0;border-radius:0}
 .feat .fi img{display:block;width:100%;height:auto;transition:transform 320ms var(--ease-out)}
 .feat:hover .fi img{transform:scale(1.02)}
 .go{font-weight:700;font-size:var(--t5);color:var(--acc-ink)}
@@ -374,6 +375,7 @@ html,body{transition:background-color 320ms ease}
 .rack.g3 .rimg{order:-1;grid-column:auto;aspect-ratio:16/10;padding:16px}
 .rack.g3 .rl{padding:6px 20px 0}
 .rack.g3 .rt{padding:0 20px}
+.feat .tag{justify-self:start}
 .rrow.two{grid-template-columns:180px minmax(0,1fr)}
 @media (max-width:860px){.rrow.two{grid-template-columns:1fr}}
 .tag{display:inline-block;align-self:start;font-size:13px;font-weight:700;padding:3px 8px;background:var(--tile-2);color:var(--soft);border-radius:calc(var(--r)/2)}
@@ -381,7 +383,20 @@ html,body{transition:background-color 320ms ease}
 @media (max-width:860px){.doors{grid-template-columns:1fr}.door{min-height:0}.links{overflow-x:auto}}
 @media (max-width:640px){.rack.g3{grid-template-columns:1fr}}
 
-/* ---------- AFTERIMAGE (Utility world) ---------- */
+/* ---------- Collect & Sort: same warm world as the M4L devices, the folder tree is the picture ---------- */
+.tree{margin:0;background:var(--well);border:1px solid var(--line);border-radius:var(--r);padding:clamp(16px,2vw,26px);font:500 clamp(12px,1.05vw,14.5px)/1.7 ui-monospace,"SF Mono",Menlo,Consolas,monospace;color:var(--soft);overflow-x:auto;white-space:pre;tab-size:2}
+.tree b{color:var(--ink);font-weight:600}.tree i{font-style:normal;color:var(--acc-ink)}
+.feat .tree{font-size:clamp(11px,.92vw,13px);line-height:1.62}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:var(--gap);counter-reset:st}
+.steps li{counter-increment:st;display:grid;grid-template-columns:130px minmax(0,1fr);gap:18px;background:var(--tile);padding:20px 24px;border-radius:var(--r);font-size:var(--t4);line-height:1.5;color:var(--soft)}
+.steps li::before{content:counter(st);font:800 var(--t2)/1 var(--face);font-variation-settings:"wdth" 112;font-variant-numeric:tabular-nums;color:var(--acc-ink)}
+.steps b{color:var(--ink);font-weight:600}
+.cs-two{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,6fr);gap:clamp(20px,3vw,44px);align-items:start}
+.cs-two>div{min-width:0}
+@media (max-width:1000px){.cs-two{grid-template-columns:1fr}}
+@media (max-width:860px){.steps li{grid-template-columns:44px minmax(0,1fr);padding:18px}}
+
+/* ---------- AFTERIMAGE (its own cool world) ---------- */
 .ai-hero{max-width:1320px;margin-inline:auto;padding:clamp(40px,6vw,88px) 0 0;display:grid;gap:20px}
 .ai-h1{display:grid;gap:clamp(14px,2vw,26px)}
 .ai-word{position:relative;display:block;color:var(--acc-ink);width:max-content;max-width:100%;font-size:clamp(44px,10.1vw,150px);font-weight:900;font-variation-settings:"wdth" 125;letter-spacing:-.035em;line-height:.86;text-transform:uppercase}
@@ -430,15 +445,15 @@ html,body{transition:background-color 320ms ease}
 })();
 </script>
 
-<!-- NEN STUDIO: M4L (/m4l, old /plug-ins/m4l still routes) · Plug-in (/plug-in) · Utility (/utility/afterimage) · /support -->
+<!-- NEN STUDIO: M4L (/m4l, old /plug-ins/m4l still routes) · AFTERIMAGE (/afterimage) · Collect & Sort (/collect-sort) · /support -->
 <nav class="top" id="home" aria-label="Main">
   <a class="mark press" href="/" aria-label="NEN STUDIO home">
     <svg viewBox="0 0 120 40" aria-hidden="true"><text x="0" y="33" font-family="Archivo, Arial, sans-serif" font-weight="900" font-size="40" style="font-variation-settings:'wdth' 125" fill="#0c0c0b" textLength="120" lengthAdjust="spacingAndGlyphs">NEN</text></svg>
   </a>
   <div class="links">
     <a href="/m4l" data-nav="plug">M4L</a>
-    <a href="/plug-in" data-nav="plugin">Plug-in</a>
-    <a href="/utility/afterimage" data-nav="util">Utility</a>
+    <a href="/afterimage" data-nav="util">AFTERIMAGE</a>
+    <a href="/collect-sort" data-nav="cs">Collect &amp; Sort</a>
     <a class="wide-only" href="/support" data-nav="support" data-i18n="nav.support">Support</a>
     <span class="spacer"></span>
     <div class="lang" role="group" aria-label="Language">
@@ -452,21 +467,20 @@ html,body{transition:background-color 320ms ease}
 
 <div class="view" id="v-home">
 <header class="hero3">
-  <p class="eyebrow">NEN AUDIO · M4L · Plug-in · Utility</p>
+  <p class="eyebrow">NEN AUDIO · M4L · AFTERIMAGE · Collect &amp; Sort</p>
   <h1 class="h3t" data-i18n="n.h1">Small tools for people who finish songs</h1>
-  <p class="h3p" data-i18n="n.p"><b>Nine Max for Live devices</b> for Ableton Live, <b>a meter and visualizer app</b> for Mac and Windows, and a plug-in in testing. Everything runs on your computer. Nothing is uploaded.</p>
+  <p class="h3p" data-i18n="n.p"><b>Nine Max for Live devices</b> for Ableton Live. <b>AFTERIMAGE</b>, a meter and visualizer for Mac and Windows. <b>Collect &amp; Sort</b>, a Mac app that turns a messy Live projects folder into one project per song. Everything runs on your computer. Nothing is uploaded.</p>
   <div class="h3a"><span class="h3sale" id="hsale" hidden><b class="num" id="hs-p">−20%</b> <span id="hs-l">Black Friday</span> · <span id="hs-u"></span><span class="sr" id="hs-line"></span></span></div>
   <div class="doors">
     <a class="door" href="/m4l"><span class="dk">M4L</span><span><b data-i18n="d.m4l">9 devices</b><span class="dd" data-i18n="d.m4ld">Six to buy, three free. For Ableton Live 12 with Max for Live.</span></span></a>
-    <a class="door w-plug" href="/plug-in"><span class="dk">Plug-in</span><span><b data-i18n="d.plug">1 in testing</b><span class="dd" data-i18n="d.plugd">AFTERIMAGE Send, VST3 and AU. Not out yet.</span></span></a>
-    <a class="door w-util" href="/utility/afterimage"><span class="dk">Utility</span><span><b>AFTERIMAGE</b><span class="dd" data-i18n="d.utild">Meters and a visualizer for Mac and Windows. $19 at launch.</span></span></a>
+    <a class="door w-util" href="/afterimage"><span class="dk">AFTERIMAGE</span><span><b data-i18n="d.aib">Meter and visualizer</b><span class="dd" data-i18n="d.aid">Meters and a visualizer for Mac and Windows. $19 at launch.</span></span></a>
+    <a class="door" href="/collect-sort"><span class="dk">Collect &amp; Sort</span><span><b data-i18n="d.csb">One project per song</b><span class="dd" data-i18n="d.csd">A Mac app for your Live projects folder. Ableton Live 12. Out soon.</span></span></a>
   </div>
 </header>
 
 <section class="sec hsec" aria-labelledby="hu-h">
-  <div class="shead"><h2 class="h2" id="hu-h">Utility</h2></div>
-  <a class="feat w-util" href="/utility/afterimage">
-    <span class="ft"><span class="rl">METER · VISUALIZER</span><span class="fn">AFTERIMAGE</span>
+  <a class="feat w-util" href="/afterimage">
+    <span class="ft"><span class="rl">METER · VISUALIZER · MAC · WINDOWS</span><h2 class="fn" id="hu-h">AFTERIMAGE</h2>
       <span class="rf" data-i18n="n.ai">LUFS, true peak, spectrum and stereo for anything the computer plays, in a bar that docks to any side of the screen or of your DAW. 25 visuals move to the same sound.</span>
       <span class="rp num"><s>$29</s><b>$19</b> <span class="ai-note" data-i18n="ai.launch">launch price</span></span>
       <span class="go" data-i18n="n.aigo">See AFTERIMAGE →</span></span>
@@ -505,10 +519,23 @@ html,body{transition:background-color 320ms ease}
 </section>
 
 <section class="sec hsec" aria-labelledby="hp-h">
-  <div class="shead"><h2 class="h2" id="hp-h">Plug-in</h2></div>
-  <ul class="rack w-plug">
-    <li><a class="rrow two" href="/plug-in"><span class="rl">SEND · VST3 · AU</span><span class="rt"><b class="rn">AFTERIMAGE Send</b><span class="rf" data-i18n="n.send">Passes a DAW track through untouched and sends it to AFTERIMAGE, so the meters read that track and nothing else. A and B slots for master and reference.</span><span class="tag" data-i18n="n.test">In testing</span></span></a></li>
-  </ul>
+  <a class="feat" href="/collect-sort">
+    <span class="ft"><span class="rl">LIVE PROJECTS · MAC APP</span><h2 class="fn" id="hp-h">Collect &amp; Sort</h2>
+      <span class="rf" data-i18n="n.cs">Reads every .als in a folder, groups the sets into songs, keeps the latest, first and pre-bounce versions, and collects every sample into a new project per song. Originals are only read.</span>
+      <span class="tag" data-i18n="cs.soon">Out soon on Gumroad</span>
+      <span class="go" data-i18n="n.csgo">See Collect &amp; Sort →</span></span>
+    <span class="fi"><pre class="tree" data-i18n="cs.trees" aria-label="Folder structure Collect &amp; Sort writes"><b>FIXED/</b>
+  <b>001. Daisy Project/</b>
+    <i>01 LATEST - chu _ 3.als</i>
+    <i>00 FIRST - Daisy.als</i>
+    <i>02 PRE-BOUNCE - Daisy _ 3.als</i>
+    <b>Versions/</b>            other saved versions
+    <b>Backup/</b>              Live auto-backups
+    <b>Samples/Project/</b>     samples that were inside the project
+    <b>Samples/Collected/</b>   samples from Splice, Downloads, other drives…
+    <b>Melodyne/Transfers/</b>  Melodyne transfer audio
+    <b>Others/</b>              files the sets don't use (unused takes → Others/Unused Samples/)</pre></span>
+  </a>
 </section>
 
 <section class="sec hsec" aria-labelledby="hn-h">
@@ -713,24 +740,78 @@ html,body{transition:background-color 320ms ease}
   </section>
 
   </div>
-  <div class="view" id="v-plugin" hidden>
-  <section class="sec" aria-labelledby="pl-h">
-    <div class="band bg-pads" style="margin-bottom:var(--gap)">
-      <h2 class="h2" id="pl-h"><span class="soft"><a class="crumb" href="/">NEN STUDIO</a> › Plug-in</span><span data-i18n="pl.h">One plug-in, in testing.</span></h2>
+  <div class="view" id="v-cs" hidden>
+  <header class="hero3">
+    <p class="eyebrow"><a class="crumb" href="/">NEN AUDIO</a> · Ableton Live 12 · macOS 13+</p>
+    <h1 class="h3t" style="max-width:20ch" data-i18n="cs.h1">Collect &amp; Sort: turns a messy Live projects folder into one clean project per song</h1>
+    <p class="h3p" data-i18n="cs.p">It reads every <b>.als</b> in a folder, groups the sets into <b>songs</b>, picks the <b>latest</b>, <b>first</b> and <b>pre-bounce</b> versions, and builds a new project per song with <b>every sample collected</b> and paths rewritten. Melodyne (non-ARA) transfer audio is collected too. Your originals are only read. Nothing is uploaded.</p>
+    <div class="h3a">
+      <span class="btn wait" data-i18n="cs.soon">Out soon on Gumroad</span>
+      <a class="btn alt press" href="https://www.instagram.com/nenaudio/" target="_blank" rel="noopener" data-i18n="ai.ig">Release news: @nenaudio</a>
     </div>
+    <p class="ai-note" data-i18n="cs.note">Activates with the licence key from your Gumroad receipt. There is no trial.</p>
+  </header>
+
+  <section class="sec hsec" aria-labelledby="cs0">
+    <div class="cs-two">
+      <div><h2 class="h2" id="cs0" style="margin-bottom:22px" data-i18n="cs.t0">What you get</h2>
+        <pre class="tree" data-i18n="cs.tree"><b>FIXED/</b>
+  <b>001. Daisy Project/</b>
+    <i>01 LATEST - chu _ 3.als</i>
+    <i>00 FIRST - Daisy.als</i>
+    <i>02 PRE-BOUNCE - Daisy _ 3.als</i>
+    <b>Versions/</b>            other saved versions
+    <b>Backup/</b>              Live auto-backups
+    <b>Samples/Project/</b>     samples that were inside the project
+    <b>Samples/Collected/</b>   samples from Splice, Downloads, other drives…
+    <b>Melodyne/Transfers/</b>  Melodyne transfer audio
+    <b>Others/</b>              files the sets don't use (unused takes → Others/Unused Samples/)
+  <b>_Others/</b>               loose files, folders without sets, mixed folders
+  <b>_Collect &amp; Sort Report.csv</b>
+  <b>_Missing Files.txt</b></pre></div>
+      <div><h2 class="h2" id="cs1" style="margin-bottom:22px" data-i18n="cs.t1">Steps</h2>
+        <ol class="steps">
+      <li><span data-i18n="cs.s0"><b>Source</b>: choose or drop your projects folder (⌘O).</span></li>
+      <li><span data-i18n="cs.s1"><b>Analyze</b> (⌘R). Read-only. The list shows every song, how many sets and backups it has, and the space it needs.</span></li>
+      <li><span data-i18n="cs.s2">Check names. Click a name to edit it. Edited names are kept when numbering changes.</span></li>
+      <li><span data-i18n="cs.s3">Pick options. Space is recalculated automatically.</span></li>
+      <li><span data-i18n="cs.s4"><b>Organize</b> (⌘↩). Progress, finished songs and time left are shown. You can stop at any time; the next run skips finished songs.</span></li>
+        </ol></div>
+    </div>
+  </section>
+
+  <section class="sec hsec" aria-labelledby="cs2">
+    <h2 class="h2" id="cs2" data-i18n="cs.t2">Options</h2>
     <ul class="facts">
-      <li><span class="rl">SEND</span><span class="rt"><b data-i18n="pl.1t">AFTERIMAGE Send</b><span class="rf" data-i18n="pl.1n">A VST3 and AU plug-in. The track passes through untouched and a copy goes to the AFTERIMAGE app on the same computer.</span></span></li>
-      <li><span class="rl">A · B</span><span class="rt"><b data-i18n="pl.2t">Two slots: master and reference</b><span class="rf" data-i18n="pl.2n">Put one on the master and one on a reference track, then switch between them in the app.</span></span></li>
-      <li><span class="rl">LINK</span><span class="rt"><b data-i18n="pl.3t">A light shows the connection</b><span class="rf" data-i18n="pl.3n">Orange when it is sending, grey while it waits for the app, red when two plug-ins use the same slot.</span></span></li>
-      <li><span class="rl">STATUS</span><span class="rt"><b data-i18n="pl.4t">Not out yet</b><span class="rf" data-i18n="pl.4n">It builds for Mac as VST3 and AU and passes Apple&rsquo;s AU validation. Testing in real DAWs comes next, then Windows.</span></span></li>
+      <li><span class="rl">NUMBERING</span><span class="rt"><b data-i18n="cs.o0t">1, 2, 3… in order</b><span class="rf" data-i18n="cs.o0d">Order by first created, existing folder number, or last worked on.</span></span></li>
+      <li><span class="rl">UNTITLED</span><span class="rt"><b data-i18n="cs.o1t">Unnamed → untitled 01, 02…</b><span class="rf" data-i18n="cs.o1d">Folders like “Untitled Project”, “100.” or “11” get a numbered name, unless the set itself has a real name.</span></span></li>
+      <li><span class="rl">SAVE MODE</span><span class="rt"><b data-i18n="cs.o2t">New copy or Hard link</b><span class="rf" data-i18n="cs.o2d">New copy duplicates every file. Hard link uses no extra space for files on the same drive; originals are never modified. Files from other drives are always copied.</span></span></li>
+      <li><span class="rl">PRE-BOUNCE</span><span class="rt"><b data-i18n="cs.o3t">Version before the bounce</b><span class="rf" data-i18n="cs.o3d">If the latest set uses audio from Samples/Processed/Bounce, the most recent version without that bounce is added, searching saved sets first, then Live's Backup folder. Freeze is not treated as a bounce.</span></span></li>
+      <li><span class="rl">VERSIONS / BACKUP</span><span class="rt"><b data-i18n="cs.o4t">Everything else is kept</b><span class="rf" data-i18n="cs.o4d">Other saved versions go to Versions/, Live auto-backups to Backup/. They share the same Samples folder, so nothing is copied twice.</span></span></li>
+      <li><span class="rl">MELODYNE</span><span class="rt"><b data-i18n="cs.o5t">Transfer audio</b><span class="rf" data-i18n="cs.o5d">Melodyne's own data still points to its Transfers folder (usually ~/Music/Celemony/Transfers). The copy inside the project is a backup of that audio. Keep the original Transfers folder: the set reads from it.</span></span></li>
     </ul>
-    <p class="hubx"><span data-i18n="pl.x">It needs the AFTERIMAGE app to do anything.</span> <a href="/utility/afterimage" data-i18n="n.aigo">See AFTERIMAGE →</a></p>
+  </section>
+
+  <section class="sec hsec" aria-labelledby="cs4">
+    <h2 class="h2" id="cs4" data-i18n="cs.t4">Space and safety</h2>
+    <ul class="facts">
+      <li><span class="rl">SPACE</span><span class="rt"><b data-i18n="cs.f0t">Space needed is calculated right after Analyze: copy, hard link and free space.</b><span class="rf" data-i18n="cs.f0d">If it doesn't fit you are warned before starting.</span></span></li>
+      <li><span class="rl">LIMIT</span><span class="rt"><b data-i18n="cs.f1t">It stops before free space drops under the limit in Settings (⌘,, default 15 GB) and resumes from there.</b></span></li>
+      <li><span class="rl">MISSING</span><span class="rt"><b data-i18n="cs.f2t">Files that could not be found are listed in _Missing Files.txt.</b><span class="rf" data-i18n="cs.f2d">Their references are left unchanged in the set, so Live shows them as missing exactly as before.</span></span></li>
+      <li><span class="rl">DAMAGED</span><span class="rt"><b data-i18n="cs.f3t">A set that cannot be read (damaged or cut off) is never rewritten.</b><span class="rf" data-i18n="cs.f3d">It is copied as-is to Others/_Others and listed in _Missing Files.txt.</span></span></li>
+      <li><span class="rl">SAME NAME</span><span class="rt"><b data-i18n="cs.f4t">If two Live projects of the same song have different samples with the same name, each keeps its own file: the second goes to Samples/Collected/.</b></span></li>
+      <li><span class="rl">LIBRARY</span><span class="rt"><b data-i18n="cs.f5t">Ableton's Core Library and device presets stay where they are.</b></span></li>
+      <li><span class="rl">REAL COPIES</span><span class="rt"><b data-i18n="cs.realt">Tools → <b>Make real copies</b> replaces hard links in the output with real files.</b><span class="rf" data-i18n="cs.reald">Paths stay the same, so every set opens exactly as before.</span></span></li>
+      <li><span class="rl">GROUPS</span><span class="rt"><b data-i18n="cs.groupst">Sets inside one top-level folder are grouped into songs by shared samples, clip and track names, tempo and file name.</b><span class="rf" data-i18n="cs.groupsd">Different songs in the same folder are split and marked <b>split</b> in the list.</span></span></li>
+      <li><span class="rl">LEAVE IN PLACE</span><span class="rt"><b data-i18n="cs.leavet">After analysis the app lists folders that many sets share, such as a drum kit folder or Splice.</b><span class="rf" data-i18n="cs.leaved">Check one and its files are not copied: the sets keep pointing at them where they are. This saves space. If you later move or delete that folder, those sets lose the samples. Your choice is remembered for next time. If there are too many folders, turn on “Leave every sample outside the source folder”: only files inside the folder you organize are copied. Files inside that folder are always copied, so the result survives if you later delete the originals there. Under “…but still bring these into the project” you can make exceptions by file type: for example leave audio in your sample folders but still copy video files (video is on by default).</span></span></li>
+      <li><span class="rl">LICENCE</span><span class="rt"><b data-i18n="cs.lict">On first launch the app asks for the license key from your Gumroad receipt.</b><span class="rf" data-i18n="cs.licd">Activation sends only the key to Gumroad, once; after that the app works offline. One key covers up to 5 activations (your Macs and reinstalls). Remove it from a Mac in Settings › License.</span></span></li>
+    </ul>
   </section>
   </div>
 
   <div class="view" id="v-util" hidden>
   <header class="ai-hero">
-    <p class="eyebrow"><a class="crumb" href="/">NEN AUDIO</a> · Utility · macOS · Windows</p>
+    <p class="eyebrow"><a class="crumb" href="/">NEN AUDIO</a> · macOS · Windows</p>
     <h1 class="ai-h1"><span class="ai-word" data-t="AFTERIMAGE">AFTERIMAGE</span><span class="ai-sub" data-i18n="ai.sub">Meters and a visualizer for everything your computer plays</span></h1>
     <p class="h3p" data-i18n="ai.p">A bar of meters that reads <b>LUFS, true peak, spectrum and stereo</b> from Live, any DAW, Spotify, Apple Music or a browser. It docks to <b>any side of the screen or of your DAW window</b>, and 25 visuals move to the same sound.</p>
     <div class="ai-buy">
@@ -774,9 +855,9 @@ html,body{transition:background-color 320ms ease}
   <section class="sec ai-sec" aria-labelledby="ai3">
     <h2 class="h2" id="ai3" data-i18n="ai.h3">A visualizer on the same sound</h2>
     <ul class="ai-vis" style="--n:3">
-      <li><video class="av" muted loop playsinline preload="none" poster="/img/ai/v-eclipse.jpg" data-src="/video/ai-eclipse.mp4" width="720" height="720" aria-label="Eclipse visual"></video><span>Eclipse</span></li>
-      <li><video class="av" muted loop playsinline preload="none" poster="/img/ai/v-seahorse.jpg" data-src="/video/ai-seahorse.mp4" width="720" height="720" aria-label="Seahorse visual"></video><span>Seahorse</span></li>
-      <li><video class="av" muted loop playsinline preload="none" poster="/img/ai/v-chladni.jpg" data-src="/video/ai-chladni.mp4" width="720" height="720" aria-label="Chladni visual"></video><span>Chladni</span></li>
+      <li><video class="av" muted loop playsinline preload="none" poster="/img/ai/v-eclipse.jpg" data-src="/video/ai-eclipse.mp4" width="600" height="600" aria-label="Eclipse visual"></video><span>Eclipse</span></li>
+      <li><video class="av" muted loop playsinline preload="none" poster="/img/ai/v-seahorse.jpg" data-src="/video/ai-seahorse.mp4" width="600" height="600" aria-label="Seahorse visual"></video><span>Seahorse</span></li>
+      <li><video class="av" muted loop playsinline preload="none" poster="/img/ai/v-chladni.jpg" data-src="/video/ai-chladni.mp4" width="600" height="600" aria-label="Chladni visual"></video><span>Chladni</span></li>
     </ul>
     <ul class="facts">
       <li><span class="rl">VISUALS</span><span class="rt"><b data-i18n="ai.3at">25 visuals, 10 colour styles</b><span class="rf" data-i18n="ai.3an">Click for the next visual, scroll for the next colour style.</span></span></li>
@@ -784,6 +865,17 @@ html,body{transition:background-color 320ms ease}
       <li><span class="rl">DESKTOP</span><span class="rt"><b data-i18n="ai.3ct">Runs behind your windows</b><span class="rf" data-i18n="ai.3cn">Desktop mode draws under your icons at 30 frames a second, and 10 when the music stops.</span></span></li>
       <li><span class="rl">REC</span><span class="rt"><b data-i18n="ai.3dt">Records to MP4</b><span class="rf" data-i18n="ai.3dn">The window and the computer&rsquo;s sound, saved to Movies/AFTERIMAGE.</span></span></li>
     </ul>
+  </section>
+
+  <section class="sec ai-sec" id="send" aria-labelledby="ai6">
+    <h2 class="h2" id="ai6" data-i18n="ai.h6">Send one track straight to the meters</h2>
+    <ul class="facts">
+      <li><span class="rl">SEND</span><span class="rt"><b data-i18n="pl.1t">AFTERIMAGE Send</b><span class="rf" data-i18n="pl.1n">A VST3 and AU plug-in. The track passes through untouched and a copy goes to the AFTERIMAGE app on the same computer.</span></span></li>
+      <li><span class="rl">A · B</span><span class="rt"><b data-i18n="pl.2t">Two slots: master and reference</b><span class="rf" data-i18n="pl.2n">Put one on the master and one on a reference track, then switch between them in the app.</span></span></li>
+      <li><span class="rl">LINK</span><span class="rt"><b data-i18n="pl.3t">A light shows the connection</b><span class="rf" data-i18n="pl.3n">Orange when it is sending, grey while it waits for the app, red when two plug-ins use the same slot.</span></span></li>
+      <li><span class="rl">STATUS</span><span class="rt"><b data-i18n="pl.4t">Not out yet</b><span class="rf" data-i18n="pl.4n">It builds for Mac as VST3 and AU and passes Apple&rsquo;s AU validation. Testing in real DAWs comes next, then Windows.</span></span></li>
+    </ul>
+    <p class="hubx" data-i18n="ai.6x">AFTERIMAGE Send is in testing and not out yet.</p>
   </section>
 
   <section class="sec ai-sec" aria-labelledby="ai4">
@@ -843,8 +935,8 @@ html,body{transition:background-color 320ms ease}
     <ul>
       <li><a href="/">NEN STUDIO</a></li>
       <li><a href="/m4l">M4L</a></li>
-      <li><a href="/plug-in">Plug-in</a></li>
-      <li><a href="/utility/afterimage">Utility · AFTERIMAGE</a></li>
+      <li><a href="/afterimage">AFTERIMAGE</a></li>
+      <li><a href="/collect-sort">Collect &amp; Sort</a></li>
       <li><a href="/m4l/set-monitor">Set Monitor</a></li>
       <li><a href="/m4l/strip-silence">Strip Silence</a></li>
       <li><a href="/m4l/drum-slicer">Drum Slicer</a></li>
@@ -898,7 +990,8 @@ html,body{transition:background-color 320ms ease}
       'board.say':'Set Monitor로 본 실제 세션: 트랙 32개, 세트 레이턴시 <b>164.90 ms</b>. 트랙을 열면 무엇이 걸려 있는지 보여요.','board.note':'위 카드에 나온 세션의 트랙 이름과 수치. 열: 페이더, 팬, 피크, 레이턴시.',
       'close.h':'가까이서.','cl.1b':'3번 컷, 1.3초','cl.1s':'리드 보컬에 Strip Silence','cl.2b':'느린 플러그인 찾기','cl.2s':'Set Monitor가 범인을 짚어요','cl.3b':'소리로 이름 붙이기','cl.3s':'Drum Slicer가 만든 킷','cl.4b':'마지막 실행 취소','cl.4s':'모든 클립 복구','cl.5b':'입력하고 Return','cl.5s':'플러그인 추가','cl.6b':'리롤','cl.6s':'같은 히트, 새 패턴','cl.7b':'더하면 원래 루프','cl.7s':'Kick, Kick+Crash, Kick+Hat',
       'faq.h':'자주 묻는 질문','f.say':'Live에서 곡을 끝내는 사람을 위한 작은 도구.','f.city':'서울','f.help':'문의: Gumroad 영수증에 회신해 주세요.','f.go':'디바이스 받기','lb.close':'닫기',
-      'n.h1':"곡을 끝내는 사람을 위한 작은 도구",'n.p':"Ableton Live용 <b>Max for Live 디바이스 9개<\/b>, Mac·Windows용 <b>미터 겸 비주얼라이저 앱<\/b>, 그리고 시험 중인 플러그인 하나. 전부 내 컴퓨터에서 돌아가요. 아무것도 업로드하지 않아요.",'d.m4l':"디바이스 9개",'d.m4ld':"유료 6개, 무료 3개. Max for Live가 있는 Ableton Live 12용.",'d.plug':"1개 시험 중",'d.plugd':"AFTERIMAGE Send, VST3·AU. 아직 출시 전이에요.",'d.utild':"Mac·Windows용 미터와 비주얼라이저. 출시가 $19.",'n.ai':"컴퓨터에서 나는 모든 소리의 LUFS, 트루 피크, 스펙트럼, 스테레오를 보여주는 바. 화면이나 DAW 창의 어느 쪽에든 붙어요. 같은 소리에 비주얼 25종이 움직여요.",'n.aigo':"AFTERIMAGE 보기 →",'n.all':"디바이스 9개 전체 →",'n.h2w':"M4L 디바이스 9개는 쓰는 법이 같아요",'n.send':"DAW 트랙 소리를 그대로 통과시키면서 AFTERIMAGE로 보내요. 미터가 그 트랙만 읽어요. 마스터와 레퍼런스용 A·B 칸.",'n.test':"시험 중",'pl.h':"플러그인 하나, 시험 중.",'pl.1n':"VST3·AU 플러그인이에요. 트랙 소리는 그대로 지나가고, 복사본이 같은 컴퓨터의 AFTERIMAGE 앱으로 가요.",'pl.2t':"칸 두 개: 마스터와 레퍼런스",'pl.2n':"마스터에 하나, 레퍼런스 트랙에 하나 걸고 앱에서 바꿔 가며 봐요.",'pl.3t':"연결 상태를 불빛으로",'pl.3n':"보내는 중이면 주황, 앱을 기다리면 회색, 같은 칸을 둘이 쓰면 빨강.",'pl.4t':"아직 출시 전",'pl.4n':"Mac용 VST3·AU로 빌드되고 Apple의 AU 검사를 통과했어요. 다음은 실제 DAW 시험, 그다음이 Windows예요.",'pl.x':"AFTERIMAGE 앱이 있어야 쓸 수 있어요.",'ai.sub':"컴퓨터에서 나는 모든 소리를 위한 미터와 비주얼라이저",'ai.p':"Live, 다른 DAW, 스포티파이, 애플 뮤직, 브라우저 소리의 <b>LUFS, 트루 피크, 스펙트럼, 스테레오<\/b>를 읽는 미터 바예요. <b>화면이나 DAW 창의 어느 쪽에든<\/b> 붙고, 같은 소리에 비주얼 25종이 움직여요.",'ai.launch':"출시가",'ai.buy':"Gumroad에서 구매",'ai.soon':"Gumroad 출시 준비 중",'ai.ig':"출시 소식: @nenaudio",'ai.trial':"처음 14일은 모든 기능을 무료로 써요.",'ai.m4l':"M4L 디바이스 보기 →",'ai.h1':"들리는 소리를 그대로 읽어요",'ai.1at':"모멘터리, 숏텀, 인티그레이티드",'ai.1an':"트루 피크와 라우드니스 레인지도 같이. 미터를 Option+클릭하면 인티그레이티드를 처음부터 재요.",'ai.1bt':"카드 한 장에 숫자 16개",'ai.1bn':"트루 피크, 샘플 피크, PLR, PSR, 크레스트, RMS, 밸런스, 코릴레이션, 폭, 모노 합, 오버 횟수, 측정 시간.",'ai.1ct':"피크 선이 있는 분석기",'ai.1cn':"가장 큰 지점을 dB, Hz, 음 이름으로 적어 줘요.",'ai.1dt':"스코프, 코릴레이션, 대역별 폭",'ai.1dn':"저·중·고역 폭은 %로, 사이드 레벨은 dB로.",'ai.1et':"라우드니스를 시간 축 선으로",'ai.1en':"숏텀 LUFS를 목표선과 함께 그려요.",'ai.1ft':"컴퓨터가 내는 모든 소리",'ai.1fn':"시스템 소리, 또는 마이크를 포함한 아무 입력. 소리는 컴퓨터 밖으로 나가지 않아요.",'ai.h2':"작업하는 자리에 붙어요",'ai.2at':"위, 아래, 왼쪽, 오른쪽, 떠 있는 창",'ai.2an':"왼쪽·오른쪽은 미터를 세로로 쌓고, 위·아래는 가로로 늘어놓아요.",'ai.2bt':"DAW 창의 어느 쪽에든 붙어요",'ai.2bn':"바가 창을 따라다녀요. DAW를 전체 화면으로 바꾸면 덮지 않고 떠 있는 창이 돼요.",'ai.2ct':"믹스 확인용 한 화면",'ai.2cn':"맨 윗줄에서 미터를 켜고 끄고, 끌어서 배치하거나 Auto layout을 눌러요.",'ai.2dt':"설정은 미터 바로 옆에",'ai.2dn':"미터를 오른쪽 클릭하면 그 미터의 카드가 자리가 있는 쪽으로 열려요.",'ai.2et':"시계 옆에 LUFS",'ai.2en':"메뉴 막대에 숏텀 LUFS 숫자나 작은 레벨 미터를 띄워요.",'ai.2ft':"항상 위에, 잠금, 투명도 20~100%",'ai.2fn':"T는 모든 앱 위에 두기, L은 자리 고정, 슬라이더는 비치는 정도.",'ai.h3':"같은 소리로 움직이는 비주얼라이저",'ai.3at':"비주얼 25종, 색 스타일 10종",'ai.3an':"클릭하면 다음 비주얼, 스크롤하면 다음 색 스타일.",'ai.3bt':"재생 중인 곡의 커버를 가져와요",'ai.3bn':"스포티파이, 애플 뮤직, 브라우저의 유튜브 뮤직을 틀면 커버가 이미지가 되고 색도 따라가요.",'ai.3ct':"창들 뒤에서 돌아가요",'ai.3cn':"바탕화면 모드는 아이콘 아래에 초당 30장, 음악이 멈추면 10장으로 그려요.",'ai.3dt':"MP4로 녹화",'ai.3dn':"창 화면과 컴퓨터 소리를 동영상/AFTERIMAGE 폴더에 저장해요.",'ai.h4':"라이선스와 체험",'ai.4at':"14일, 모든 기능",'ai.4an':"계정이 필요 없어요. 앱을 처음 연 날부터 체험이 시작돼요.",'ai.4bt':"Gumroad 영수증의 키 하나",'ai.4bn':"한 번만 붙여 넣으면 돼요. Gumroad에서 확인한 뒤에는 오프라인으로 써요.",'ai.4ct':"30일마다 조용히 재확인",'ai.4cn':"인터넷이 없으면 14일을 더 쓰고, 그 뒤에 한 번 연결해 달라고 해요.",'ai.4dt':"보내는 건 상품 ID와 키뿐",'ai.4dn':"사용자 정보도, 소리도 보내지 않아요.",'ai.4et':"키 하나로 내 컴퓨터들에서",'ai.4en':"옮기려면 쓰던 컴퓨터의 라이선스 창에서 먼저 해제해요.",'ai.4ft':"새 버전 확인은 한 번",'ai.4fn':"새 버전이 있으면 노란 띠가 떠요. 사용자 정보는 보내지 않아요.",'ai.h5':"필요한 것",'ai.5at':"Apple 실리콘 Mac의 macOS",'ai.5an':"macOS가 화면 및 시스템 오디오 녹음 권한을 한 번 물어요. 소리만 쓰고, REC를 누르지 않으면 아무것도 녹화하지 않아요.",'ai.5bt':"Windows 64비트",'ai.5bn':"PC 소리를 바로 받아요. 권한 단계가 없어요.",'ai.5ct':"압축을 풀고 응용 프로그램으로",'ai.5cn':"Mac에서 처음 열 때는 앱을 오른쪽 클릭하고 열기를 골라요.",'ai.5dt':"영어, 한국어, 일본어",'ai.5dn':"앱은 시스템 언어를 따르고, 설정에서 고를 수도 있어요. 매뉴얼도 세 언어로 들어 있어요."
+      'n.h1':"곡을 끝내는 사람을 위한 작은 도구",'d.m4l':"디바이스 9개",'d.m4ld':"유료 6개, 무료 3개. Max for Live가 있는 Ableton Live 12용.",'n.ai':"컴퓨터에서 나는 모든 소리의 LUFS, 트루 피크, 스펙트럼, 스테레오를 보여주는 바. 화면이나 DAW 창의 어느 쪽에든 붙어요. 같은 소리에 비주얼 25종이 움직여요.",'n.aigo':"AFTERIMAGE 보기 →",'n.all':"디바이스 9개 전체 →",'n.h2w':"M4L 디바이스 9개는 쓰는 법이 같아요",'pl.1n':"VST3·AU 플러그인이에요. 트랙 소리는 그대로 지나가고, 복사본이 같은 컴퓨터의 AFTERIMAGE 앱으로 가요.",'pl.2t':"칸 두 개: 마스터와 레퍼런스",'pl.2n':"마스터에 하나, 레퍼런스 트랙에 하나 걸고 앱에서 바꿔 가며 봐요.",'pl.3t':"연결 상태를 불빛으로",'pl.3n':"보내는 중이면 주황, 앱을 기다리면 회색, 같은 칸을 둘이 쓰면 빨강.",'pl.4t':"아직 출시 전",'pl.4n':"Mac용 VST3·AU로 빌드되고 Apple의 AU 검사를 통과했어요. 다음은 실제 DAW 시험, 그다음이 Windows예요.",'ai.sub':"컴퓨터에서 나는 모든 소리를 위한 미터와 비주얼라이저",'ai.p':"Live, 다른 DAW, 스포티파이, 애플 뮤직, 브라우저 소리의 <b>LUFS, 트루 피크, 스펙트럼, 스테레오<\/b>를 읽는 미터 바예요. <b>화면이나 DAW 창의 어느 쪽에든<\/b> 붙고, 같은 소리에 비주얼 25종이 움직여요.",'ai.launch':"출시가",'ai.buy':"Gumroad에서 구매",'ai.soon':"Gumroad 출시 준비 중",'ai.ig':"출시 소식: @nenaudio",'ai.trial':"처음 14일은 모든 기능을 무료로 써요.",'ai.m4l':"M4L 디바이스 보기 →",'ai.h1':"들리는 소리를 그대로 읽어요",'ai.1at':"모멘터리, 숏텀, 인티그레이티드",'ai.1an':"트루 피크와 라우드니스 레인지도 같이. 미터를 Option+클릭하면 인티그레이티드를 처음부터 재요.",'ai.1bt':"카드 한 장에 숫자 16개",'ai.1bn':"트루 피크, 샘플 피크, PLR, PSR, 크레스트, RMS, 밸런스, 코릴레이션, 폭, 모노 합, 오버 횟수, 측정 시간.",'ai.1ct':"피크 선이 있는 분석기",'ai.1cn':"가장 큰 지점을 dB, Hz, 음 이름으로 적어 줘요.",'ai.1dt':"스코프, 코릴레이션, 대역별 폭",'ai.1dn':"저·중·고역 폭은 %로, 사이드 레벨은 dB로.",'ai.1et':"라우드니스를 시간 축 선으로",'ai.1en':"숏텀 LUFS를 목표선과 함께 그려요.",'ai.1ft':"컴퓨터가 내는 모든 소리",'ai.1fn':"시스템 소리, 또는 마이크를 포함한 아무 입력. 소리는 컴퓨터 밖으로 나가지 않아요.",'ai.h2':"작업하는 자리에 붙어요",'ai.2at':"위, 아래, 왼쪽, 오른쪽, 떠 있는 창",'ai.2an':"왼쪽·오른쪽은 미터를 세로로 쌓고, 위·아래는 가로로 늘어놓아요.",'ai.2bt':"DAW 창의 어느 쪽에든 붙어요",'ai.2bn':"바가 창을 따라다녀요. DAW를 전체 화면으로 바꾸면 덮지 않고 떠 있는 창이 돼요.",'ai.2ct':"믹스 확인용 한 화면",'ai.2cn':"맨 윗줄에서 미터를 켜고 끄고, 끌어서 배치하거나 Auto layout을 눌러요.",'ai.2dt':"설정은 미터 바로 옆에",'ai.2dn':"미터를 오른쪽 클릭하면 그 미터의 카드가 자리가 있는 쪽으로 열려요.",'ai.2et':"시계 옆에 LUFS",'ai.2en':"메뉴 막대에 숏텀 LUFS 숫자나 작은 레벨 미터를 띄워요.",'ai.2ft':"항상 위에, 잠금, 투명도 20~100%",'ai.2fn':"T는 모든 앱 위에 두기, L은 자리 고정, 슬라이더는 비치는 정도.",'ai.h3':"같은 소리로 움직이는 비주얼라이저",'ai.3at':"비주얼 25종, 색 스타일 10종",'ai.3an':"클릭하면 다음 비주얼, 스크롤하면 다음 색 스타일.",'ai.3bt':"재생 중인 곡의 커버를 가져와요",'ai.3bn':"스포티파이, 애플 뮤직, 브라우저의 유튜브 뮤직을 틀면 커버가 이미지가 되고 색도 따라가요.",'ai.3ct':"창들 뒤에서 돌아가요",'ai.3cn':"바탕화면 모드는 아이콘 아래에 초당 30장, 음악이 멈추면 10장으로 그려요.",'ai.3dt':"MP4로 녹화",'ai.3dn':"창 화면과 컴퓨터 소리를 동영상/AFTERIMAGE 폴더에 저장해요.",'ai.h4':"라이선스와 체험",'ai.4at':"14일, 모든 기능",'ai.4an':"계정이 필요 없어요. 앱을 처음 연 날부터 체험이 시작돼요.",'ai.4bt':"Gumroad 영수증의 키 하나",'ai.4bn':"한 번만 붙여 넣으면 돼요. Gumroad에서 확인한 뒤에는 오프라인으로 써요.",'ai.4ct':"30일마다 조용히 재확인",'ai.4cn':"인터넷이 없으면 14일을 더 쓰고, 그 뒤에 한 번 연결해 달라고 해요.",'ai.4dt':"보내는 건 상품 ID와 키뿐",'ai.4dn':"사용자 정보도, 소리도 보내지 않아요.",'ai.4et':"키 하나로 내 컴퓨터들에서",'ai.4en':"옮기려면 쓰던 컴퓨터의 라이선스 창에서 먼저 해제해요.",'ai.4ft':"새 버전 확인은 한 번",'ai.4fn':"새 버전이 있으면 노란 띠가 떠요. 사용자 정보는 보내지 않아요.",'ai.h5':"필요한 것",'ai.5at':"Apple 실리콘 Mac의 macOS",'ai.5an':"macOS가 화면 및 시스템 오디오 녹음 권한을 한 번 물어요. 소리만 쓰고, REC를 누르지 않으면 아무것도 녹화하지 않아요.",'ai.5bt':"Windows 64비트",'ai.5bn':"PC 소리를 바로 받아요. 권한 단계가 없어요.",'ai.5ct':"압축을 풀고 응용 프로그램으로",'ai.5cn':"Mac에서 처음 열 때는 앱을 오른쪽 클릭하고 열기를 골라요.",'ai.5dt':"영어, 한국어, 일본어",'ai.5dn':"앱은 시스템 언어를 따르고, 설정에서 고를 수도 있어요. 매뉴얼도 세 언어로 들어 있어요.",
+      'cs.h1':"Collect &amp; Sort: 엉킨 Live 프로젝트 폴더를 곡마다 깔끔한 프로젝트 하나로 정리해요",'cs.p':"폴더 안 모든 <b>.als<\/b>를 읽어서 <b>곡별로 묶고<\/b>, <b>최신<\/b>·<b>최초<\/b>·<b>바운스 전<\/b> 버전을 골라요. 곡마다 새 프로젝트를 만들어 <b>샘플을 전부 모으고<\/b> 경로를 다시 써요. 멜로다인(비 ARA) Transfer 오디오도 같이 챙겨요. 원본은 읽기만 하고, 아무것도 업로드하지 않아요.",'cs.t0':"결과",'cs.t1':"사용 순서",'cs.t2':"옵션",'cs.t3':"실제 복사본으로 바꾸기",'cs.t4':"용량과 안전",'cs.t5':"곡 묶기",'cs.t6':"옮기지 않을 샘플 폴더",'cs.t7':"라이선스",'cs.s0':"<b>원본<\/b>: 프로젝트 폴더를 선택하거나 끌어다 놓아요 (⌘O).",'cs.s1':"<b>분석<\/b> (⌘R). 읽기만 해요. 곡마다 세트·백업 수와 필요 용량이 보여요.",'cs.s2':"이름을 확인해요. 이름을 클릭하면 고칠 수 있고, 고친 이름은 번호가 바뀌어도 유지돼요.",'cs.s3':"옵션을 골라요. 용량은 자동으로 다시 계산돼요.",'cs.s4':"<b>정리 시작<\/b> (⌘↩). 진행률, 끝난 곡, 남은 시간이 표시돼요. 언제든 멈출 수 있고, 다시 시작하면 끝난 곡은 건너뛰어요.",'cs.o0t':"1, 2, 3… 순서대로",'cs.o0d':"처음 만든 날짜, 기존 폴더 번호, 마지막 작업 날짜 중에서 순서를 골라요.",'cs.f0t':"분석이 끝나면 복사·하드링크·남은 공간을 바로 계산해요.",'cs.f0d':"공간이 부족하면 시작 전에 알려줘요.",'cs.o1t':"이름 없는 곡 → untitled 01, 02…",'cs.o1d':"“Untitled Project”, “100.”, “11” 같은 폴더는 번호 붙은 이름을 받아요. 세트 이름이 제대로 있으면 그 이름을 써요.",'cs.f1t':"남은 공간이 설정(⌘,, 기본 15 GB)보다 적어지기 전에 멈추고, 다시 시작하면 거기서 이어서 해요.",'cs.f1d':"",'cs.o2t':"새로 복사 또는 하드링크",'cs.o2d':"새로 복사는 모든 파일을 복제해요. 하드링크는 같은 드라이브 파일에 추가 용량을 쓰지 않고, 원본은 건드리지 않아요. 다른 드라이브 파일은 항상 복사해요.",'cs.f2t':"못 찾은 파일은 _Missing Files.txt에 적어요.",'cs.f2d':"세트 안 그 참조는 그대로 둬서, Live에서 전과 똑같이 누락으로 보여요.",'cs.o3t':"바운스하기 전 버전",'cs.o3d':"최신 세트가 Samples/Processed/Bounce 오디오를 쓰면, 그 바운스가 없는 가장 최근 버전을 넣어요. 저장 버전을 먼저 보고 없으면 Live의 Backup 폴더에서 찾아요. 프리즈는 바운스로 치지 않아요.",'cs.f3t':"읽을 수 없는 세트(손상되거나 잘린 파일)는 절대 고쳐 쓰지 않아요.",'cs.f3d':"Others/_Others에 원본 그대로 복사하고 _Missing Files.txt에 적어요.",'cs.o4t':"나머지도 전부 보관",'cs.o4d':"나머지 저장 버전은 Versions/, Live 자동 백업은 Backup/으로 가요. 같은 Samples 폴더를 같이 써서 중복 복사가 없어요.",'cs.f4t':"한 곡의 서로 다른 Live 프로젝트에 이름만 같은 다른 샘플이 있으면 각자 자기 파일을 써요.",'cs.f4d':"두 번째 것은 Samples/Collected/로 가요.",'cs.o5t':"Transfer 오디오",'cs.o5d':"멜로다인 데이터는 여전히 원래 Transfers 폴더(보통 ~/Music/Celemony/Transfers)를 가리켜요. 프로젝트 안 사본은 그 오디오의 백업이에요. 세트는 원래 Transfers 폴더에서 읽으니 그 폴더는 지우지 마세요.",'cs.f5t':"에이블톤 Core Library와 디바이스 프리셋은 원래 위치를 그대로 써요.",'cs.f5d':"",'cs.realt':"도구 → <b>실제 복사본으로 바꾸기<\/b>는 정리본 안 하드링크를 실제 파일로 바꿔요.",'cs.reald':"경로가 그대로라 모든 세트가 전과 똑같이 열려요.",'cs.groupst':"같은 최상위 폴더 안 세트를 겹치는 샘플, 클립·트랙 이름, BPM, 파일명으로 곡별로 묶어요.",'cs.groupsd':"한 폴더에 다른 곡이 섞여 있으면 나눠서 목록에 <b>분리<\/b>로 표시해요.",'cs.leavet':"분석하면 드럼 킷 폴더나 Splice처럼 여러 세트가 같이 쓰는 폴더를 보여줘요.",'cs.leaved':"체크하면 그 폴더의 파일은 복사하지 않고, 세트가 원래 자리를 그대로 가리켜요. 용량이 줄어요. 나중에 그 폴더를 옮기거나 지우면 그 세트들은 샘플을 못 찾아요. 선택은 다음에도 기억해요. 폴더가 너무 많으면 \"정리 폴더 밖 샘플은 전부 그대로 두기\"를 켜세요. 정리하는 폴더 안 파일만 복사해요. 정리하는 폴더 안 파일은 항상 복사하니까, 나중에 거기 원본을 지워도 정리본은 멀쩡해요. \"그래도 프로젝트로 가져올 파일\"에서 파일 종류별로 예외를 정할 수 있어요. 예를 들어 오디오는 샘플 폴더에 그대로 두고 영상은 가져오기 (영상은 기본으로 켜져 있어요).",'cs.lict':"처음 열면 Gumroad 영수증에 있는 라이선스 키를 물어봐요.",'cs.licd':"활성화할 때 한 번만 키를 Gumroad로 보내고, 그 뒤로는 오프라인에서도 동작해요. 키 하나로 5번까지 활성화할 수 있어요(내 Mac들, 재설치 포함). 해제는 설정 › 라이선스에서 해요.",'cs.eb':"NEN AUDIO · Ableton Live 12 · macOS 13+",'cs.soon':"Gumroad 출시 준비 중",'cs.note':"Gumroad 영수증의 라이선스 키로 활성화해요. 체험판은 없어요.",'n.p':"Ableton Live용 <b>Max for Live 디바이스 9개<\/b>. Mac·Windows용 미터 겸 비주얼라이저 <b>AFTERIMAGE<\/b>. 엉킨 Live 프로젝트 폴더를 곡마다 프로젝트 하나로 정리하는 Mac 앱 <b>Collect &amp; Sort<\/b>. 전부 내 컴퓨터에서 돌아가요. 아무것도 업로드하지 않아요.",'d.aid':"Mac·Windows용 미터와 비주얼라이저. 출시가 $19.",'d.csb':"곡마다 프로젝트 하나",'d.csd':"Live 프로젝트 폴더를 정리하는 Mac 앱. Ableton Live 12용. 출시 준비 중.",'n.cs':"폴더 안 모든 .als를 읽어 곡별로 묶고, 최신·최초·바운스 전 버전을 남기고, 샘플을 전부 모아 곡마다 새 프로젝트를 만들어요. 원본은 읽기만 해요.",'n.csgo':"Collect &amp; Sort 보기 →",'ai.h6':"트랙 하나를 미터로 바로 보내요",'ai.6x':"AFTERIMAGE Send는 시험 중이고 아직 출시 전이에요.",'cs.tree':"<b>FIXED/<\/b>\n  <b>001. Daisy Project/<\/b>\n    <i>01 LATEST - chu _ 3.als<\/i>\n    <i>00 FIRST - Daisy.als<\/i>\n    <i>02 PRE-BOUNCE - Daisy _ 3.als<\/i>\n    <b>Versions/<\/b>            나머지 저장 버전\n    <b>Backup/<\/b>              Live 자동 백업\n    <b>Samples/Project/<\/b>     원래 프로젝트 안에 있던 샘플\n    <b>Samples/Collected/<\/b>   Splice·Downloads·다른 드라이브에서 모은 샘플\n    <b>Melodyne/Transfers/<\/b>  멜로다인 Transfer 오디오\n    <b>Others/<\/b>              세트가 안 쓰는 파일 (안 쓴 테이크 → Others/Unused Samples/)\n  <b>_Others/<\/b>               폴더 밖 파일, 세트 없는 폴더, 여러 곡이 섞인 폴더\n  <b>_Collect &amp; Sort Report.csv<\/b>\n  <b>_Missing Files.txt<\/b>",'cs.trees':"<b>FIXED/<\/b>\n  <b>001. Daisy Project/<\/b>\n    <i>01 LATEST - chu _ 3.als<\/i>\n    <i>00 FIRST - Daisy.als<\/i>\n    <i>02 PRE-BOUNCE - Daisy _ 3.als<\/i>\n    <b>Versions/<\/b>            나머지 저장 버전\n    <b>Backup/<\/b>              Live 자동 백업\n    <b>Samples/Project/<\/b>     원래 프로젝트 안에 있던 샘플\n    <b>Samples/Collected/<\/b>   Splice·Downloads·다른 드라이브에서 모은 샘플\n    <b>Melodyne/Transfers/<\/b>  멜로다인 Transfer 오디오\n    <b>Others/<\/b>              세트가 안 쓰는 파일 (안 쓴 테이크 → Others/Unused Samples/)",'d.aib':"미터와 비주얼라이저"
     },
     ja:{
       'bd.k':'バンドル','bd.h':'まとめて買うとお得。','bd.lead':'単品と同じファイルを、より安く。','bd.st':'音が鳴る場所と、タイミング。','bd.cs':'ボーカルはきれいに、ドラムはヒットごとに。','bd.nc':'5つのデバイスをひとつに。','bd.buy':'バンドルを購入',
@@ -916,7 +1009,8 @@ html,body{transition:background-color 320ms ease}
       'board.say':'Set Monitorで見た実際のセッション:32トラック、セットレイテンシー<b>164.90 ms</b>。トラックを開くと中身が見えます。','board.note':'上のカードと同じセッションのトラック名と数値。列:フェーダー、パン、ピーク、レイテンシー。',
       'close.h':'クローズアップ。','cl.1b':'3カット、1.3秒','cl.1s':'リードボーカルにStrip Silence','cl.2b':'遅いプラグインを探す','cl.2s':'Set Monitorが原因を示します','cl.3b':'音で名前を付ける','cl.3s':'Drum Slicerのキット','cl.4b':'直前を元に戻す','cl.4s':'全クリップが戻る','cl.5b':'入力してReturn','cl.5s':'プラグインを追加','cl.6b':'リロール','cl.6s':'同じヒット、新しいパターン','cl.7b':'足すと元のループ','cl.7s':'Kick、Kick+Crash、Kick+Hat',
       'faq.h':'よくある質問','f.say':'Liveで曲を仕上げる人のための小さな道具。','f.city':'ソウル','f.help':'お問い合わせ:Gumroadのレシートに返信してください。','f.go':'デバイスを入手','lb.close':'閉じる',
-      'n.h1':"曲を仕上げる人のための小さな道具",'n.p':"Ableton Live用の<b>Max for Liveデバイス9つ<\/b>、Mac・Windows用の<b>メーター兼ビジュアライザーアプリ<\/b>、そしてテスト中のプラグインがひとつ。すべて自分のコンピュータで動きます。何もアップロードしません。",'d.m4l':"9つのデバイス",'d.m4ld':"有料6つ、無料3つ。Max for Liveが使えるAbleton Live 12用。",'d.plug':"1つテスト中",'d.plugd':"AFTERIMAGE Send、VST3とAU。まだ発売前です。",'d.utild':"Mac・Windows用のメーターとビジュアライザー。発売価格 $19。",'n.ai':"コンピュータで鳴るすべての音のLUFS、トゥルーピーク、スペクトラム、ステレオを表示するバー。画面やDAWウインドウのどの辺にも付きます。同じ音で25種のビジュアルが動きます。",'n.aigo':"AFTERIMAGEを見る →",'n.all':"9つのデバイスをすべて見る →",'n.h2w':"9つのM4Lデバイスは使い方が同じです",'n.send':"DAWのトラックをそのまま通しながらAFTERIMAGEへ送ります。メーターはそのトラックだけを読みます。マスター用とリファレンス用のA・Bスロット。",'n.test':"テスト中",'pl.h':"プラグインがひとつ、テスト中。",'pl.1n':"VST3とAUのプラグインです。トラックの音はそのまま通り、コピーが同じコンピュータのAFTERIMAGEアプリへ届きます。",'pl.2t':"スロットは2つ:マスターとリファレンス",'pl.2n':"マスターにひとつ、リファレンストラックにひとつ挿して、アプリで切り替えます。",'pl.3t':"接続をライトで表示",'pl.3n':"送信中はオレンジ、アプリを待つ間はグレー、同じスロットを2つが使うと赤。",'pl.4t':"まだ発売前",'pl.4n':"Mac用のVST3とAUとしてビルドされ、AppleのAU検証を通っています。次は実際のDAWでのテスト、その次がWindowsです。",'pl.x':"AFTERIMAGEアプリが必要です。",'ai.sub':"コンピュータで鳴るすべての音のためのメーターとビジュアライザー",'ai.p':"Live、他のDAW、Spotify、Apple Music、ブラウザの音から<b>LUFS、トゥルーピーク、スペクトラム、ステレオ<\/b>を読むメーターバーです。<b>画面やDAWウインドウのどの辺にも<\/b>付き、同じ音で25種のビジュアルが動きます。",'ai.launch':"発売価格",'ai.buy':"Gumroadで購入",'ai.soon':"Gumroadで発売準備中",'ai.ig':"発売のお知らせ:@nenaudio",'ai.trial':"最初の14日間はすべての機能を無料で使えます。",'ai.m4l':"M4Lデバイスを見る →",'ai.h1':"聴こえている音をそのまま読みます",'ai.1at':"モーメンタリー、ショートターム、インテグレーテッド",'ai.1an':"トゥルーピークとラウドネスレンジも表示。メーターをOption+クリックするとインテグレーテッドを最初から測ります。",'ai.1bt':"1枚のカードに16の数値",'ai.1bn':"トゥルーピーク、サンプルピーク、PLR、PSR、クレスト、RMS、バランス、相関、幅、モノ合成、オーバー回数、測定時間。",'ai.1ct':"ピークラインつきのアナライザー",'ai.1cn':"最も大きい点をdB、Hz、音名で表示します。",'ai.1dt':"スコープ、相関、帯域ごとの幅",'ai.1dn':"低・中・高域の幅を%で、サイドのレベルをdBで。",'ai.1et':"ラウドネスを時間軸の線で",'ai.1en':"ショートタームLUFSを目標ラインと一緒に描きます。",'ai.1ft':"コンピュータが出すすべての音",'ai.1fn':"システムの音、またはマイクを含む任意の入力。音はコンピュータの外に出ません。",'ai.h2':"作業する場所に置けます",'ai.2at':"上、下、左、右、または浮動ウインドウ",'ai.2an':"左右ではメーターを縦に積み、上下では横に並べます。",'ai.2bt':"DAWウインドウのどの辺にも付きます",'ai.2bn':"バーはウインドウについて動きます。DAWをフルスクリーンにすると、覆わずに浮動ウインドウになります。",'ai.2ct':"ミックス確認用の1画面",'ai.2cn':"上の列でメーターをオン・オフし、ドラッグで配置するか、Auto layoutを押します。",'ai.2dt':"設定はメーターのすぐ横に",'ai.2dn':"メーターを右クリックすると、そのメーターのカードが空いている側に開きます。",'ai.2et':"時計の横にLUFS",'ai.2en':"メニューバーにショートタームLUFSの数値か小さなレベルメーターを表示します。",'ai.2ft':"最前面、ロック、不透明度20〜100%",'ai.2fn':"Tですべてのアプリの上に、Lで位置を固定、スライダーで透け具合を決めます。",'ai.h3':"同じ音で動くビジュアライザー",'ai.3at':"ビジュアル25種、カラースタイル10種",'ai.3an':"クリックで次のビジュアル、スクロールで次のカラースタイル。",'ai.3bt':"再生中の曲のジャケットを使います",'ai.3bn':"Spotify、Apple Music、ブラウザのYouTube Musicを再生すると、ジャケットが画像になり、色も合わせて変わります。",'ai.3ct':"ウインドウの後ろで動きます",'ai.3cn':"デスクトップモードはアイコンの下に毎秒30フレーム、音楽が止まると10フレームで描きます。",'ai.3dt':"MP4で録画",'ai.3dn':"ウインドウの映像とコンピュータの音を ムービー/AFTERIMAGE に保存します。",'ai.h4':"ライセンスと体験版",'ai.4at':"14日間、すべての機能",'ai.4an':"アカウントは不要です。アプリを初めて開いた日から体験が始まります。",'ai.4bt':"Gumroadの領収書にあるキーひとつ",'ai.4bn':"一度貼り付けるだけ。Gumroadで確認したあとはオフラインで使えます。",'ai.4ct':"30日ごとに静かに再確認",'ai.4cn':"インターネットがない場合はさらに14日使え、その後一度接続するよう案内します。",'ai.4dt':"送るのは製品IDとキーだけ",'ai.4dn':"ユーザー情報も音声も送りません。",'ai.4et':"ひとつのキーで自分のコンピュータに",'ai.4en':"移すときは、先に元のコンピュータのライセンス画面で解除します。",'ai.4ft':"新しいバージョンの確認は一度",'ai.4fn':"ある場合は黄色いバーが出ます。ユーザー情報は送りません。",'ai.h5':"必要なもの",'ai.5at':"AppleシリコンMacのmacOS",'ai.5an':"macOSが「画面とシステムオーディオの収録」の許可を一度求めます。使うのは音だけで、RECを押さない限り何も録画しません。",'ai.5bt':"Windows 64ビット",'ai.5bn':"PCの音を直接取り込みます。許可の手順はありません。",'ai.5ct':"解凍してアプリケーションへ",'ai.5cn':"Macで初めて開くときは、アプリを右クリックして「開く」を選びます。",'ai.5dt':"英語、韓国語、日本語",'ai.5dn':"アプリはシステムの言語に合わせ、設定で選ぶこともできます。マニュアルも3言語で入っています。"
+      'n.h1':"曲を仕上げる人のための小さな道具",'d.m4l':"9つのデバイス",'d.m4ld':"有料6つ、無料3つ。Max for Liveが使えるAbleton Live 12用。",'n.ai':"コンピュータで鳴るすべての音のLUFS、トゥルーピーク、スペクトラム、ステレオを表示するバー。画面やDAWウインドウのどの辺にも付きます。同じ音で25種のビジュアルが動きます。",'n.aigo':"AFTERIMAGEを見る →",'n.all':"9つのデバイスをすべて見る →",'n.h2w':"9つのM4Lデバイスは使い方が同じです",'pl.1n':"VST3とAUのプラグインです。トラックの音はそのまま通り、コピーが同じコンピュータのAFTERIMAGEアプリへ届きます。",'pl.2t':"スロットは2つ:マスターとリファレンス",'pl.2n':"マスターにひとつ、リファレンストラックにひとつ挿して、アプリで切り替えます。",'pl.3t':"接続をライトで表示",'pl.3n':"送信中はオレンジ、アプリを待つ間はグレー、同じスロットを2つが使うと赤。",'pl.4t':"まだ発売前",'pl.4n':"Mac用のVST3とAUとしてビルドされ、AppleのAU検証を通っています。次は実際のDAWでのテスト、その次がWindowsです。",'ai.sub':"コンピュータで鳴るすべての音のためのメーターとビジュアライザー",'ai.p':"Live、他のDAW、Spotify、Apple Music、ブラウザの音から<b>LUFS、トゥルーピーク、スペクトラム、ステレオ<\/b>を読むメーターバーです。<b>画面やDAWウインドウのどの辺にも<\/b>付き、同じ音で25種のビジュアルが動きます。",'ai.launch':"発売価格",'ai.buy':"Gumroadで購入",'ai.soon':"Gumroadで発売準備中",'ai.ig':"発売のお知らせ:@nenaudio",'ai.trial':"最初の14日間はすべての機能を無料で使えます。",'ai.m4l':"M4Lデバイスを見る →",'ai.h1':"聴こえている音をそのまま読みます",'ai.1at':"モーメンタリー、ショートターム、インテグレーテッド",'ai.1an':"トゥルーピークとラウドネスレンジも表示。メーターをOption+クリックするとインテグレーテッドを最初から測ります。",'ai.1bt':"1枚のカードに16の数値",'ai.1bn':"トゥルーピーク、サンプルピーク、PLR、PSR、クレスト、RMS、バランス、相関、幅、モノ合成、オーバー回数、測定時間。",'ai.1ct':"ピークラインつきのアナライザー",'ai.1cn':"最も大きい点をdB、Hz、音名で表示します。",'ai.1dt':"スコープ、相関、帯域ごとの幅",'ai.1dn':"低・中・高域の幅を%で、サイドのレベルをdBで。",'ai.1et':"ラウドネスを時間軸の線で",'ai.1en':"ショートタームLUFSを目標ラインと一緒に描きます。",'ai.1ft':"コンピュータが出すすべての音",'ai.1fn':"システムの音、またはマイクを含む任意の入力。音はコンピュータの外に出ません。",'ai.h2':"作業する場所に置けます",'ai.2at':"上、下、左、右、または浮動ウインドウ",'ai.2an':"左右ではメーターを縦に積み、上下では横に並べます。",'ai.2bt':"DAWウインドウのどの辺にも付きます",'ai.2bn':"バーはウインドウについて動きます。DAWをフルスクリーンにすると、覆わずに浮動ウインドウになります。",'ai.2ct':"ミックス確認用の1画面",'ai.2cn':"上の列でメーターをオン・オフし、ドラッグで配置するか、Auto layoutを押します。",'ai.2dt':"設定はメーターのすぐ横に",'ai.2dn':"メーターを右クリックすると、そのメーターのカードが空いている側に開きます。",'ai.2et':"時計の横にLUFS",'ai.2en':"メニューバーにショートタームLUFSの数値か小さなレベルメーターを表示します。",'ai.2ft':"最前面、ロック、不透明度20〜100%",'ai.2fn':"Tですべてのアプリの上に、Lで位置を固定、スライダーで透け具合を決めます。",'ai.h3':"同じ音で動くビジュアライザー",'ai.3at':"ビジュアル25種、カラースタイル10種",'ai.3an':"クリックで次のビジュアル、スクロールで次のカラースタイル。",'ai.3bt':"再生中の曲のジャケットを使います",'ai.3bn':"Spotify、Apple Music、ブラウザのYouTube Musicを再生すると、ジャケットが画像になり、色も合わせて変わります。",'ai.3ct':"ウインドウの後ろで動きます",'ai.3cn':"デスクトップモードはアイコンの下に毎秒30フレーム、音楽が止まると10フレームで描きます。",'ai.3dt':"MP4で録画",'ai.3dn':"ウインドウの映像とコンピュータの音を ムービー/AFTERIMAGE に保存します。",'ai.h4':"ライセンスと体験版",'ai.4at':"14日間、すべての機能",'ai.4an':"アカウントは不要です。アプリを初めて開いた日から体験が始まります。",'ai.4bt':"Gumroadの領収書にあるキーひとつ",'ai.4bn':"一度貼り付けるだけ。Gumroadで確認したあとはオフラインで使えます。",'ai.4ct':"30日ごとに静かに再確認",'ai.4cn':"インターネットがない場合はさらに14日使え、その後一度接続するよう案内します。",'ai.4dt':"送るのは製品IDとキーだけ",'ai.4dn':"ユーザー情報も音声も送りません。",'ai.4et':"ひとつのキーで自分のコンピュータに",'ai.4en':"移すときは、先に元のコンピュータのライセンス画面で解除します。",'ai.4ft':"新しいバージョンの確認は一度",'ai.4fn':"ある場合は黄色いバーが出ます。ユーザー情報は送りません。",'ai.h5':"必要なもの",'ai.5at':"AppleシリコンMacのmacOS",'ai.5an':"macOSが「画面とシステムオーディオの収録」の許可を一度求めます。使うのは音だけで、RECを押さない限り何も録画しません。",'ai.5bt':"Windows 64ビット",'ai.5bn':"PCの音を直接取り込みます。許可の手順はありません。",'ai.5ct':"解凍してアプリケーションへ",'ai.5cn':"Macで初めて開くときは、アプリを右クリックして「開く」を選びます。",'ai.5dt':"英語、韓国語、日本語",'ai.5dn':"アプリはシステムの言語に合わせ、設定で選ぶこともできます。マニュアルも3言語で入っています。",
+      'cs.h1':"Collect &amp; Sort：散らかったLiveプロジェクトフォルダを、曲ごとに1つの整ったプロジェクトにまとめます",'cs.p':"フォルダ内のすべての<b>.als<\/b>を読み込み、<b>曲ごとにまとめ<\/b>、<b>最新<\/b>・<b>最初<\/b>・<b>バウンス前<\/b>のバージョンを選びます。曲ごとに新しいプロジェクトを作り、<b>すべてのサンプルを集めて<\/b>パスを書き換えます。Melodyne（非ARA）の転送オーディオも集めます。元ファイルは読み込むだけで、何もアップロードしません。",'cs.t0':"出力",'cs.t1':"手順",'cs.t2':"オプション",'cs.t3':"実コピーに変換",'cs.t4':"容量と安全",'cs.t5':"曲のまとめ方",'cs.t6':"移動しないサンプルフォルダ",'cs.t7':"ライセンス",'cs.s0':"<b>元フォルダ<\/b>：プロジェクトフォルダを選択またはドロップ（⌘O）。",'cs.s1':"<b>分析<\/b>（⌘R）。読み込みのみです。曲ごとのセット数・バックアップ数・必要容量が表示されます。",'cs.s2':"名前を確認します。名前をクリックすると編集でき、番号が変わっても保持されます。",'cs.s3':"オプションを選びます。容量は自動で再計算されます。",'cs.s4':"<b>整理開始<\/b>（⌘↩）。進捗、完了した曲、残り時間が表示されます。いつでも止められ、次回は完了した曲をスキップします。",'cs.o0t':"1, 2, 3…の順番",'cs.o0d':"最初の作成日、既存のフォルダ番号、最終作業日から並び順を選びます。",'cs.f0t':"分析の直後にコピー・ハードリンク・空き容量を計算します。",'cs.f0d':"足りない場合は開始前に警告します。",'cs.o1t':"名前なし → untitled 01, 02…",'cs.o1d':"「Untitled Project」「100.」「11」のようなフォルダには番号付きの名前が付きます。セットに名前があればそれを使います。",'cs.f1t':"空き容量が設定値（⌘,、初期値 15 GB）を下回る前に停止し、次回はそこから再開します。",'cs.f1d':"",'cs.o2t':"新規コピーまたはハードリンク",'cs.o2d':"新規コピーはすべてのファイルを複製します。ハードリンクは同じドライブのファイルに追加容量を使わず、元ファイルは変更しません。他のドライブのファイルは常にコピーします。",'cs.f2t':"見つからなかったファイルは_Missing Files.txtに記録します。",'cs.f2d':"セット内の参照はそのまま残すので、Liveでは以前と同じく見つからないファイルとして表示されます。",'cs.o3t':"バウンス前のバージョン",'cs.o3d':"最新セットがSamples/Processed/Bounceのオーディオを使っている場合、そのバウンスがない最も新しいバージョンを追加します。保存バージョンを先に探し、なければLiveのBackupフォルダから探します。フリーズはバウンスとして扱いません。",'cs.f3t':"読めないセット(破損・途中で切れたファイル)は書き換えません。",'cs.f3d':"Others/_Othersにそのままコピーし、_Missing Files.txtに記録します。",'cs.o4t':"残りもすべて保管",'cs.o4d':"その他の保存バージョンはVersions/、Live自動バックアップはBackup/に入ります。同じSamplesフォルダを共有するので重複コピーはありません。",'cs.f4t':"同じ曲の別々のLiveプロジェクトに、名前だけ同じ別のサンプルがある場合、それぞれ自分のファイルを使います。",'cs.f4d':"2つ目はSamples/Collected/に入ります。",'cs.o5t':"転送オーディオ",'cs.o5d':"Melodyneのデータは引き続き元のTransfersフォルダ（通常 ~/Music/Celemony/Transfers）を参照します。プロジェクト内のコピーはそのオーディオのバックアップです。セットは元のTransfersフォルダから読むので、そのフォルダは削除しないでください。",'cs.f5t':"AbletonのCore Libraryとデバイスプリセットは元の場所を使います。",'cs.f5d':"",'cs.realt':"ツール → <b>実コピーに変換<\/b>は、出力内のハードリンクを実ファイルに置き換えます。",'cs.reald':"パスは変わらないので、すべてのセットが以前と同じように開きます。",'cs.groupst':"同じ最上位フォルダ内のセットを、共通のサンプル、クリップ・トラック名、BPM、ファイル名で曲ごとにまとめます。",'cs.groupsd':"1つのフォルダに別の曲が混ざっている場合は分けて、一覧に<b>分割<\/b>と表示します。",'cs.leavet':"分析すると、ドラムキットのフォルダやSpliceなど、複数のセットが共有するフォルダが表示されます。",'cs.leaved':"チェックするとそのフォルダのファイルはコピーせず、セットは元の場所をそのまま参照します。容量を節約できます。後でそのフォルダを移動・削除すると、それらのセットはサンプルを見つけられなくなります。選択は次回も保存されます。フォルダが多すぎる場合は「整理フォルダ外のサンプルはすべてそのまま」をオンにしてください。整理するフォルダ内のファイルだけをコピーします。整理するフォルダ内のファイルは常にコピーするので、後でそこの元ファイルを削除しても整理結果は壊れません。「それでもプロジェクトに取り込むファイル」で、ファイルの種類ごとに例外を設定できます。例:オーディオはサンプルフォルダに残し、映像は取り込む(映像は初期状態でオン)。",'cs.lict':"初回起動時に、Gumroadの領収書にあるライセンスキーを求められます。",'cs.licd':"有効化時に一度だけキーをGumroadへ送信し、その後はオフラインでも動作します。1つのキーで5回まで有効化できます(ご自身のMac、再インストールを含む)。解除は設定 › ライセンスから行えます。",'cs.eb':"NEN AUDIO · Ableton Live 12 · macOS 13+",'cs.soon':"Gumroadで発売準備中",'cs.note':"Gumroadの領収書にあるライセンスキーで有効化します。体験版はありません。",'n.p':"Ableton Live用の<b>Max for Liveデバイス9つ<\/b>。Mac・Windows用のメーター兼ビジュアライザー<b>AFTERIMAGE<\/b>。散らかったLiveプロジェクトフォルダを曲ごとに1つのプロジェクトにまとめるMacアプリ<b>Collect &amp; Sort<\/b>。すべて自分のコンピュータで動きます。何もアップロードしません。",'d.aid':"Mac・Windows用のメーターとビジュアライザー。発売価格 $19。",'d.csb':"曲ごとに1つのプロジェクト",'d.csd':"Liveプロジェクトフォルダを整理するMacアプリ。Ableton Live 12用。発売準備中。",'n.cs':"フォルダ内のすべての.alsを読み込み、曲ごとにまとめ、最新・最初・バウンス前のバージョンを残し、すべてのサンプルを集めて曲ごとに新しいプロジェクトを作ります。元ファイルは読み込むだけです。",'n.csgo':"Collect &amp; Sortを見る →",'ai.h6':"トラックをそのままメーターへ送ります",'ai.6x':"AFTERIMAGE Sendはテスト中で、まだ発売前です。",'cs.tree':"<b>FIXED/<\/b>\n  <b>001. Daisy Project/<\/b>\n    <i>01 LATEST - chu _ 3.als<\/i>\n    <i>00 FIRST - Daisy.als<\/i>\n    <i>02 PRE-BOUNCE - Daisy _ 3.als<\/i>\n    <b>Versions/<\/b>            その他の保存バージョン\n    <b>Backup/<\/b>              Live自動バックアップ\n    <b>Samples/Project/<\/b>     元々プロジェクト内にあったサンプル\n    <b>Samples/Collected/<\/b>   Splice・ダウンロード・他のドライブから集めたサンプル\n    <b>Melodyne/Transfers/<\/b>  Melodyne転送オーディオ\n    <b>Others/<\/b>              セットが使わないファイル(未使用テイク → Others/Unused Samples/)\n  <b>_Others/<\/b>               フォルダ外のファイル、セットのないフォルダ、複数曲が混在するフォルダ\n  <b>_Collect &amp; Sort Report.csv<\/b>\n  <b>_Missing Files.txt<\/b>",'cs.trees':"<b>FIXED/<\/b>\n  <b>001. Daisy Project/<\/b>\n    <i>01 LATEST - chu _ 3.als<\/i>\n    <i>00 FIRST - Daisy.als<\/i>\n    <i>02 PRE-BOUNCE - Daisy _ 3.als<\/i>\n    <b>Versions/<\/b>            その他の保存バージョン\n    <b>Backup/<\/b>              Live自動バックアップ\n    <b>Samples/Project/<\/b>     元々プロジェクト内にあったサンプル\n    <b>Samples/Collected/<\/b>   Splice・ダウンロード・他のドライブから集めたサンプル\n    <b>Melodyne/Transfers/<\/b>  Melodyne転送オーディオ\n    <b>Others/<\/b>              セットが使わないファイル(未使用テイク → Others/Unused Samples/)",'d.aib':"メーターとビジュアライザー"
     }
   };
   var FAQ={
@@ -1024,7 +1118,7 @@ html,body{transition:background-color 320ms ease}
   [].slice.call(document.querySelectorAll('.lang button')).forEach(function(b){b.addEventListener('click',function(){applyLang(b.getAttribute('data-lang'))})});
 
   /* views: home, plug-ins page, support page */
-  var V={home:document.getElementById('v-home'),plug:document.getElementById('v-plug'),plugin:document.getElementById('v-plugin'),util:document.getElementById('v-util'),support:document.getElementById('v-support')};
+  var V={home:document.getElementById('v-home'),plug:document.getElementById('v-plug'),cs:document.getElementById('v-cs'),util:document.getElementById('v-util'),support:document.getElementById('v-support')};
   /* AFTERIMAGE: put the Gumroad address here when the product exists; until then the page says it is out soon */
   var AI={url:''};
   (function(){['','2'].forEach(function(x){var b=document.getElementById('ai-buy'+x),w=document.getElementById('ai-wait'+x);if(!b||!w)return;if(AI.url){b.href=AI.url;b.hidden=false;w.hidden=true}})})();
@@ -1032,15 +1126,16 @@ html,body{transition:background-color 320ms ease}
     var path=location.pathname.replace(/\/+$/,''),h=location.hash.slice(1),v='home',m;
     if((m=path.match(/^\/(?:plug-ins\/)?m4l\/([a-z-]+)$/))&&DEV[m[1]]){v='plug';selectDev(m[1]);}
     else if(/^\/(plug-ins(\/m4l)?|m4l)$/.test(path))v='plug';
-    else if(path==='/plug-in')v='plugin';
+    else if(path==='/plug-in'){v='util';try{history.replaceState(null,'','/afterimage#send')}catch(e){}}
     else if(/^\/utility(\/afterimage)?$/.test(path)||path==='/afterimage')v='util';
+    else if(/^\/collect-(and-)?sort$/.test(path))v='cs';
     else if(path==='/support')v='support';
     else if((m=h.match(/^plug-ins-m4l-(.+)$/))&&DEV[m[1]]){v='plug';selectDev(m[1]);}
     else if(h==='plug-ins'||h==='plug-ins-m4l')v='plug';
     else if(h==='support')v='support';
     Object.keys(V).forEach(function(k){V[k].hidden=k!==v});
     [].slice.call(document.querySelectorAll('.pre')).forEach(function(el){el.classList.remove('pre')});
-    document.title=v==='plug'?'M4L · NEN STUDIO':v==='plugin'?'Plug-in · NEN STUDIO':v==='util'?'AFTERIMAGE · NEN AUDIO':v==='support'?'Support · NEN STUDIO':'NEN STUDIO';
+    document.title=v==='plug'?'M4L · NEN STUDIO':v==='cs'?'Collect & Sort · NEN AUDIO':v==='util'?'AFTERIMAGE · NEN AUDIO':v==='support'?'Support · NEN STUDIO':'NEN STUDIO';
     document.documentElement.className=v==='util'?'w-util':'';
     [].slice.call(document.querySelectorAll('.links a[data-nav]')).forEach(function(a){if(a.getAttribute('data-nav')===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
     if(v==='util'){var w=document.querySelector('.ai-word');if(w){w.classList.remove('play');w.offsetWidth;w.classList.add('play')}armVis()}
@@ -1107,7 +1202,7 @@ html,body{transition:background-color 320ms ease}
   }
   applyLang(lang);
   route();
-  if(location.hash==='#bundles')requestAnimationFrame(jump);
+  if(location.hash)requestAnimationFrame(jump);
 })();
 
 /* Name Tag 출시 할인 자동 종료 (2026-12-07 23:59 KST) */
