@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="NEN STUDIO makes Max for Live devices for Ableton Live: Set Monitor, Strip Silence, Drum Slicer, Elsewhere, Elsewhen, Name Tag, and three free ones: HUB, a start window; Deliver, every version of a song in one go; Set Monitor Lite. Bundles: Space &amp; Time, Cut &amp; Slice, NEN Complete.">
+<meta name="description" content="NEN STUDIO makes small tools for finishing songs. AFTERIMAGE: meters and a visualizer for Mac and Windows. Max for Live devices for Ableton Live: Set Monitor, Strip Silence, Drum Slicer, Elsewhere, Elsewhen, Name Tag, and three free ones: HUB, a start window; Deliver, every version of a song in one go; Set Monitor Lite. Bundles: Space &amp; Time, Cut &amp; Slice, NEN Complete.">
 <link rel="icon" href="/favicon.png">
 <title>NEN STUDIO</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -65,7 +65,7 @@ h1,h2,h3,p{margin:0}
 .lang button{font:600 var(--t5) var(--face);background:none;border:0;color:var(--soft);padding:8px 8px;cursor:pointer}
 .lang button[aria-pressed="true"]{color:var(--ink);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
 .act{display:flex;align-items:center;padding:0 22px;background:var(--accent)!important;color:var(--on-accent);font-weight:700;font-size:var(--t5);text-decoration:none;white-space:nowrap}
-.act:hover{background:#ffc04a!important}
+.act:hover{background:var(--accent-h)!important}
 
 /* ---------- hero board ---------- */
 .hero{display:grid;grid-template-columns:1fr;grid-template-rows:clamp(220px,24vw,320px) clamp(170px,15vw,220px);gap:var(--gap);margin-top:var(--gap)}
@@ -99,7 +99,7 @@ h1,h2,h3,p{margin:0}
 .h3p b{color:var(--ink);font-weight:500}
 .h3a{display:flex;flex-wrap:wrap;align-items:center;gap:var(--gap) 20px;margin-top:6px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;font-weight:700;font-size:var(--t5);text-decoration:none}
-.btn.pri{background:var(--accent);color:var(--on-accent)}.btn.pri:hover{background:#ffc04a}
+.btn.pri{background:var(--accent);color:var(--on-accent)}.btn.pri:hover{background:var(--accent-h)}
 .btn.alt{background:var(--tile-2);color:var(--ink)}.btn.alt:hover{background:#2b2a26}
 .h3sale{font-size:var(--t5);color:var(--soft)}
 .h3sale b{background:var(--accent);color:var(--on-accent);padding:3px 7px;font-weight:800;margin-right:4px}
@@ -110,7 +110,7 @@ h1,h2,h3,p{margin:0}
 .rack{display:grid;gap:var(--gap)}
 .rrow{display:grid;grid-template-columns:180px minmax(0,1fr) minmax(0,440px);gap:28px;align-items:center;background:var(--tile);padding:22px 24px;text-decoration:none;color:inherit;transition:transform 180ms var(--ease-out),background-color 180ms ease}
 .rrow:hover{background:#1d1c19;transform:translateY(-2px)}
-.rl{font:700 13px/1.3 var(--face);font-variation-settings:"wdth" 125;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);align-self:start;padding-top:5px}
+.rl{font:700 13px/1.3 var(--face);font-variation-settings:"wdth" 125;letter-spacing:.06em;text-transform:uppercase;color:var(--acc-ink);align-self:start;padding-top:5px}
 .rt{display:flex;flex-direction:column;gap:6px;min-width:0}
 .rn{font-size:var(--t3);font-weight:800;letter-spacing:-.01em;font-variation-settings:"wdth" 108}
 .rf{font-size:var(--t5);line-height:1.55;color:var(--soft);max-width:60ch}
@@ -149,7 +149,7 @@ h1,h2,h3,p{margin:0}
 /* devices: tabs + bands */
 .dhead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 32px}
 .buy{display:inline-flex;align-items:center;gap:12px;background:var(--accent);color:var(--on-accent);font-weight:700;font-size:var(--t5);text-decoration:none;padding:14px 20px}
-.buy:hover{background:#ffc04a}
+.buy:hover{background:var(--accent-h)}
 .dbody{display:grid;grid-template-columns:160px minmax(0,1fr);gap:20px;margin-top:36px}
 .tabs{display:grid;gap:6px;align-content:start}
 .tab{all:unset;box-sizing:border-box;display:grid;gap:2px;padding:12px 16px;min-height:64px;background:var(--tile);cursor:pointer}
@@ -336,6 +336,85 @@ h1,h2,h3,p{margin:0}
   .press:active{transform:none}
   .lb[open]{animation:none}
 }
+
+/* ---------- worlds ----------
+   M4L keeps Live's warm dark and amber. Utility is the afterimage of that amber: stare at #ffb21f, look away, and the eye leaves its
+   complement, a cool blue. Same type, same grid, other colour and soft corners like the app itself. Plug-in stays neutral until it ships. */
+:root{--accent-h:#ffc04a;--acc-ink:#ffb21f;--r:0px;--line:#262521;--well:#0f0f0e}
+.w-util{--ground:#090b10;--tile:#11141b;--tile-2:#191d27;--ink:#e8ecf3;--soft:#98a1b1;--accent:#2f6bff;--accent-h:#4c80ff;--on-accent:#fff;--acc-ink:#8fb0ff;--r:14px;--line:#1f2430;--well:#0c0e13;color:var(--ink)}
+.w-plug{--accent:#ecebe8;--accent-h:#fff;--on-accent:#0c0c0b;--acc-ink:#ecebe8}
+html,body{transition:background-color 320ms ease}
+.top>*,.foot>*,.btn,.act,.rrow,.facts li,.bundline{border-radius:var(--r)}
+.w-util .mark{background:var(--ink)}
+.links a[aria-current="page"]{color:var(--ink);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px;text-decoration-color:var(--accent)}
+
+/* ---------- home: a quiet shelf. three doors, then one shelf per kind ---------- */
+.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);margin-top:clamp(20px,3vw,36px)}
+.door{display:grid;gap:14px;align-content:space-between;min-height:176px;padding:22px 24px;background:var(--tile);border-radius:var(--r);text-decoration:none;color:var(--ink);transition:transform 180ms var(--ease-out),background-color 180ms ease}
+.door:hover{transform:translateY(-2px);background:var(--tile-2)}
+.dk{font:700 13px/1.3 var(--face);font-variation-settings:"wdth" 125;letter-spacing:.06em;text-transform:uppercase;color:var(--acc-ink)}
+.door b{display:block;font-size:var(--t2);font-weight:800;letter-spacing:-.02em;font-variation-settings:"wdth" 112;line-height:1.02}
+.door .dd{display:block;margin-top:8px;color:var(--soft);font-size:var(--t5);line-height:1.5;max-width:34ch}
+.hero3+.hsec{margin-top:clamp(96px,10vw,152px)}
+.shead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:22px}
+.shead .h2{margin:0}
+.shead a{font-size:var(--t5);font-weight:600;color:var(--soft);text-underline-offset:4px;white-space:nowrap}.shead a:hover{color:var(--ink)}
+.subh{font-size:var(--t4);font-weight:700;color:var(--soft);margin:28px 0 12px}
+.feat{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,44px);align-items:center;background:var(--tile);border-radius:var(--r);padding:clamp(20px,3vw,40px);text-decoration:none;color:var(--ink);transition:background-color 180ms ease}
+.feat:hover{background:var(--tile-2)}
+.feat .ft{display:grid;gap:12px;align-content:center}
+.feat .fn{font-size:clamp(34px,4.4vw,64px);font-weight:900;font-variation-settings:"wdth" 125;letter-spacing:-.03em;line-height:.9;text-transform:uppercase}
+.feat .rf{font-size:var(--t4);max-width:44ch}
+.feat .fi{margin:0;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--well)}
+.feat .fi img{display:block;width:100%;height:auto;transition:transform 320ms var(--ease-out)}
+.feat:hover .fi img{transform:scale(1.02)}
+.go{font-weight:700;font-size:var(--t5);color:var(--acc-ink)}
+.rack.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rack.g3 .rrow{grid-template-columns:1fr;gap:12px;align-content:start;align-items:start;padding:0 0 20px}
+.rack.g3 .rimg{order:-1;grid-column:auto;aspect-ratio:16/10;padding:16px}
+.rack.g3 .rl{padding:6px 20px 0}
+.rack.g3 .rt{padding:0 20px}
+.rrow.two{grid-template-columns:180px minmax(0,1fr)}
+@media (max-width:860px){.rrow.two{grid-template-columns:1fr}}
+.tag{display:inline-block;align-self:start;font-size:13px;font-weight:700;padding:3px 8px;background:var(--tile-2);color:var(--soft);border-radius:calc(var(--r)/2)}
+@media (max-width:1000px){.rack.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.feat{grid-template-columns:1fr}}
+@media (max-width:860px){.doors{grid-template-columns:1fr}.door{min-height:0}.links{overflow-x:auto}}
+@media (max-width:640px){.rack.g3{grid-template-columns:1fr}}
+
+/* ---------- AFTERIMAGE (Utility world) ---------- */
+.ai-hero{max-width:1320px;margin-inline:auto;padding:clamp(40px,6vw,88px) 0 0;display:grid;gap:20px}
+.ai-h1{display:grid;gap:clamp(14px,2vw,26px)}
+.ai-word{position:relative;display:block;color:var(--acc-ink);width:max-content;max-width:100%;font-size:clamp(44px,10.1vw,150px);font-weight:900;font-variation-settings:"wdth" 125;letter-spacing:-.035em;line-height:.86;text-transform:uppercase}
+.ai-word::after{content:attr(data-t);position:absolute;inset:0;color:#ffb21f;opacity:0;pointer-events:none}
+.ai-word.play::after{animation:after 2.2s var(--ease-out) 120ms both}
+@keyframes after{0%{opacity:.95;transform:translate(.07em,.05em)}35%{opacity:.55}100%{opacity:0;transform:translate(0,0)}}
+.ai-sub{display:block;font-size:clamp(24px,2.7vw,40px);font-weight:800;letter-spacing:-.02em;line-height:1.08;font-variation-settings:"wdth" 108;max-width:24ch;text-wrap:balance}
+.ai-buy{display:flex;flex-wrap:wrap;align-items:center;gap:var(--gap) 18px;margin-top:6px}
+.ai-pr{display:flex;align-items:baseline;gap:10px;font-variant-numeric:tabular-nums}
+.ai-pr b{font-size:var(--t2);font-weight:800;line-height:1}
+.ai-pr s{color:var(--soft)}
+.ai-pr span{color:var(--soft);font-size:var(--t5)}
+.btn.wait{background:var(--tile-2);color:var(--soft);cursor:default}
+.ai-note{font-size:var(--t5);color:var(--soft)}
+.ai-shot{margin:clamp(20px,3vw,36px) 0 0;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:var(--well)}
+.ai-shot img{display:block;width:100%;height:auto}
+.ai-sec{max-width:1320px;margin-inline:auto}
+.ai-sec .h2{margin-bottom:22px;max-width:22ch}
+.ai-bar{margin:0 0 var(--gap);border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:var(--well)}
+.ai-bar img{display:block;width:100%;height:auto}
+.ai-duo{display:grid;grid-template-columns:minmax(0,1fr) clamp(180px,20vw,260px);gap:var(--gap);align-items:start}
+.ai-duo .facts{grid-template-columns:1fr}
+.ai-vert{margin:0;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:var(--well)}
+.ai-vert img{display:block;width:100%;height:auto}
+.ai-vis{list-style:none;margin:0 0 var(--gap);padding:0;display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:var(--gap)}
+.ai-vis li{position:relative;border-radius:var(--r);overflow:hidden;background:#000;aspect-ratio:1/1}
+.ai-vis video,.ai-vis img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ai-vis span{position:absolute;left:12px;bottom:10px;font:700 12px/1 var(--face);font-variation-settings:"wdth" 125;letter-spacing:.08em;text-transform:uppercase;color:#fff;mix-blend-mode:difference}
+.ai-end{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px;background:var(--tile);border-radius:var(--r);padding:clamp(22px,3vw,40px)}
+.ai-end .h2{margin:0;max-width:18ch}
+:lang(ko) .ai-sub,:lang(ko) .door .dd,:lang(ko) .feat .rf,:lang(ko) .facts .rf{word-break:keep-all}
+@media (max-width:860px){.ai-duo{grid-template-columns:1fr}.ai-vert{max-width:240px}.ai-vis{grid-template-columns:1fr 1fr!important}.ai-buy .btn{flex:1 1 100%}}
+@media (prefers-reduced-motion:reduce){.ai-word.play::after{animation:none}html,body{transition:none}}
 </style>
 <script src="/promo.js?v=2"></script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
@@ -351,14 +430,16 @@ h1,h2,h3,p{margin:0}
 })();
 </script>
 
-<!-- NEN STUDIO > PLUG-INS > M4L. Hash tokens: #home #plug-ins #plug-ins-m4l #plug-ins-m4l-<device> #board #close #support -->
+<!-- NEN STUDIO: M4L (/m4l, old /plug-ins/m4l still routes) · Plug-in (/plug-in) · Utility (/utility/afterimage) · /support -->
 <nav class="top" id="home" aria-label="Main">
   <a class="mark press" href="/" aria-label="NEN STUDIO home">
     <svg viewBox="0 0 120 40" aria-hidden="true"><text x="0" y="33" font-family="Archivo, Arial, sans-serif" font-weight="900" font-size="40" style="font-variation-settings:'wdth' 125" fill="#0c0c0b" textLength="120" lengthAdjust="spacingAndGlyphs">NEN</text></svg>
   </a>
   <div class="links">
-    <a href="/plug-ins/m4l" data-i18n="nav.devices">Plug-ins › M4L</a>
-    <a class="wide-only" href="/support" data-i18n="nav.support">Support</a>
+    <a href="/m4l" data-nav="plug">M4L</a>
+    <a href="/plug-in" data-nav="plugin">Plug-in</a>
+    <a href="/utility/afterimage" data-nav="util">Utility</a>
+    <a class="wide-only" href="/support" data-nav="support" data-i18n="nav.support">Support</a>
     <span class="spacer"></span>
     <div class="lang" role="group" aria-label="Language">
       <button type="button" data-lang="en" aria-pressed="true">EN</button>
@@ -371,38 +452,50 @@ h1,h2,h3,p{margin:0}
 
 <div class="view" id="v-home">
 <header class="hero3">
-  <p class="eyebrow" data-i18n="n.eb">NEN AUDIO · Max for Live · Ableton Live 12</p>
-  <h1 class="h3t" data-i18n="n.h1">Max for Live devices that each do one job in Ableton Live</h1>
-  <p class="h3p" data-i18n="n.p">Six to buy and three free: <b>a mixer that shows set latency and LUFS</b>, <b>a vocal silence cutter</b>, <b>a drum loop slicer</b>, a space effect, a time effect, a track namer, <b>a start window</b> and <b>a version bouncer</b>. Drop the .amxd on a track. No installer, nothing uploaded.</p>
-  <div class="h3a"><a class="btn pri press" id="h-shop" href="https://nodnxd.gumroad.com/?utm_source=site&amp;utm_medium=hero" target="_blank" rel="noopener" data-i18n="n.shop">Buy on Gumroad</a><a class="btn alt press" href="/plug-ins/m4l/hub" data-i18n="n.free">Get HUB free</a>
-    <span class="h3sale" id="hsale" hidden><b class="num" id="hs-p">−20%</b> <span id="hs-l">Black Friday</span> · <span id="hs-u"></span><span class="sr" id="hs-line"></span></span></div>
-  <figure class="h3shot"><img src="/img/ui/set-monitor-mixer.jpg" alt="Set Monitor mixer window: each track with its inserts, latency, pan and fader; set latency 15.20 ms" width="1320" height="900" fetchpriority="high"></figure>
+  <p class="eyebrow">NEN AUDIO · M4L · Plug-in · Utility</p>
+  <h1 class="h3t" data-i18n="n.h1">Small tools for people who finish songs</h1>
+  <p class="h3p" data-i18n="n.p"><b>Nine Max for Live devices</b> for Ableton Live, <b>a meter and visualizer app</b> for Mac and Windows, and a plug-in in testing. Everything runs on your computer. Nothing is uploaded.</p>
+  <div class="h3a"><span class="h3sale" id="hsale" hidden><b class="num" id="hs-p">−20%</b> <span id="hs-l">Black Friday</span> · <span id="hs-u"></span><span class="sr" id="hs-line"></span></span></div>
+  <div class="doors">
+    <a class="door" href="/m4l"><span class="dk">M4L</span><span><b data-i18n="d.m4l">9 devices</b><span class="dd" data-i18n="d.m4ld">Six to buy, three free. For Ableton Live 12 with Max for Live.</span></span></a>
+    <a class="door w-plug" href="/plug-in"><span class="dk">Plug-in</span><span><b data-i18n="d.plug">1 in testing</b><span class="dd" data-i18n="d.plugd">AFTERIMAGE Send, VST3 and AU. Not out yet.</span></span></a>
+    <a class="door w-util" href="/utility/afterimage"><span class="dk">Utility</span><span><b>AFTERIMAGE</b><span class="dd" data-i18n="d.utild">Meters and a visualizer for Mac and Windows. $19 at launch.</span></span></a>
+  </div>
 </header>
 
-<section class="sec hsec" aria-labelledby="hd-h">
-  <h2 class="h2" id="hd-h" data-i18n="n.h2">Six devices to buy</h2>
-  <ul class="rack">
-    <li><a class="rrow" href="/plug-ins/m4l/set-monitor"><span class="rl">MIX · LATENCY</span><span class="rt"><b class="rn">Set Monitor</b><span class="rf" data-i18n="n.set-monitor">Whole-set delay in ms and samples, and the plug-in behind the slowest path. Every track’s inserts, fader and real level in one window, with the main meter in LUFS.</span><span class="rp num" data-pp="$29" data-pid="setmonitor">$29</span></span><span class="rimg"><img src="/img/ui/set-monitor-mixer.jpg" alt="Set Monitor in Ableton Live" width="1320" height="900" loading="lazy"></span></a></li>
-    <li><a class="rrow" href="/plug-ins/m4l/strip-silence"><span class="rl">VOCAL · CUT</span><span class="rt"><b class="rn">Strip Silence</b><span class="rf" data-i18n="n.strip-silence">Cuts the parts of a vocal clip under −38 dB from its loudest point and keeps gaps shorter than 250 ms. Breaths stay, duck by 12 dB, or go. One undo for every track.</span><span class="rp num" data-pp="$19" data-pid="stripsilence">$19</span></span><span class="rimg"><img src="/img/ui/strip-silence-16.png" alt="Strip Silence in Ableton Live" width="1594" height="256" loading="lazy"></span></a></li>
-    <li><a class="rrow" href="/plug-ins/m4l/drum-slicer"><span class="rl">DRUMS · SLICE</span><span class="rt"><b class="rn">Drum Slicer</b><span class="rf" data-i18n="n.drum-slicer">Finds every hit in a drum loop, names it by what plays (Kick, Snare, Kick+Hat) and builds a Drum Rack with MIDI, separate tracks, or audio. Runs inside Live, uploads nothing.</span><span class="rp num" data-pp="$29" data-pid="drumslicer">$29</span></span><span class="rimg"><img src="/img/ui/drum-slicer-131.png" alt="Drum Slicer in Ableton Live" width="627" height="153" loading="lazy"></span></a></li>
-    <li><a class="rrow" href="/plug-ins/m4l/elsewhere"><span class="rl">SPACE</span><span class="rt"><b class="rn">Elsewhere</b><span class="rf" data-i18n="n.elsewhere">14 places to put a sound, built from wood, concrete and metal. One knob moves it from here to there; Distance, Dirt, Room and Walk shape the rest.</span><span class="rp num" data-pp="$29" data-pid="elsewhere">$29</span></span><span class="rimg"><img src="/img/ui/elsewhere-101.png" alt="Elsewhere in Ableton Live" width="990" height="291" loading="lazy"></span></a></li>
-    <li><a class="rrow" href="/plug-ins/m4l/elsewhen"><span class="rl">TIME</span><span class="rt"><b class="rn">Elsewhen</b><span class="rf" data-i18n="n.elsewhen">Eight pads that bend time: stutter, tape stop, reverse and more, played by hand or by a Glitch-style sequencer.</span><span class="rp num" data-pp="$19" data-pid="elsewhen">$19</span></span><span class="rimg"><img src="/img/ui/elsewhen-edit.png" alt="Elsewhen in Ableton Live" width="1264" height="232" loading="lazy"></span></a></li>
-    <li><a class="rrow" href="/plug-ins/m4l/name-tag"><span class="rl">NAMES</span><span class="rt"><b class="rn">Name Tag</b><span class="rf" data-i18n="n.name-tag">Select tracks, click a name, and get Kick 1, Kick 2 by your own rule, so bounces come out with clean names. Colour changes as you pick. Preview first, one undo.</span><span class="rp num" data-pp="$12" data-pid="nametag">$12</span></span><span class="rimg"><img src="/img/ui/name-tag.jpg" alt="Name Tag in Ableton Live" width="2080" height="1280" loading="lazy"></span></a></li>
-  </ul>
-  <a class="bundline press" href="/plug-ins/m4l#bundles"><span data-i18n="n.bund">NEN Complete: five devices in one bundle</span> <span class="rp num" data-pp="$79" data-pid="complete" data-bundle>$79</span><span aria-hidden="true">→</span></a>
+<section class="sec hsec" aria-labelledby="hu-h">
+  <div class="shead"><h2 class="h2" id="hu-h">Utility</h2></div>
+  <a class="feat w-util" href="/utility/afterimage">
+    <span class="ft"><span class="rl">METER · VISUALIZER</span><span class="fn">AFTERIMAGE</span>
+      <span class="rf" data-i18n="n.ai">LUFS, true peak, spectrum and stereo for anything the computer plays, in a bar that docks to any side of the screen or of your DAW. 25 visuals move to the same sound.</span>
+      <span class="rp num"><s>$29</s><b>$19</b> <span class="ai-note" data-i18n="ai.launch">launch price</span></span>
+      <span class="go" data-i18n="n.aigo">See AFTERIMAGE →</span></span>
+    <span class="fi"><img src="/img/ai/mix.jpg" alt="AFTERIMAGE Mix &amp; Master screen: spectrum, levels, LUFS, loudness history, stereo scope and a card of sixteen numbers" width="2800" height="1600" loading="lazy"></span>
+  </a>
 </section>
 
-<section class="sec hsec" aria-labelledby="hf-h">
-  <h2 class="h2" id="hf-h" data-i18n="n.h2f">Three free ones</h2>
-  <ul class="rack">
-    <li><a class="rrow" href="/plug-ins/m4l/hub"><span class="rl">START</span><span class="rt"><b class="rn">HUB</b><span class="rf" data-i18n="n.hub">Opens with Live: the last 25 sets and every template in one list. Type to find, start from a copy, preview before opening.</span><span class="rp num" data-pp="Free" data-pid="hub">Free</span></span><span class="rimg"><img src="/img/ui/hub-181.jpg" alt="HUB in Ableton Live" width="1372" height="1480" loading="lazy"></span></a></li>
-    <li><a class="rrow" href="/plug-ins/m4l/deliver"><span class="rl">BOUNCE</span><span class="rt"><b class="rn">Deliver</b><span class="rf" data-i18n="n.deliver">Tag each track once, then bounce Full, Inst, Acapella, TV and more as 24-bit WAV. Versions that sound the same bounce once, and the files are named for you.</span><span class="rp num" data-pp="Free" data-pid="deliver">Free</span></span><span class="rimg"><img src="/img/ui/deliver.jpg" alt="Deliver in Ableton Live" width="1800" height="1040" loading="lazy"></span></a></li>
-    <li><a class="rrow" href="/plug-ins/m4l/set-monitor-lite"><span class="rl">VIEW</span><span class="rt"><b class="rn">Set Monitor Lite</b><span class="rf" data-i18n="n.set-monitor-lite">The Set Monitor window, view only: every track, group and return with inserts, fader and pan. Editing is in Set Monitor, $29.</span><span class="rp num" data-pp="Free" data-pid="setmonitorlite">Free</span></span><span class="rimg"><img src="/img/ui/set-monitor-lite-10.jpg" alt="Set Monitor Lite in Ableton Live" width="1556" height="400" loading="lazy"></span></a></li>
+<section class="sec hsec" aria-labelledby="hd-h">
+  <div class="shead"><h2 class="h2" id="hd-h">M4L</h2><a href="/m4l" data-i18n="n.all">All nine devices →</a></div>
+  <h3 class="subh" style="margin-top:0" data-i18n="n.h2">Six devices to buy</h3>
+  <ul class="rack g3">
+    <li><a class="rrow" href="/m4l/set-monitor"><span class="rl">MIX · LATENCY</span><span class="rt"><b class="rn">Set Monitor</b><span class="rf" data-i18n="n.set-monitor">Whole-set delay in ms and samples, and the plug-in behind the slowest path. Every track’s inserts, fader and real level in one window, with the main meter in LUFS.</span><span class="rp num" data-pp="$29" data-pid="setmonitor">$29</span></span><span class="rimg"><img src="/img/ui/set-monitor-mixer.jpg" alt="Set Monitor in Ableton Live" width="1320" height="900" loading="lazy"></span></a></li>
+    <li><a class="rrow" href="/m4l/strip-silence"><span class="rl">VOCAL · CUT</span><span class="rt"><b class="rn">Strip Silence</b><span class="rf" data-i18n="n.strip-silence">Cuts the parts of a vocal clip under −38 dB from its loudest point and keeps gaps shorter than 250 ms. Breaths stay, duck by 12 dB, or go. One undo for every track.</span><span class="rp num" data-pp="$19" data-pid="stripsilence">$19</span></span><span class="rimg"><img src="/img/ui/strip-silence-16.png" alt="Strip Silence in Ableton Live" width="1594" height="256" loading="lazy"></span></a></li>
+    <li><a class="rrow" href="/m4l/drum-slicer"><span class="rl">DRUMS · SLICE</span><span class="rt"><b class="rn">Drum Slicer</b><span class="rf" data-i18n="n.drum-slicer">Finds every hit in a drum loop, names it by what plays (Kick, Snare, Kick+Hat) and builds a Drum Rack with MIDI, separate tracks, or audio. Runs inside Live, uploads nothing.</span><span class="rp num" data-pp="$29" data-pid="drumslicer">$29</span></span><span class="rimg"><img src="/img/ui/drum-slicer-131.png" alt="Drum Slicer in Ableton Live" width="627" height="153" loading="lazy"></span></a></li>
+    <li><a class="rrow" href="/m4l/elsewhere"><span class="rl">SPACE</span><span class="rt"><b class="rn">Elsewhere</b><span class="rf" data-i18n="n.elsewhere">14 places to put a sound, built from wood, concrete and metal. One knob moves it from here to there; Distance, Dirt, Room and Walk shape the rest.</span><span class="rp num" data-pp="$29" data-pid="elsewhere">$29</span></span><span class="rimg"><img src="/img/ui/elsewhere-101.png" alt="Elsewhere in Ableton Live" width="990" height="291" loading="lazy"></span></a></li>
+    <li><a class="rrow" href="/m4l/elsewhen"><span class="rl">TIME</span><span class="rt"><b class="rn">Elsewhen</b><span class="rf" data-i18n="n.elsewhen">Eight pads that bend time: stutter, tape stop, reverse and more, played by hand or by a Glitch-style sequencer.</span><span class="rp num" data-pp="$19" data-pid="elsewhen">$19</span></span><span class="rimg"><img src="/img/ui/elsewhen-edit.png" alt="Elsewhen in Ableton Live" width="1264" height="232" loading="lazy"></span></a></li>
+    <li><a class="rrow" href="/m4l/name-tag"><span class="rl">NAMES</span><span class="rt"><b class="rn">Name Tag</b><span class="rf" data-i18n="n.name-tag">Select tracks, click a name, and get Kick 1, Kick 2 by your own rule, so bounces come out with clean names. Colour changes as you pick. Preview first, one undo.</span><span class="rp num" data-pp="$12" data-pid="nametag">$12</span></span><span class="rimg"><img src="/img/ui/name-tag.jpg" alt="Name Tag in Ableton Live" width="2080" height="1280" loading="lazy"></span></a></li>
+  </ul>
+  <a class="bundline press" href="/m4l#bundles"><span data-i18n="n.bund">NEN Complete: five devices in one bundle</span> <span class="rp num" data-pp="$79" data-pid="complete" data-bundle>$79</span><span aria-hidden="true">→</span></a>
+  <h3 class="subh" id="hf-h" data-i18n="n.h2f">Three free ones</h3>
+  <ul class="rack g3">
+    <li><a class="rrow" href="/m4l/hub"><span class="rl">START</span><span class="rt"><b class="rn">HUB</b><span class="rf" data-i18n="n.hub">Opens with Live: the last 25 sets and every template in one list. Type to find, start from a copy, preview before opening.</span><span class="rp num" data-pp="Free" data-pid="hub">Free</span></span><span class="rimg"><img src="/img/ui/hub-181.jpg" alt="HUB in Ableton Live" width="1372" height="1480" loading="lazy"></span></a></li>
+    <li><a class="rrow" href="/m4l/deliver"><span class="rl">BOUNCE</span><span class="rt"><b class="rn">Deliver</b><span class="rf" data-i18n="n.deliver">Tag each track once, then bounce Full, Inst, Acapella, TV and more as 24-bit WAV. Versions that sound the same bounce once, and the files are named for you.</span><span class="rp num" data-pp="Free" data-pid="deliver">Free</span></span><span class="rimg"><img src="/img/ui/deliver.jpg" alt="Deliver in Ableton Live" width="1800" height="1040" loading="lazy"></span></a></li>
+    <li><a class="rrow" href="/m4l/set-monitor-lite"><span class="rl">VIEW</span><span class="rt"><b class="rn">Set Monitor Lite</b><span class="rf" data-i18n="n.set-monitor-lite">The Set Monitor window, view only: every track, group and return with inserts, fader and pan. Editing is in Set Monitor, $29.</span><span class="rp num" data-pp="Free" data-pid="setmonitorlite">Free</span></span><span class="rimg"><img src="/img/ui/set-monitor-lite-10.jpg" alt="Set Monitor Lite in Ableton Live" width="1556" height="400" loading="lazy"></span></a></li>
   </ul>
 </section>
 
 <section class="sec hsec" aria-labelledby="hw-h">
-  <h2 class="h2" id="hw-h" data-i18n="n.h2w">All nine work the same way</h2>
+  <h2 class="h2" id="hw-h" data-i18n="n.h2w">The nine M4L devices work the same way</h2>
   <ul class="facts">
     <li><span class="rl">INSTALL</span><span class="rt"><b data-i18n="n.w1t">Drag the .amxd onto a track</b><span class="rf" data-i18n="n.w1n">Live 12 Suite, or Standard with Max for Live. No installer, no authorisation step.</span></span></li>
     <li><span class="rl">LOCAL</span><span class="rt"><b data-i18n="n.w2t">Runs inside Live</b><span class="rf" data-i18n="n.w2n">Audio never leaves your computer. Nothing is uploaded.</span></span></li>
@@ -411,13 +504,20 @@ h1,h2,h3,p{margin:0}
   </ul>
 </section>
 
+<section class="sec hsec" aria-labelledby="hp-h">
+  <div class="shead"><h2 class="h2" id="hp-h">Plug-in</h2></div>
+  <ul class="rack w-plug">
+    <li><a class="rrow two" href="/plug-in"><span class="rl">SEND · VST3 · AU</span><span class="rt"><b class="rn">AFTERIMAGE Send</b><span class="rf" data-i18n="n.send">Passes a DAW track through untouched and sends it to AFTERIMAGE, so the meters read that track and nothing else. A and B slots for master and reference.</span><span class="tag" data-i18n="n.test">In testing</span></span></a></li>
+  </ul>
+</section>
+
 <section class="sec hsec" aria-labelledby="hn-h">
   <h2 class="h2" id="hn-h" data-i18n="n.h2n">Notes</h2>
   <ul class="notes">
     <li><a href="/support" data-i18n="n.n1">Install a device</a><span data-i18n="n.n1d">Where the .amxd goes and how to add it to Live’s browser.</span></li>
     <li><a href="/support" data-i18n="n.n2">Update without breaking old sets</a><span data-i18n="n.n2d">Overwrite only and keep the old .js files. To use the new version in an old set, delete the device and add it again from the browser.</span></li>
-    <li><a href="/plug-ins/m4l/set-monitor" data-i18n="n.n3">Find the plug-in that adds latency</a><span data-i18n="n.n3d">Set Monitor names the slowest path and the plug-in on it.</span></li>
-    <li><a href="/plug-ins/m4l#bundles" data-i18n="n.n4">Bundles</a><span data-i18n="n.n4d">Space &amp; Time, Cut &amp; Slice and NEN Complete: the same files for less.</span></li>
+    <li><a href="/m4l/set-monitor" data-i18n="n.n3">Find the plug-in that adds latency</a><span data-i18n="n.n3d">Set Monitor names the slowest path and the plug-in on it.</span></li>
+    <li><a href="/m4l#bundles" data-i18n="n.n4">Bundles</a><span data-i18n="n.n4d">Space &amp; Time, Cut &amp; Slice and NEN Complete: the same files for less.</span></li>
   </ul>
 </section>
 </div>
@@ -426,9 +526,9 @@ h1,h2,h3,p{margin:0}
   <div class="view" id="v-plug" hidden>
   <!-- PLUG-INS > M4L -->
   <section class="sec" id="plug-ins-m4l" aria-labelledby="dev-h">
-    <span id="plug-ins" class="sr">Plug-ins</span>
+    <span id="plug-ins" class="sr">M4L</span>
     <div class="dhead band bg-racks">
-      <h2 class="h2 rise" id="dev-h"><span class="soft"><a class="crumb" href="/">NEN STUDIO</a> › <span data-i18n="dev.h1">Plug-ins › M4L</span></span><span data-i18n="dev.h2">Nine devices.</span></h2>
+      <h2 class="h2 rise" id="dev-h"><span class="soft"><a class="crumb" href="/">NEN STUDIO</a> › <span>M4L</span></span><span data-i18n="dev.h2">Nine devices.</span></h2>
       <a class="buy press rise" id="buy" href="https://nodnxd.gumroad.com/l/setmonitor" target="_blank" rel="noopener"><span id="buy-l">Buy Set Monitor</span><span class="num" id="buy-p">$29</span></a>
     </div>
     <div class="dbody">
@@ -453,7 +553,7 @@ h1,h2,h3,p{margin:0}
           <li><span class="v">ADD</span><span class="t"><span data-i18n="b.sm4t">Load a plug-in by name</span><span class="n" data-i18n="b.sm4n">Type part of a name and press Return to put it on the track.</span></span></li>
           <li><span class="v">SNAPSHOT</span><span class="t"><span data-i18n="b.sm5t">Compare a mix, check loudness</span><span class="n" data-i18n="b.sm5n">Save the mix before a change and compare after. The main meter reads LUFS.</span></span></li>
         </ul>
-        <p class="hubx" style="margin:0 0 12px"><span data-i18n="sm.lite">Try it first: Set Monitor Lite is free and shows the same window, view only.</span> <a href="/plug-ins/m4l/set-monitor-lite" data-i18n="sm.liteg">Set Monitor Lite →</a></p>
+        <p class="hubx" style="margin:0 0 12px"><span data-i18n="sm.lite">Try it first: Set Monitor Lite is free and shows the same window, view only.</span> <a href="/m4l/set-monitor-lite" data-i18n="sm.liteg">Set Monitor Lite →</a></p>
         <figure class="win"><img src="/img/ui/set-monitor-mixer.jpg" alt="Set Monitor track list: fader, pan, peak and latency per track, set latency 164.90 ms" width="1320" height="900" loading="lazy"></figure>
         <figure class="win devv"><video class="dv" data-v="set-monitor" data-p="0" controls preload="none" playsinline poster="/img/ui/set-monitor-poster.jpg" width="1920" height="1080"></video></figure>
         <ul class="cards" aria-label="Set Monitor cards">
@@ -588,7 +688,7 @@ h1,h2,h3,p{margin:0}
           <li><span class="v">FULL</span><span class="t"><span data-i18n="b.sl4t">Editing is in Set Monitor</span><span class="n" data-i18n="b.sl4n">Move faders and pans, change inserts and colors, load plug-ins by name and compare mixes in Set Monitor, $29.</span></span></li>
         </ul>
         <figure class="win"><img src="/img/ui/set-monitor-lite-10.jpg" alt="Set Monitor track list: fader, pan, peak and latency per track, set latency 164.90 ms" width="1556" height="400" loading="lazy"><figcaption data-i18n="sl.cap">Lite shows the same list. Changes are locked.</figcaption></figure>
-        <p class="hubx"><span data-i18n="sl.req">Needs Ableton Live 12 with Max for Live. Free on Gumroad (enter $0). It checks once after loading whether a newer version exists; no personal information is sent.</span> <a href="/plug-ins/m4l/set-monitor" data-i18n="sl.full">Set Monitor →</a></p>
+        <p class="hubx"><span data-i18n="sl.req">Needs Ableton Live 12 with Max for Live. Free on Gumroad (enter $0). It checks once after loading whether a newer version exists; no personal information is sent.</span> <a href="/m4l/set-monitor" data-i18n="sl.full">Set Monitor →</a></p>
       </div>
 
     </div>
@@ -613,6 +713,113 @@ h1,h2,h3,p{margin:0}
   </section>
 
   </div>
+  <div class="view" id="v-plugin" hidden>
+  <section class="sec" aria-labelledby="pl-h">
+    <div class="band bg-pads" style="margin-bottom:var(--gap)">
+      <h2 class="h2" id="pl-h"><span class="soft"><a class="crumb" href="/">NEN STUDIO</a> › Plug-in</span><span data-i18n="pl.h">One plug-in, in testing.</span></h2>
+    </div>
+    <ul class="facts">
+      <li><span class="rl">SEND</span><span class="rt"><b data-i18n="pl.1t">AFTERIMAGE Send</b><span class="rf" data-i18n="pl.1n">A VST3 and AU plug-in. The track passes through untouched and a copy goes to the AFTERIMAGE app on the same computer.</span></span></li>
+      <li><span class="rl">A · B</span><span class="rt"><b data-i18n="pl.2t">Two slots: master and reference</b><span class="rf" data-i18n="pl.2n">Put one on the master and one on a reference track, then switch between them in the app.</span></span></li>
+      <li><span class="rl">LINK</span><span class="rt"><b data-i18n="pl.3t">A light shows the connection</b><span class="rf" data-i18n="pl.3n">Orange when it is sending, grey while it waits for the app, red when two plug-ins use the same slot.</span></span></li>
+      <li><span class="rl">STATUS</span><span class="rt"><b data-i18n="pl.4t">Not out yet</b><span class="rf" data-i18n="pl.4n">It builds for Mac as VST3 and AU and passes Apple&rsquo;s AU validation. Testing in real DAWs comes next, then Windows.</span></span></li>
+    </ul>
+    <p class="hubx"><span data-i18n="pl.x">It needs the AFTERIMAGE app to do anything.</span> <a href="/utility/afterimage" data-i18n="n.aigo">See AFTERIMAGE →</a></p>
+  </section>
+  </div>
+
+  <div class="view" id="v-util" hidden>
+  <header class="ai-hero">
+    <p class="eyebrow"><a class="crumb" href="/">NEN AUDIO</a> · Utility · macOS · Windows</p>
+    <h1 class="ai-h1"><span class="ai-word" data-t="AFTERIMAGE">AFTERIMAGE</span><span class="ai-sub" data-i18n="ai.sub">Meters and a visualizer for everything your computer plays</span></h1>
+    <p class="h3p" data-i18n="ai.p">A bar of meters that reads <b>LUFS, true peak, spectrum and stereo</b> from Live, any DAW, Spotify, Apple Music or a browser. It docks to <b>any side of the screen or of your DAW window</b>, and 25 visuals move to the same sound.</p>
+    <div class="ai-buy">
+      <span class="ai-pr num"><b>$19</b><s>$29</s><span data-i18n="ai.launch">launch price</span></span>
+      <a class="btn pri press" id="ai-buy" href="#" target="_blank" rel="noopener" hidden data-i18n="ai.buy">Buy on Gumroad</a>
+      <span class="btn wait" id="ai-wait" data-i18n="ai.soon">Out soon on Gumroad</span>
+      <a class="btn alt press" href="https://www.instagram.com/nenaudio/" target="_blank" rel="noopener" data-i18n="ai.ig">Release news: @nenaudio</a>
+    </div>
+    <p class="ai-note" data-i18n="ai.trial">The first 14 days are free, with every feature.</p>
+    <figure class="ai-shot"><img src="/img/ai/mix.jpg" alt="AFTERIMAGE Mix &amp; Master screen: spectrum analyzer, level meters, short-term LUFS, loudness history, stereo scope and a card of sixteen numbers" width="2800" height="1600" fetchpriority="high"></figure>
+  </header>
+
+  <section class="sec ai-sec" aria-labelledby="ai1">
+    <h2 class="h2" id="ai1" data-i18n="ai.h1">It reads what you hear</h2>
+    <ul class="facts">
+      <li><span class="rl">LUFS</span><span class="rt"><b data-i18n="ai.1at">Momentary, short-term and integrated</b><span class="rf" data-i18n="ai.1an">With true peak and loudness range. Option-click the meter to start integrated again.</span></span></li>
+      <li><span class="rl">NUMBERS</span><span class="rt"><b data-i18n="ai.1bt">Sixteen numbers on one card</b><span class="rf" data-i18n="ai.1bn">True peak, sample peak, PLR, PSR, crest, RMS, balance, correlation, width, mono sum, overs and the time measured.</span></span></li>
+      <li><span class="rl">SPECTRUM</span><span class="rt"><b data-i18n="ai.1ct">Analyzer with a peak line</b><span class="rf" data-i18n="ai.1cn">The loudest point is written out as dB, Hz and note name.</span></span></li>
+      <li><span class="rl">STEREO</span><span class="rt"><b data-i18n="ai.1dt">Scope, correlation and width by band</b><span class="rf" data-i18n="ai.1dn">Low, mid and high width in percent, side level in dB.</span></span></li>
+      <li><span class="rl">HISTORY</span><span class="rt"><b data-i18n="ai.1et">Loudness as a line over time</b><span class="rf" data-i18n="ai.1en">Short-term LUFS drawn against your target.</span></span></li>
+      <li><span class="rl">SOURCE</span><span class="rt"><b data-i18n="ai.1ft">Any sound the computer makes</b><span class="rf" data-i18n="ai.1fn">System sound, or any input including a microphone. Nothing leaves the computer.</span></span></li>
+    </ul>
+  </section>
+
+  <section class="sec ai-sec" aria-labelledby="ai2">
+    <h2 class="h2" id="ai2" data-i18n="ai.h2">It sits where you work</h2>
+    <figure class="ai-bar"><img src="/img/ai/bar.png" alt="AFTERIMAGE as a horizontal bar: visual, waveform, levels, spectrum, stereo scope and LUFS" width="3200" height="300" loading="lazy"></figure>
+    <div class="ai-duo">
+      <ul class="facts">
+      <li><span class="rl">DOCK</span><span class="rt"><b data-i18n="ai.2at">Top, bottom, left, right or floating</b><span class="rf" data-i18n="ai.2an">Left and right stack the meters in a column. Top and bottom lay them in a row.</span></span></li>
+      <li><span class="rl">DAW</span><span class="rt"><b data-i18n="ai.2bt">Attaches to any side of the DAW window</b><span class="rf" data-i18n="ai.2bn">The bar follows the window. When the DAW goes full screen it turns into a floating window and does not cover it.</span></span></li>
+      <li><span class="rl">MIX &amp; MASTER</span><span class="rt"><b data-i18n="ai.2ct">One screen for a mix check</b><span class="rf" data-i18n="ai.2cn">Switch meters on and off in the top row, drag to arrange, or press Auto layout.</span></span></li>
+      <li><span class="rl">RIGHT-CLICK</span><span class="rt"><b data-i18n="ai.2dt">Settings open next to the meter</b><span class="rf" data-i18n="ai.2dn">Right-click a meter and its own card opens on the side that has room.</span></span></li>
+      <li><span class="rl">MENU BAR</span><span class="rt"><b data-i18n="ai.2et">LUFS next to the clock</b><span class="rf" data-i18n="ai.2en">Short-term LUFS as a number or a small level meter in the menu bar.</span></span></li>
+      <li><span class="rl">WINDOW</span><span class="rt"><b data-i18n="ai.2ft">On top, locked, 20 to 100% see-through</b><span class="rf" data-i18n="ai.2fn">T keeps it above every app, L locks it in place, the slider sets how much shows through.</span></span></li>
+      </ul>
+      <figure class="ai-vert"><img src="/img/ai/vert.png" alt="AFTERIMAGE docked on the left as a column of meters" width="520" height="1800" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="sec ai-sec" aria-labelledby="ai3">
+    <h2 class="h2" id="ai3" data-i18n="ai.h3">A visualizer on the same sound</h2>
+    <ul class="ai-vis" style="--n:3">
+      <li><video class="av" muted loop playsinline preload="none" poster="/img/ai/v-eclipse.jpg" data-src="/video/ai-eclipse.mp4" width="720" height="720" aria-label="Eclipse visual"></video><span>Eclipse</span></li>
+      <li><video class="av" muted loop playsinline preload="none" poster="/img/ai/v-seahorse.jpg" data-src="/video/ai-seahorse.mp4" width="720" height="720" aria-label="Seahorse visual"></video><span>Seahorse</span></li>
+      <li><video class="av" muted loop playsinline preload="none" poster="/img/ai/v-chladni.jpg" data-src="/video/ai-chladni.mp4" width="720" height="720" aria-label="Chladni visual"></video><span>Chladni</span></li>
+    </ul>
+    <ul class="facts">
+      <li><span class="rl">VISUALS</span><span class="rt"><b data-i18n="ai.3at">25 visuals, 10 colour styles</b><span class="rf" data-i18n="ai.3an">Click for the next visual, scroll for the next colour style.</span></span></li>
+      <li><span class="rl">COVER</span><span class="rt"><b data-i18n="ai.3bt">Takes the cover of the song playing</b><span class="rf" data-i18n="ai.3bn">With Spotify, Apple Music or YouTube Music in a browser, the cover becomes the image and the colours follow it.</span></span></li>
+      <li><span class="rl">DESKTOP</span><span class="rt"><b data-i18n="ai.3ct">Runs behind your windows</b><span class="rf" data-i18n="ai.3cn">Desktop mode draws under your icons at 30 frames a second, and 10 when the music stops.</span></span></li>
+      <li><span class="rl">REC</span><span class="rt"><b data-i18n="ai.3dt">Records to MP4</b><span class="rf" data-i18n="ai.3dn">The window and the computer&rsquo;s sound, saved to Movies/AFTERIMAGE.</span></span></li>
+    </ul>
+  </section>
+
+  <section class="sec ai-sec" aria-labelledby="ai4">
+    <h2 class="h2" id="ai4" data-i18n="ai.h4">Licence and trial</h2>
+    <ul class="facts">
+      <li><span class="rl">TRIAL</span><span class="rt"><b data-i18n="ai.4at">14 days, every feature</b><span class="rf" data-i18n="ai.4an">No account. The trial starts the first time you open the app.</span></span></li>
+      <li><span class="rl">KEY</span><span class="rt"><b data-i18n="ai.4bt">One key from your Gumroad receipt</b><span class="rf" data-i18n="ai.4bn">Paste it once. The app checks it with Gumroad, then works offline.</span></span></li>
+      <li><span class="rl">RE-CHECK</span><span class="rt"><b data-i18n="ai.4ct">Every 30 days, quietly</b><span class="rf" data-i18n="ai.4cn">Without internet you get 14 more days before it asks to connect once.</span></span></li>
+      <li><span class="rl">PRIVACY</span><span class="rt"><b data-i18n="ai.4dt">Sends the product ID and the key</b><span class="rf" data-i18n="ai.4dn">Nothing about you and nothing about your audio.</span></span></li>
+      <li><span class="rl">MOVE</span><span class="rt"><b data-i18n="ai.4et">One key for your own computers</b><span class="rf" data-i18n="ai.4en">To move it, remove it from the old computer in the licence window first.</span></span></li>
+      <li><span class="rl">UPDATE</span><span class="rt"><b data-i18n="ai.4ft">One check for a newer version</b><span class="rf" data-i18n="ai.4fn">A yellow bar appears when there is one. No user data is sent.</span></span></li>
+    </ul>
+  </section>
+
+  <section class="sec ai-sec" aria-labelledby="ai5">
+    <h2 class="h2" id="ai5" data-i18n="ai.h5">What it needs</h2>
+    <ul class="facts">
+      <li><span class="rl">MAC</span><span class="rt"><b data-i18n="ai.5at">macOS on Apple silicon</b><span class="rf" data-i18n="ai.5an">macOS asks once for Screen &amp; System Audio Recording. Only the sound is used, and nothing is recorded unless you press REC.</span></span></li>
+      <li><span class="rl">WINDOWS</span><span class="rt"><b data-i18n="ai.5bt">Windows, 64-bit</b><span class="rf" data-i18n="ai.5bn">PC sound is captured directly. No permission step.</span></span></li>
+      <li><span class="rl">INSTALL</span><span class="rt"><b data-i18n="ai.5ct">Unzip and drag to Applications</b><span class="rf" data-i18n="ai.5cn">First launch on a Mac: right-click the app and choose Open.</span></span></li>
+      <li><span class="rl">EN · KO · JA</span><span class="rt"><b data-i18n="ai.5dt">English, Korean and Japanese</b><span class="rf" data-i18n="ai.5dn">The app follows the system language, or pick one in settings. The manual comes in all three.</span></span></li>
+    </ul>
+  </section>
+
+  <section class="sec ai-sec" aria-label="Buy">
+    <div class="ai-end">
+      <h2 class="h2">AFTERIMAGE <span class="soft num"><s>$29</s> $19 · <span data-i18n="ai.launch">launch price</span></span></h2>
+      <div class="ai-buy" style="margin:0">
+        <a class="btn pri press" id="ai-buy2" href="#" target="_blank" rel="noopener" hidden data-i18n="ai.buy">Buy on Gumroad</a>
+        <span class="btn wait" id="ai-wait2" data-i18n="ai.soon">Out soon on Gumroad</span>
+        <a class="btn alt press" href="/m4l" data-i18n="ai.m4l">The M4L devices →</a>
+      </div>
+    </div>
+  </section>
+  </div>
+
   <div class="view" id="v-support" hidden>
   <!-- support -->
   <section class="sec" id="support" aria-label="Support">
@@ -635,17 +842,19 @@ h1,h2,h3,p{margin:0}
   <nav class="f-nav" aria-label="Footer">
     <ul>
       <li><a href="/">NEN STUDIO</a></li>
-      <li><a href="/plug-ins/m4l" data-i18n="nav.devices">Plug-ins › M4L</a></li>
-      <li><a href="/plug-ins/m4l/set-monitor">Set Monitor</a></li>
-      <li><a href="/plug-ins/m4l/strip-silence">Strip Silence</a></li>
-      <li><a href="/plug-ins/m4l/drum-slicer">Drum Slicer</a></li>
-      <li><a href="/plug-ins/m4l/elsewhere">Elsewhere</a></li>
-      <li><a href="/plug-ins/m4l/elsewhen">Elsewhen</a></li>
-      <li><a href="/plug-ins/m4l/name-tag">Name Tag</a></li>
-      <li><a href="/plug-ins/m4l/hub">HUB</a></li>
-      <li><a href="/plug-ins/m4l/deliver">Deliver</a></li>
-      <li><a href="/plug-ins/m4l/set-monitor-lite">Set Monitor Lite</a></li>
-      <li><a href="/plug-ins/m4l#bundles" data-i18n="bd.k">Bundles</a></li>
+      <li><a href="/m4l">M4L</a></li>
+      <li><a href="/plug-in">Plug-in</a></li>
+      <li><a href="/utility/afterimage">Utility · AFTERIMAGE</a></li>
+      <li><a href="/m4l/set-monitor">Set Monitor</a></li>
+      <li><a href="/m4l/strip-silence">Strip Silence</a></li>
+      <li><a href="/m4l/drum-slicer">Drum Slicer</a></li>
+      <li><a href="/m4l/elsewhere">Elsewhere</a></li>
+      <li><a href="/m4l/elsewhen">Elsewhen</a></li>
+      <li><a href="/m4l/name-tag">Name Tag</a></li>
+      <li><a href="/m4l/hub">HUB</a></li>
+      <li><a href="/m4l/deliver">Deliver</a></li>
+      <li><a href="/m4l/set-monitor-lite">Set Monitor Lite</a></li>
+      <li><a href="/m4l#bundles" data-i18n="bd.k">Bundles</a></li>
       <li><a href="/support" data-i18n="nav.support">Support</a></li>
     </ul>
   </nav>
@@ -688,7 +897,8 @@ h1,h2,h3,p{margin:0}
       
       'board.say':'Set Monitor로 본 실제 세션: 트랙 32개, 세트 레이턴시 <b>164.90 ms</b>. 트랙을 열면 무엇이 걸려 있는지 보여요.','board.note':'위 카드에 나온 세션의 트랙 이름과 수치. 열: 페이더, 팬, 피크, 레이턴시.',
       'close.h':'가까이서.','cl.1b':'3번 컷, 1.3초','cl.1s':'리드 보컬에 Strip Silence','cl.2b':'느린 플러그인 찾기','cl.2s':'Set Monitor가 범인을 짚어요','cl.3b':'소리로 이름 붙이기','cl.3s':'Drum Slicer가 만든 킷','cl.4b':'마지막 실행 취소','cl.4s':'모든 클립 복구','cl.5b':'입력하고 Return','cl.5s':'플러그인 추가','cl.6b':'리롤','cl.6s':'같은 히트, 새 패턴','cl.7b':'더하면 원래 루프','cl.7s':'Kick, Kick+Crash, Kick+Hat',
-      'faq.h':'자주 묻는 질문','f.say':'Live에서 곡을 끝내는 사람을 위한 작은 도구.','f.city':'서울','f.help':'문의: Gumroad 영수증에 회신해 주세요.','f.go':'디바이스 받기','lb.close':'닫기'
+      'faq.h':'자주 묻는 질문','f.say':'Live에서 곡을 끝내는 사람을 위한 작은 도구.','f.city':'서울','f.help':'문의: Gumroad 영수증에 회신해 주세요.','f.go':'디바이스 받기','lb.close':'닫기',
+      'n.h1':"곡을 끝내는 사람을 위한 작은 도구",'n.p':"Ableton Live용 <b>Max for Live 디바이스 9개<\/b>, Mac·Windows용 <b>미터 겸 비주얼라이저 앱<\/b>, 그리고 시험 중인 플러그인 하나. 전부 내 컴퓨터에서 돌아가요. 아무것도 업로드하지 않아요.",'d.m4l':"디바이스 9개",'d.m4ld':"유료 6개, 무료 3개. Max for Live가 있는 Ableton Live 12용.",'d.plug':"1개 시험 중",'d.plugd':"AFTERIMAGE Send, VST3·AU. 아직 출시 전이에요.",'d.utild':"Mac·Windows용 미터와 비주얼라이저. 출시가 $19.",'n.ai':"컴퓨터에서 나는 모든 소리의 LUFS, 트루 피크, 스펙트럼, 스테레오를 보여주는 바. 화면이나 DAW 창의 어느 쪽에든 붙어요. 같은 소리에 비주얼 25종이 움직여요.",'n.aigo':"AFTERIMAGE 보기 →",'n.all':"디바이스 9개 전체 →",'n.h2w':"M4L 디바이스 9개는 쓰는 법이 같아요",'n.send':"DAW 트랙 소리를 그대로 통과시키면서 AFTERIMAGE로 보내요. 미터가 그 트랙만 읽어요. 마스터와 레퍼런스용 A·B 칸.",'n.test':"시험 중",'pl.h':"플러그인 하나, 시험 중.",'pl.1n':"VST3·AU 플러그인이에요. 트랙 소리는 그대로 지나가고, 복사본이 같은 컴퓨터의 AFTERIMAGE 앱으로 가요.",'pl.2t':"칸 두 개: 마스터와 레퍼런스",'pl.2n':"마스터에 하나, 레퍼런스 트랙에 하나 걸고 앱에서 바꿔 가며 봐요.",'pl.3t':"연결 상태를 불빛으로",'pl.3n':"보내는 중이면 주황, 앱을 기다리면 회색, 같은 칸을 둘이 쓰면 빨강.",'pl.4t':"아직 출시 전",'pl.4n':"Mac용 VST3·AU로 빌드되고 Apple의 AU 검사를 통과했어요. 다음은 실제 DAW 시험, 그다음이 Windows예요.",'pl.x':"AFTERIMAGE 앱이 있어야 쓸 수 있어요.",'ai.sub':"컴퓨터에서 나는 모든 소리를 위한 미터와 비주얼라이저",'ai.p':"Live, 다른 DAW, 스포티파이, 애플 뮤직, 브라우저 소리의 <b>LUFS, 트루 피크, 스펙트럼, 스테레오<\/b>를 읽는 미터 바예요. <b>화면이나 DAW 창의 어느 쪽에든<\/b> 붙고, 같은 소리에 비주얼 25종이 움직여요.",'ai.launch':"출시가",'ai.buy':"Gumroad에서 구매",'ai.soon':"Gumroad 출시 준비 중",'ai.ig':"출시 소식: @nenaudio",'ai.trial':"처음 14일은 모든 기능을 무료로 써요.",'ai.m4l':"M4L 디바이스 보기 →",'ai.h1':"들리는 소리를 그대로 읽어요",'ai.1at':"모멘터리, 숏텀, 인티그레이티드",'ai.1an':"트루 피크와 라우드니스 레인지도 같이. 미터를 Option+클릭하면 인티그레이티드를 처음부터 재요.",'ai.1bt':"카드 한 장에 숫자 16개",'ai.1bn':"트루 피크, 샘플 피크, PLR, PSR, 크레스트, RMS, 밸런스, 코릴레이션, 폭, 모노 합, 오버 횟수, 측정 시간.",'ai.1ct':"피크 선이 있는 분석기",'ai.1cn':"가장 큰 지점을 dB, Hz, 음 이름으로 적어 줘요.",'ai.1dt':"스코프, 코릴레이션, 대역별 폭",'ai.1dn':"저·중·고역 폭은 %로, 사이드 레벨은 dB로.",'ai.1et':"라우드니스를 시간 축 선으로",'ai.1en':"숏텀 LUFS를 목표선과 함께 그려요.",'ai.1ft':"컴퓨터가 내는 모든 소리",'ai.1fn':"시스템 소리, 또는 마이크를 포함한 아무 입력. 소리는 컴퓨터 밖으로 나가지 않아요.",'ai.h2':"작업하는 자리에 붙어요",'ai.2at':"위, 아래, 왼쪽, 오른쪽, 떠 있는 창",'ai.2an':"왼쪽·오른쪽은 미터를 세로로 쌓고, 위·아래는 가로로 늘어놓아요.",'ai.2bt':"DAW 창의 어느 쪽에든 붙어요",'ai.2bn':"바가 창을 따라다녀요. DAW를 전체 화면으로 바꾸면 덮지 않고 떠 있는 창이 돼요.",'ai.2ct':"믹스 확인용 한 화면",'ai.2cn':"맨 윗줄에서 미터를 켜고 끄고, 끌어서 배치하거나 Auto layout을 눌러요.",'ai.2dt':"설정은 미터 바로 옆에",'ai.2dn':"미터를 오른쪽 클릭하면 그 미터의 카드가 자리가 있는 쪽으로 열려요.",'ai.2et':"시계 옆에 LUFS",'ai.2en':"메뉴 막대에 숏텀 LUFS 숫자나 작은 레벨 미터를 띄워요.",'ai.2ft':"항상 위에, 잠금, 투명도 20~100%",'ai.2fn':"T는 모든 앱 위에 두기, L은 자리 고정, 슬라이더는 비치는 정도.",'ai.h3':"같은 소리로 움직이는 비주얼라이저",'ai.3at':"비주얼 25종, 색 스타일 10종",'ai.3an':"클릭하면 다음 비주얼, 스크롤하면 다음 색 스타일.",'ai.3bt':"재생 중인 곡의 커버를 가져와요",'ai.3bn':"스포티파이, 애플 뮤직, 브라우저의 유튜브 뮤직을 틀면 커버가 이미지가 되고 색도 따라가요.",'ai.3ct':"창들 뒤에서 돌아가요",'ai.3cn':"바탕화면 모드는 아이콘 아래에 초당 30장, 음악이 멈추면 10장으로 그려요.",'ai.3dt':"MP4로 녹화",'ai.3dn':"창 화면과 컴퓨터 소리를 동영상/AFTERIMAGE 폴더에 저장해요.",'ai.h4':"라이선스와 체험",'ai.4at':"14일, 모든 기능",'ai.4an':"계정이 필요 없어요. 앱을 처음 연 날부터 체험이 시작돼요.",'ai.4bt':"Gumroad 영수증의 키 하나",'ai.4bn':"한 번만 붙여 넣으면 돼요. Gumroad에서 확인한 뒤에는 오프라인으로 써요.",'ai.4ct':"30일마다 조용히 재확인",'ai.4cn':"인터넷이 없으면 14일을 더 쓰고, 그 뒤에 한 번 연결해 달라고 해요.",'ai.4dt':"보내는 건 상품 ID와 키뿐",'ai.4dn':"사용자 정보도, 소리도 보내지 않아요.",'ai.4et':"키 하나로 내 컴퓨터들에서",'ai.4en':"옮기려면 쓰던 컴퓨터의 라이선스 창에서 먼저 해제해요.",'ai.4ft':"새 버전 확인은 한 번",'ai.4fn':"새 버전이 있으면 노란 띠가 떠요. 사용자 정보는 보내지 않아요.",'ai.h5':"필요한 것",'ai.5at':"Apple 실리콘 Mac의 macOS",'ai.5an':"macOS가 화면 및 시스템 오디오 녹음 권한을 한 번 물어요. 소리만 쓰고, REC를 누르지 않으면 아무것도 녹화하지 않아요.",'ai.5bt':"Windows 64비트",'ai.5bn':"PC 소리를 바로 받아요. 권한 단계가 없어요.",'ai.5ct':"압축을 풀고 응용 프로그램으로",'ai.5cn':"Mac에서 처음 열 때는 앱을 오른쪽 클릭하고 열기를 골라요.",'ai.5dt':"영어, 한국어, 일본어",'ai.5dn':"앱은 시스템 언어를 따르고, 설정에서 고를 수도 있어요. 매뉴얼도 세 언어로 들어 있어요."
     },
     ja:{
       'bd.k':'バンドル','bd.h':'まとめて買うとお得。','bd.lead':'単品と同じファイルを、より安く。','bd.st':'音が鳴る場所と、タイミング。','bd.cs':'ボーカルはきれいに、ドラムはヒットごとに。','bd.nc':'5つのデバイスをひとつに。','bd.buy':'バンドルを購入',
@@ -705,7 +915,8 @@ h1,h2,h3,p{margin:0}
       
       'board.say':'Set Monitorで見た実際のセッション:32トラック、セットレイテンシー<b>164.90 ms</b>。トラックを開くと中身が見えます。','board.note':'上のカードと同じセッションのトラック名と数値。列:フェーダー、パン、ピーク、レイテンシー。',
       'close.h':'クローズアップ。','cl.1b':'3カット、1.3秒','cl.1s':'リードボーカルにStrip Silence','cl.2b':'遅いプラグインを探す','cl.2s':'Set Monitorが原因を示します','cl.3b':'音で名前を付ける','cl.3s':'Drum Slicerのキット','cl.4b':'直前を元に戻す','cl.4s':'全クリップが戻る','cl.5b':'入力してReturn','cl.5s':'プラグインを追加','cl.6b':'リロール','cl.6s':'同じヒット、新しいパターン','cl.7b':'足すと元のループ','cl.7s':'Kick、Kick+Crash、Kick+Hat',
-      'faq.h':'よくある質問','f.say':'Liveで曲を仕上げる人のための小さな道具。','f.city':'ソウル','f.help':'お問い合わせ:Gumroadのレシートに返信してください。','f.go':'デバイスを入手','lb.close':'閉じる'
+      'faq.h':'よくある質問','f.say':'Liveで曲を仕上げる人のための小さな道具。','f.city':'ソウル','f.help':'お問い合わせ:Gumroadのレシートに返信してください。','f.go':'デバイスを入手','lb.close':'閉じる',
+      'n.h1':"曲を仕上げる人のための小さな道具",'n.p':"Ableton Live用の<b>Max for Liveデバイス9つ<\/b>、Mac・Windows用の<b>メーター兼ビジュアライザーアプリ<\/b>、そしてテスト中のプラグインがひとつ。すべて自分のコンピュータで動きます。何もアップロードしません。",'d.m4l':"9つのデバイス",'d.m4ld':"有料6つ、無料3つ。Max for Liveが使えるAbleton Live 12用。",'d.plug':"1つテスト中",'d.plugd':"AFTERIMAGE Send、VST3とAU。まだ発売前です。",'d.utild':"Mac・Windows用のメーターとビジュアライザー。発売価格 $19。",'n.ai':"コンピュータで鳴るすべての音のLUFS、トゥルーピーク、スペクトラム、ステレオを表示するバー。画面やDAWウインドウのどの辺にも付きます。同じ音で25種のビジュアルが動きます。",'n.aigo':"AFTERIMAGEを見る →",'n.all':"9つのデバイスをすべて見る →",'n.h2w':"9つのM4Lデバイスは使い方が同じです",'n.send':"DAWのトラックをそのまま通しながらAFTERIMAGEへ送ります。メーターはそのトラックだけを読みます。マスター用とリファレンス用のA・Bスロット。",'n.test':"テスト中",'pl.h':"プラグインがひとつ、テスト中。",'pl.1n':"VST3とAUのプラグインです。トラックの音はそのまま通り、コピーが同じコンピュータのAFTERIMAGEアプリへ届きます。",'pl.2t':"スロットは2つ:マスターとリファレンス",'pl.2n':"マスターにひとつ、リファレンストラックにひとつ挿して、アプリで切り替えます。",'pl.3t':"接続をライトで表示",'pl.3n':"送信中はオレンジ、アプリを待つ間はグレー、同じスロットを2つが使うと赤。",'pl.4t':"まだ発売前",'pl.4n':"Mac用のVST3とAUとしてビルドされ、AppleのAU検証を通っています。次は実際のDAWでのテスト、その次がWindowsです。",'pl.x':"AFTERIMAGEアプリが必要です。",'ai.sub':"コンピュータで鳴るすべての音のためのメーターとビジュアライザー",'ai.p':"Live、他のDAW、Spotify、Apple Music、ブラウザの音から<b>LUFS、トゥルーピーク、スペクトラム、ステレオ<\/b>を読むメーターバーです。<b>画面やDAWウインドウのどの辺にも<\/b>付き、同じ音で25種のビジュアルが動きます。",'ai.launch':"発売価格",'ai.buy':"Gumroadで購入",'ai.soon':"Gumroadで発売準備中",'ai.ig':"発売のお知らせ:@nenaudio",'ai.trial':"最初の14日間はすべての機能を無料で使えます。",'ai.m4l':"M4Lデバイスを見る →",'ai.h1':"聴こえている音をそのまま読みます",'ai.1at':"モーメンタリー、ショートターム、インテグレーテッド",'ai.1an':"トゥルーピークとラウドネスレンジも表示。メーターをOption+クリックするとインテグレーテッドを最初から測ります。",'ai.1bt':"1枚のカードに16の数値",'ai.1bn':"トゥルーピーク、サンプルピーク、PLR、PSR、クレスト、RMS、バランス、相関、幅、モノ合成、オーバー回数、測定時間。",'ai.1ct':"ピークラインつきのアナライザー",'ai.1cn':"最も大きい点をdB、Hz、音名で表示します。",'ai.1dt':"スコープ、相関、帯域ごとの幅",'ai.1dn':"低・中・高域の幅を%で、サイドのレベルをdBで。",'ai.1et':"ラウドネスを時間軸の線で",'ai.1en':"ショートタームLUFSを目標ラインと一緒に描きます。",'ai.1ft':"コンピュータが出すすべての音",'ai.1fn':"システムの音、またはマイクを含む任意の入力。音はコンピュータの外に出ません。",'ai.h2':"作業する場所に置けます",'ai.2at':"上、下、左、右、または浮動ウインドウ",'ai.2an':"左右ではメーターを縦に積み、上下では横に並べます。",'ai.2bt':"DAWウインドウのどの辺にも付きます",'ai.2bn':"バーはウインドウについて動きます。DAWをフルスクリーンにすると、覆わずに浮動ウインドウになります。",'ai.2ct':"ミックス確認用の1画面",'ai.2cn':"上の列でメーターをオン・オフし、ドラッグで配置するか、Auto layoutを押します。",'ai.2dt':"設定はメーターのすぐ横に",'ai.2dn':"メーターを右クリックすると、そのメーターのカードが空いている側に開きます。",'ai.2et':"時計の横にLUFS",'ai.2en':"メニューバーにショートタームLUFSの数値か小さなレベルメーターを表示します。",'ai.2ft':"最前面、ロック、不透明度20〜100%",'ai.2fn':"Tですべてのアプリの上に、Lで位置を固定、スライダーで透け具合を決めます。",'ai.h3':"同じ音で動くビジュアライザー",'ai.3at':"ビジュアル25種、カラースタイル10種",'ai.3an':"クリックで次のビジュアル、スクロールで次のカラースタイル。",'ai.3bt':"再生中の曲のジャケットを使います",'ai.3bn':"Spotify、Apple Music、ブラウザのYouTube Musicを再生すると、ジャケットが画像になり、色も合わせて変わります。",'ai.3ct':"ウインドウの後ろで動きます",'ai.3cn':"デスクトップモードはアイコンの下に毎秒30フレーム、音楽が止まると10フレームで描きます。",'ai.3dt':"MP4で録画",'ai.3dn':"ウインドウの映像とコンピュータの音を ムービー/AFTERIMAGE に保存します。",'ai.h4':"ライセンスと体験版",'ai.4at':"14日間、すべての機能",'ai.4an':"アカウントは不要です。アプリを初めて開いた日から体験が始まります。",'ai.4bt':"Gumroadの領収書にあるキーひとつ",'ai.4bn':"一度貼り付けるだけ。Gumroadで確認したあとはオフラインで使えます。",'ai.4ct':"30日ごとに静かに再確認",'ai.4cn':"インターネットがない場合はさらに14日使え、その後一度接続するよう案内します。",'ai.4dt':"送るのは製品IDとキーだけ",'ai.4dn':"ユーザー情報も音声も送りません。",'ai.4et':"ひとつのキーで自分のコンピュータに",'ai.4en':"移すときは、先に元のコンピュータのライセンス画面で解除します。",'ai.4ft':"新しいバージョンの確認は一度",'ai.4fn':"ある場合は黄色いバーが出ます。ユーザー情報は送りません。",'ai.h5':"必要なもの",'ai.5at':"AppleシリコンMacのmacOS",'ai.5an':"macOSが「画面とシステムオーディオの収録」の許可を一度求めます。使うのは音だけで、RECを押さない限り何も録画しません。",'ai.5bt':"Windows 64ビット",'ai.5bn':"PCの音を直接取り込みます。許可の手順はありません。",'ai.5ct':"解凍してアプリケーションへ",'ai.5cn':"Macで初めて開くときは、アプリを右クリックして「開く」を選びます。",'ai.5dt':"英語、韓国語、日本語",'ai.5dn':"アプリはシステムの言語に合わせ、設定で選ぶこともできます。マニュアルも3言語で入っています。"
     }
   };
   var FAQ={
@@ -780,7 +991,7 @@ h1,h2,h3,p{margin:0}
     document.querySelectorAll('video.dv').forEach(function(v){var n=v.getAttribute('data-v'),vs='/video/'+n+(v.getAttribute('data-p')==='1'?'':'-'+lang)+'.mp4?v=2';if(v.getAttribute('data-s')!==vs){v.setAttribute('data-s',vs);var was=!v.paused;v.src=vs;if(was&&v.play)v.play()}});
   }
   tabs.forEach(function(t,i){
-    t.addEventListener('click',function(){selectDev(t.getAttribute('data-dev'));try{history.replaceState(null,'','/plug-ins/m4l/'+t.getAttribute('data-dev'))}catch(e){}});
+    t.addEventListener('click',function(){selectDev(t.getAttribute('data-dev'));try{history.replaceState(null,'','/m4l/'+t.getAttribute('data-dev'))}catch(e){}});
     t.addEventListener('keydown',function(e){var k=e.key,j=i;
       if(k==='ArrowDown'||k==='ArrowRight')j=(i+1)%tabs.length;else if(k==='ArrowUp'||k==='ArrowLeft')j=(i+tabs.length-1)%tabs.length;else return;
       e.preventDefault();selectDev(tabs[j].getAttribute('data-dev'),true);});
@@ -813,24 +1024,37 @@ h1,h2,h3,p{margin:0}
   [].slice.call(document.querySelectorAll('.lang button')).forEach(function(b){b.addEventListener('click',function(){applyLang(b.getAttribute('data-lang'))})});
 
   /* views: home, plug-ins page, support page */
-  var V={home:document.getElementById('v-home'),plug:document.getElementById('v-plug'),support:document.getElementById('v-support')};
+  var V={home:document.getElementById('v-home'),plug:document.getElementById('v-plug'),plugin:document.getElementById('v-plugin'),util:document.getElementById('v-util'),support:document.getElementById('v-support')};
+  /* AFTERIMAGE: put the Gumroad address here when the product exists; until then the page says it is out soon */
+  var AI={url:''};
+  (function(){['','2'].forEach(function(x){var b=document.getElementById('ai-buy'+x),w=document.getElementById('ai-wait'+x);if(!b||!w)return;if(AI.url){b.href=AI.url;b.hidden=false;w.hidden=true}})})();
   function route(){
     var path=location.pathname.replace(/\/+$/,''),h=location.hash.slice(1),v='home',m;
-    if((m=path.match(/^\/plug-ins\/m4l\/([a-z-]+)$/))&&DEV[m[1]]){v='plug';selectDev(m[1]);}
-    else if(/^\/plug-ins(\/m4l)?$/.test(path))v='plug';
+    if((m=path.match(/^\/(?:plug-ins\/)?m4l\/([a-z-]+)$/))&&DEV[m[1]]){v='plug';selectDev(m[1]);}
+    else if(/^\/(plug-ins(\/m4l)?|m4l)$/.test(path))v='plug';
+    else if(path==='/plug-in')v='plugin';
+    else if(/^\/utility(\/afterimage)?$/.test(path)||path==='/afterimage')v='util';
     else if(path==='/support')v='support';
     else if((m=h.match(/^plug-ins-m4l-(.+)$/))&&DEV[m[1]]){v='plug';selectDev(m[1]);}
     else if(h==='plug-ins'||h==='plug-ins-m4l')v='plug';
     else if(h==='support')v='support';
     Object.keys(V).forEach(function(k){V[k].hidden=k!==v});
     [].slice.call(document.querySelectorAll('.pre')).forEach(function(el){el.classList.remove('pre')});
-    document.title=v==='plug'?'Plug-ins › M4L · NEN STUDIO':v==='support'?'Support · NEN STUDIO':'NEN STUDIO';
+    document.title=v==='plug'?'M4L · NEN STUDIO':v==='plugin'?'Plug-in · NEN STUDIO':v==='util'?'AFTERIMAGE · NEN AUDIO':v==='support'?'Support · NEN STUDIO':'NEN STUDIO';
+    document.documentElement.className=v==='util'?'w-util':'';
+    [].slice.call(document.querySelectorAll('.links a[data-nav]')).forEach(function(a){if(a.getAttribute('data-nav')===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+    if(v==='util'){var w=document.querySelector('.ai-word');if(w){w.classList.remove('play');w.offsetWidth;w.classList.add('play')}armVis()}
   }
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('a[href^="/"]');
     if(!a||e.metaKey||e.ctrlKey||e.shiftKey||a.target==='_blank'||a.hasAttribute('download'))return;
     e.preventDefault();history.pushState(null,'',a.getAttribute('href'));route();jump();
   });
+  var visIO=null;
+  function armVis(){var vs=[].slice.call(document.querySelectorAll('video.av'));if(!vs.length||!('IntersectionObserver' in window))return;
+    var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(still)return;
+    if(!visIO)visIO=new IntersectionObserver(function(es){es.forEach(function(en){var v=en.target;if(en.isIntersecting){if(!v.src)v.src=v.getAttribute('data-src');var p=v.play&&v.play();if(p&&p.catch)p.catch(function(){})}else if(v.pause)v.pause()})},{threshold:.35});
+    vs.forEach(function(v){visIO.observe(v)})}
   function jump(){var t=location.hash&&/^#[a-z-]+$/.test(location.hash)&&document.getElementById(location.hash.slice(1));if(t&&!t.closest('[hidden]'))t.scrollIntoView();else window.scrollTo(0,0)}
   window.addEventListener('popstate',route);
 
@@ -871,7 +1095,7 @@ h1,h2,h3,p{margin:0}
     if(P&&hs){hs.hidden=false;document.getElementById('hs-p').textContent='−'+P.pct+'%';
       document.getElementById('hs-l').textContent=P.label[lang]||P.label.en;document.getElementById('hs-line').textContent=P.line[lang]||P.line.en;
       document.getElementById('hs-u').textContent=P.until[lang]||P.until.en;
-      document.getElementById('h-shop').textContent={en:'Shop the sale',ko:'세일 보러 가기',ja:'セールを見る'}[lang]||'Shop the sale';}
+      var hsb=document.getElementById('h-shop');if(hsb)hsb.textContent={en:'Shop the sale',ko:'세일 보러 가기',ja:'セールを見る'}[lang]||'Shop the sale';}
     tabs.forEach(function(t){var id=t.getAttribute('data-dev'),d=DEV[id],n=t.querySelector('.num');if(!d||d.free||!n)return;
       var v=n.textContent.split('·')[0].trim(),base=id==='name-tag'?'$12':d.price,s=pr(base,id.replace(/-/g,''),false);
       n.innerHTML=v+' · '+(s?'<s>'+base+'</s> '+s.now:base);});
