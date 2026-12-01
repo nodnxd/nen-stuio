@@ -451,6 +451,12 @@ html,body{transition:background-color 320ms ease}
 .w-cs .btn.alt:hover{background:#e3e0d9}
 .w-cs .tag{background:var(--ground)}
 .w-m4l .mark{background:var(--accent)}
+/* M4L: the device list runs sideways like a chain; the wheel moves it */
+#plug-ins-m4l .dbody{grid-template-columns:1fr;gap:20px}
+#plug-ins-m4l .tabs{display:flex;align-items:stretch;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#3a3a37 transparent;padding-bottom:10px;position:sticky;top:0;z-index:5;background:var(--ground);padding-top:8px}
+#plug-ins-m4l .tab{flex:0 0 auto;min-width:150px}
+#plug-ins-m4l .tabsep{flex:0 0 auto;writing-mode:vertical-rl;transform:rotate(180deg);margin:0 4px 0 10px;padding:0;font-size:12px;letter-spacing:.18em;align-self:center}
+#plug-ins-m4l .tabsep:first-child{margin-left:0}
 .panel.dropin .bands li,.panel.dropin figure,.panel.dropin .cards li,.panel.dropin .bgrid li,.panel.dropin .hubx,.panel.dropin .bsub{animation:pdrop 560ms var(--ease-out) calc(var(--i,0)*55ms) both}
 @keyframes pdrop{0%{transform:translateY(-22px);opacity:0}100%{transform:none;opacity:1}}
 .bgrid.one{grid-template-columns:1fr;max-width:880px;margin-top:0}
@@ -1260,6 +1266,9 @@ html,body{transition:background-color 320ms ease}
     function step(d){var li=r.querySelector('li');if(!li)return;r.scrollBy({left:d*(li.getBoundingClientRect().width+8),behavior:'smooth'})}
     function upd(){pv.disabled=r.scrollLeft<4;nx.disabled=r.scrollLeft+r.clientWidth>=r.scrollWidth-4}
     pv.addEventListener('click',function(){step(-1)});nx.addEventListener('click',function(){step(1)});r.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd();window.csUpd=upd;})();
+  (function(){var r=document.querySelector('#plug-ins-m4l .tabs');if(!r)return;
+    r.addEventListener('wheel',function(e){if(Math.abs(e.deltaX)>Math.abs(e.deltaY))return;var max=r.scrollWidth-r.clientWidth;if(max<=0)return;var at=r.scrollLeft;
+      if((e.deltaY>0&&at>=max-1)||(e.deltaY<0&&at<=0))return;e.preventDefault();r.scrollLeft=at+e.deltaY;},{passive:false});})();
   function replay(el){if(!el)return;el.classList.remove('play');el.offsetWidth;el.classList.add('play')}
   function applyLang(l){
     lang=l;document.documentElement.lang=l;
