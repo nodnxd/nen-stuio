@@ -451,6 +451,14 @@ html,body{transition:background-color 320ms ease}
 .w-cs .btn.alt:hover{background:#e3e0d9}
 .w-cs .tag{background:var(--ground)}
 .w-m4l .mark{background:var(--accent)}
+.panel.dropin .bands li,.panel.dropin figure,.panel.dropin .cards li,.panel.dropin .bgrid li,.panel.dropin .hubx{animation:pdrop 560ms var(--ease-out) calc(var(--i,0)*55ms) both}
+@keyframes pdrop{0%{transform:translateY(-22px);opacity:0}100%{transform:none;opacity:1}}
+.bgrid.one{grid-template-columns:1fr;max-width:880px;margin-top:0}
+.bgrid.one .bcard{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+.bgrid.one .bcard img{grid-row:1/3;height:100%}
+.bgrid.one .bcard .buy{align-self:end}
+@media (max-width:860px){.bgrid.one .bcard{grid-template-columns:1fr}.bgrid.one .bcard img{grid-row:auto}}
+@media (prefers-reduced-motion:reduce){.panel.dropin *{animation:none!important}}
 .dhead.band.m4l-buy{min-height:0;padding:12px;justify-content:flex-end;background:transparent}
 .cs-hero,.m4l-hero{max-width:1320px;margin-inline:auto;padding:clamp(40px,6vw,88px) 0 0;display:grid;gap:20px}
 .cs-h1,.m4l-h1{display:grid;gap:clamp(14px,2vw,26px)}
@@ -467,8 +475,11 @@ html,body{transition:background-color 320ms ease}
 .cs-main video{display:block;width:100%;height:auto;background:#0c0c0b}
 .cs-shot img{display:block;width:100%;height:auto}
 .cs-finder{display:grid;align-content:start;background:#1e1e1e;border-color:#1e1e1e}
-.cs-clips{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap)}
-.cs-clips li{position:relative;border-radius:var(--r);overflow:hidden;background:#0c0c0b;aspect-ratio:16/9}
+.cs-clips{list-style:none;margin:0;padding:0 0 10px;display:flex;gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:#b9b5ab transparent}
+.cs-clips li{position:relative;flex:0 0 calc(50% - var(--gap)/2);scroll-snap-align:start;border-radius:var(--r);overflow:hidden;background:#0c0c0b;aspect-ratio:16/9}
+.cs-nav{display:flex;gap:6px}
+.cs-nav button{all:unset;box-sizing:border-box;display:grid;place-items:center;width:48px;height:48px;border-radius:var(--r);background:var(--ink);color:var(--ground);font:800 20px/1 var(--face);cursor:pointer;transition:transform 160ms var(--ease-out),opacity 160ms ease}
+.cs-nav button:active{transform:scale(.94)}.cs-nav button[disabled]{opacity:.25;cursor:default}
 .cs-clips video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .feat .fi-cs{border-radius:var(--r)}
 .feat .fi-cs video{display:block;width:100%;height:auto;background:#0c0c0b}
@@ -486,8 +497,8 @@ html,body{transition:background-color 320ms ease}
 .chain.play li{animation:slot 620ms var(--ease-out) var(--dl,0ms) both}
 @keyframes slot{0%{transform:translateX(40px);opacity:0}100%{transform:none;opacity:1}}
 :lang(ko) .cs-sub,:lang(ko) .m4l-sub{word-break:keep-all}
-@media (max-width:1000px){.cs-top{grid-template-columns:1fr}.cs-finder{max-width:340px}.cs-clips{grid-template-columns:1fr 1fr}}
-@media (max-width:640px){.cs-clips{grid-template-columns:1fr}}
+@media (max-width:1000px){.cs-top{grid-template-columns:1fr}.cs-finder{max-width:340px}}
+@media (max-width:640px){.cs-clips li{flex-basis:88%}}
 @media (prefers-reduced-motion:reduce){.cs-word.play i,.m4l-word.play i,.chain.play li{animation:none}}
 </style>
 <script src="/promo.js?v=2"></script>
@@ -615,16 +626,21 @@ html,body{transition:background-color 320ms ease}
     </div>
     <div class="dbody">
       <div class="tabs" role="tablist" aria-label="Devices">
+        <p class="tabsep" style="margin-top:0" aria-hidden="true" data-i18n="tab.free">FREE</p>
+        <button class="tab press" role="tab" id="t-hub" aria-controls="p-hub" aria-selected="false" tabindex="-1" data-dev="hub"><b>HUB</b><span class="num">v1.8.1 · Free</span></button>
+        <button class="tab press" role="tab" id="t-deliver" aria-controls="p-deliver" aria-selected="false" tabindex="-1" data-dev="deliver"><b>Deliver</b><span class="num">v1.0.0 · Free</span></button>
+        <button class="tab press" role="tab" id="t-set-monitor-lite" aria-controls="p-set-monitor-lite" aria-selected="false" tabindex="-1" data-dev="set-monitor-lite"><b>Set Monitor Lite</b><span class="num">v1.0 · Free</span></button>
+        <p class="tabsep" aria-hidden="true" data-i18n="tab.dev">DEVICES</p>
         <button class="tab press" role="tab" id="t-set-monitor" aria-controls="p-set-monitor" aria-selected="true" data-dev="set-monitor"><b>Set Monitor</b><span class="num">v4.12 · $29</span></button>
         <button class="tab press" role="tab" id="t-strip-silence" aria-controls="p-strip-silence" aria-selected="false" tabindex="-1" data-dev="strip-silence"><b>Strip Silence</b><span class="num">v1.6 · $19</span></button>
         <button class="tab press" role="tab" id="t-drum-slicer" aria-controls="p-drum-slicer" aria-selected="false" tabindex="-1" data-dev="drum-slicer"><b>Drum Slicer</b><span class="num">v1.3.1 · $29</span></button>
         <button class="tab press" role="tab" id="t-elsewhere" aria-controls="p-elsewhere" aria-selected="false" tabindex="-1" data-dev="elsewhere"><b>Elsewhere</b><span class="num">v1.0.1 · $29</span></button>
         <button class="tab press" role="tab" id="t-elsewhen" aria-controls="p-elsewhen" aria-selected="false" tabindex="-1" data-dev="elsewhen"><b>Elsewhen</b><span class="num">v1.1 · $19</span></button>
         <button class="tab press" role="tab" id="t-name-tag" aria-controls="p-name-tag" aria-selected="false" tabindex="-1" data-dev="name-tag"><b>Name Tag</b><span class="num nt-num">v1.3.0 · <s>$12</s> $8.40</span></button>
-        <p class="tabsep" aria-hidden="true" data-i18n="tab.free">FREE</p>
-        <button class="tab press" role="tab" id="t-hub" aria-controls="p-hub" aria-selected="false" tabindex="-1" data-dev="hub"><b>HUB</b><span class="num">v1.8.1 · Free</span></button>
-        <button class="tab press" role="tab" id="t-deliver" aria-controls="p-deliver" aria-selected="false" tabindex="-1" data-dev="deliver"><b>Deliver</b><span class="num">v1.0.0 · Free</span></button>
-        <button class="tab press" role="tab" id="t-set-monitor-lite" aria-controls="p-set-monitor-lite" aria-selected="false" tabindex="-1" data-dev="set-monitor-lite"><b>Set Monitor Lite</b><span class="num">v1.0 · Free</span></button>
+        <p class="tabsep" id="bundles" aria-hidden="true" data-i18n="bd.k">BUNDLES</p>
+        <button class="tab press tb" role="tab" id="t-space-time" aria-controls="p-space-time" aria-selected="false" tabindex="-1" data-dev="space-time"><b>Space &amp; Time</b><span class="num">×2 · $39</span></button>
+        <button class="tab press tb" role="tab" id="t-cut-slice" aria-controls="p-cut-slice" aria-selected="false" tabindex="-1" data-dev="cut-slice"><b>Cut &amp; Slice</b><span class="num">×2 · $39</span></button>
+        <button class="tab press tb" role="tab" id="t-complete" aria-controls="p-complete" aria-selected="false" tabindex="-1" data-dev="complete"><b>NEN Complete</b><span class="num">×5 · $79</span></button>
       </div>
 
       <div class="panel" role="tabpanel" id="p-set-monitor" aria-labelledby="t-set-monitor">
@@ -772,27 +788,32 @@ html,body{transition:background-color 320ms ease}
         <figure class="win"><img src="/img/ui/set-monitor-lite-10.jpg" alt="Set Monitor track list: fader, pan, peak and latency per track, set latency 164.90 ms" width="1556" height="400" loading="lazy"><figcaption data-i18n="sl.cap">Lite shows the same list. Changes are locked.</figcaption></figure>
         <p class="hubx"><span data-i18n="sl.req">Needs Ableton Live 12 with Max for Live. Free on Gumroad (enter $0). It checks once after loading whether a newer version exists; no personal information is sent.</span> <a href="/m4l/set-monitor" data-i18n="sl.full">Set Monitor →</a></p>
       </div>
-
-    </div>
-  </section>
-
-  <section class="sec bund" id="bundles" aria-labelledby="bund-h">
-    <div class="bhead">
-      <h2 class="h2 rise" id="bund-h"><span class="soft" data-i18n="bd.k">Bundles</span><span data-i18n="bd.h">Buy them together.</span></h2>
-      <p class="lead" data-i18n="bd.lead">The same files as the single devices, for less.</p>
-    </div>
-    <ul class="bgrid">
-      <li class="bcard rise"><img src="/img/bundle/spacetime.jpg" alt="Space &amp; Time bundle: Elsewhere and Elsewhen" width="1600" height="900" loading="lazy">
+      <div class="panel" role="tabpanel" id="p-space-time" aria-labelledby="t-space-time" hidden>
+        <p class="hubx" style="margin:0 0 12px" data-i18n="bd.lead">The same files as the single devices, for less.</p>
+        <ul class="bgrid one"><li class="bcard"><img src="/img/bundle/spacetime.jpg" alt="Space &amp; Time bundle: Elsewhere and Elsewhen" width="1600" height="900" loading="lazy">
         <div class="bt"><h3>Space &amp; Time</h3><p class="bc">Elsewhere + Elsewhen</p><p class="bc" data-i18n="bd.st">Where a sound plays, and when.</p><p class="bp"><b>$39</b><s>$48</s></p></div>
-        <a class="buy press" href="https://nodnxd.gumroad.com/l/spacetime" target="_blank" rel="noopener"><span data-i18n="bd.buy">Buy the bundle</span><span aria-hidden="true">→</span></a></li>
-      <li class="bcard rise"><img src="/img/bundle/cutslice.jpg" alt="Cut &amp; Slice bundle: Strip Silence and Drum Slicer" width="1600" height="900" loading="lazy">
+        <a class="buy press" href="https://nodnxd.gumroad.com/l/spacetime" target="_blank" rel="noopener"><span data-i18n="bd.buy">Buy the bundle</span><span aria-hidden="true">→</span></a></li></ul>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p-cut-slice" aria-labelledby="t-cut-slice" hidden>
+        <p class="hubx" style="margin:0 0 12px" data-i18n="bd.lead">The same files as the single devices, for less.</p>
+        <ul class="bgrid one"><li class="bcard"><img src="/img/bundle/cutslice.jpg" alt="Cut &amp; Slice bundle: Strip Silence and Drum Slicer" width="1600" height="900" loading="lazy">
         <div class="bt"><h3>Cut &amp; Slice</h3><p class="bc">Strip Silence + Drum Slicer</p><p class="bc" data-i18n="bd.cs">Clean the vocals. Chop the drums.</p><p class="bp"><b>$39</b><s>$48</s></p></div>
-        <a class="buy press" href="https://nodnxd.gumroad.com/l/cutslice" target="_blank" rel="noopener"><span data-i18n="bd.buy">Buy the bundle</span><span aria-hidden="true">→</span></a></li>
-      <li class="bcard all rise"><img src="/img/bundle/complete.jpg?v=2" alt="NEN Complete: 5 devices in one bundle" width="1600" height="900" loading="lazy">
+        <a class="buy press" href="https://nodnxd.gumroad.com/l/cutslice" target="_blank" rel="noopener"><span data-i18n="bd.buy">Buy the bundle</span><span aria-hidden="true">→</span></a></li></ul>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p-complete" aria-labelledby="t-complete" hidden>
+        <p class="hubx" style="margin:0 0 12px" data-i18n="bd.lead">The same files as the single devices, for less.</p>
+        <ul class="bgrid one"><li class="bcard all"><img src="/img/bundle/complete.jpg?v=2" alt="NEN Complete: 5 devices in one bundle" width="1600" height="900" loading="lazy">
         <div class="bt"><h3>NEN Complete</h3><p class="bc">Set Monitor + Elsewhere + Elsewhen + Strip Silence + Drum Slicer</p><p class="bc" data-i18n="bd.nc">5 devices in one bundle.</p><p class="bp"><b>$79</b><s>$125</s></p></div>
-        <a class="buy press" href="https://nodnxd.gumroad.com/l/complete" target="_blank" rel="noopener"><span data-i18n="bd.buy">Buy the bundle</span><span aria-hidden="true">→</span></a></li>
-    </ul>
+        <a class="buy press" href="https://nodnxd.gumroad.com/l/complete" target="_blank" rel="noopener"><span data-i18n="bd.buy">Buy the bundle</span><span aria-hidden="true">→</span></a></li></ul>
+      </div>
+
+
+    </div>
   </section>
+
+  
 
   </div>
   <div class="view" id="v-cs" hidden>
@@ -812,8 +833,8 @@ html,body{transition:background-color 320ms ease}
   </header>
 
   <section class="sec hsec" aria-labelledby="csv">
-    <h2 class="h2" id="csv" style="margin-bottom:22px" data-i18n="cs.vh">Each step, in the app</h2>
-    <ul class="cs-clips">
+    <div class="shead"><h2 class="h2" id="csv" data-i18n="cs.vh">Each step, in the app</h2><div class="cs-nav"><button type="button" id="cs-prev" aria-label="Previous">←</button><button type="button" id="cs-next" aria-label="Next">→</button></div></div>
+    <ul class="cs-clips" id="cs-clips">
       <li><video class="av csl" muted loop playsinline preload="none" width="1920" height="1080" data-en="/video/cs/c-analyze-en.mp4" data-ko="/video/cs/c-analyze-ko.mp4" data-pen="/img/cs/c-analyze-en.jpg" data-pko="/img/cs/c-analyze-ko.jpg" poster="/img/cs/c-analyze-en.jpg" data-src="/video/cs/c-analyze-en.mp4" aria-label="Analyze"></video></li>
       <li><video class="av csl" muted loop playsinline preload="none" width="1920" height="1080" data-en="/video/cs/c-group-en.mp4" data-ko="/video/cs/c-group-ko.mp4" data-pen="/img/cs/c-group-en.jpg" data-pko="/img/cs/c-group-ko.jpg" poster="/img/cs/c-group-en.jpg" data-src="/video/cs/c-group-en.mp4" aria-label="Group"></video></li>
       <li><video class="av csl" muted loop playsinline preload="none" width="1920" height="1080" data-en="/video/cs/c-spot-en.mp4" data-ko="/video/cs/c-spot-ko.mp4" data-pen="/img/cs/c-spot-en.jpg" data-pko="/img/cs/c-spot-ko.jpg" poster="/img/cs/c-spot-en.jpg" data-src="/video/cs/c-spot-en.mp4" aria-label="Spot"></video></li>
@@ -823,7 +844,7 @@ html,body{transition:background-color 320ms ease}
       <li><video class="av csl" muted loop playsinline preload="none" width="1920" height="1080" data-en="/video/cs/c-verify-en.mp4" data-ko="/video/cs/c-verify-ko.mp4" data-pen="/img/cs/c-verify-en.jpg" data-pko="/img/cs/c-verify-ko.jpg" poster="/img/cs/c-verify-en.jpg" data-src="/video/cs/c-verify-en.mp4" aria-label="Verify"></video></li>
       <li><video class="av csl" muted loop playsinline preload="none" width="1920" height="1080" data-en="/video/cs/c-result-en.mp4" data-ko="/video/cs/c-result-ko.mp4" data-pen="/img/cs/c-result-en.jpg" data-pko="/img/cs/c-result-ko.jpg" poster="/img/cs/c-result-en.jpg" data-src="/video/cs/c-result-en.mp4" aria-label="Result"></video></li>
       </ul>
-    <figure class="cs-shot" style="margin-top:var(--gap)"><img src="/img/cs/app-libraries.jpg" alt="Collect &amp; Sort after Analyze: six songs with pre-bounce and Melodyne flags, and the sample folders to leave in place with file counts" width="1180" height="745" loading="lazy"></figure>
+    <figure class="cs-shot" style="margin-top:var(--gap);max-width:1182px"><img src="/img/cs/app-libraries.png" alt="Collect &amp; Sort after Analyze: six songs with pre-bounce and Melodyne flags, and the sample folders to leave in place with file counts" width="1180" height="745" loading="lazy"></figure>
   </section>
 
   <section class="sec hsec" aria-labelledby="cs0">
@@ -1052,7 +1073,10 @@ html,body{transition:background-color 320ms ease}
     'name-tag':(Date.now()>Date.parse('2026-12-07T23:59:59+09:00'))?{name:'Name Tag',price:'$12',url:'https://nodnxd.gumroad.com/l/nametag'}:{name:'Name Tag',price:'$8.40',url:'https://nodnxd.gumroad.com/l/nametag/NAMETAG30'},
     'hub':{name:'HUB',price:'Free',url:'/downloads/HUB_v1.8.1.zip',free:true},
     'deliver':{name:'Deliver',price:'Free',url:'/downloads/Deliver_v1.0.0.zip',free:true},
-    'set-monitor-lite':{name:'Set Monitor Lite',price:'Free',url:'https://nodnxd.gumroad.com/l/setmonitorlite',free:true,ext:true}
+    'set-monitor-lite':{name:'Set Monitor Lite',price:'Free',url:'https://nodnxd.gumroad.com/l/setmonitorlite',free:true,ext:true},
+    'space-time':{name:'Space & Time',price:'$39',url:'https://nodnxd.gumroad.com/l/spacetime',bundle:true},
+    'cut-slice':{name:'Cut & Slice',price:'$39',url:'https://nodnxd.gumroad.com/l/cutslice',bundle:true},
+    'complete':{name:'NEN Complete',price:'$79',url:'https://nodnxd.gumroad.com/l/complete',bundle:true}
   };
   var T={
     ko:{
@@ -1143,8 +1167,8 @@ html,body{transition:background-color 320ms ease}
     ko:function(r){return '페이더 '+r.f+' dB · 팬 '+r.p+' · 피크 '+r.k+' dB · 레이턴시 '+r.l+' ms'+(r.m?' · 뮤트':'')+(r.ins?'<br>인서트: '+r.ins:'')},
     ja:function(r){return 'フェーダー '+r.f+' dB · パン '+r.p+' · ピーク '+r.k+' dB · レイテンシー '+r.l+' ms'+(r.m?' · ミュート':'')+(r.ins?'<br>インサート: '+r.ins:'')}
   };
-  Object.assign(T.ko,{'cs.sub':"엉킨 Live 프로젝트 폴더를 넣으면, 곡마다 깔끔한 프로젝트 하나로",'cs.vh':"단계마다, 실제 앱 화면으로",'m4.sub':"Live 트랙에 올려 쓰는 디바이스 9개"});
-  Object.assign(T.ja,{'cs.sub':"散らかったLiveプロジェクトフォルダから、曲ごとに整ったプロジェクトを1つずつ",'cs.vh':"各ステップを実際のアプリ画面で",'m4.sub':"Liveのトラックに載せて使う9つのデバイス"});
+  Object.assign(T.ko,{'tab.dev':"디바이스",'cs.sub':"엉킨 Live 프로젝트 폴더를 넣으면, 곡마다 깔끔한 프로젝트 하나로",'cs.vh':"단계마다, 실제 앱 화면으로",'m4.sub':"Live 트랙에 올려 쓰는 디바이스 9개"});
+  Object.assign(T.ja,{'tab.dev':"デバイス",'cs.sub':"散らかったLiveプロジェクトフォルダから、曲ごとに整ったプロジェクトを1つずつ",'cs.vh':"各ステップを実際のアプリ画面で",'m4.sub':"Liveのトラックに載せて使う9つのデバイス"});
   var lang='en';
   try{var s=localStorage.getItem('nen-lang');if(s&&T[s])lang=s;}catch(e){}
 
@@ -1157,7 +1181,8 @@ html,body{transition:background-color 320ms ease}
   var cur='set-monitor';
   function buyLabel(){var d=DEV[cur];if(d.free)return lang==='en'?'Download '+d.name:lang==='ko'?d.name+' 다운로드':d.name+'をダウンロード';var b=lang==='en'?'Buy ':(T[lang].buy+' ');return lang==='en'?b+DEV[cur].name:DEV[cur].name+' '+T[lang].buy}
   function selectDev(id,focus){
-    if(!DEV[id])return;cur=id;
+    if(!DEV[id])return;var changed=cur!==id;cur=id;
+    var pn=document.getElementById('p-'+id);if(pn&&changed){var k=0;[].slice.call(pn.querySelectorAll('.bands li,figure,.cards li,.bgrid li,.hubx')).forEach(function(x){x.style.setProperty('--i',Math.min(k++,8))});pn.classList.remove('dropin');pn.offsetWidth;pn.classList.add('dropin')}
     tabs.forEach(function(t){var on=t.getAttribute('data-dev')===id;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!on;if(on&&focus)t.focus();if(on){var row=t.parentNode;if(row.scrollWidth>row.clientWidth)row.scrollLeft=Math.max(0,t.offsetLeft-row.offsetLeft-12);}});
     var by=document.getElementById('buy'),fr=!!DEV[id].free;
     by.href=DEV[id].url;
@@ -1198,6 +1223,10 @@ html,body{transition:background-color 320ms ease}
     w.innerHTML=h;
     [].slice.call(document.querySelectorAll('#m4l-word i')).forEach(function(x,i){x.style.setProperty('--dl',i*90+'ms')});
     [].slice.call(document.querySelectorAll('#chain li')).forEach(function(x,i){x.style.setProperty('--dl',250+i*90+'ms')});})();
+  (function(){var r=document.getElementById('cs-clips'),pv=document.getElementById('cs-prev'),nx=document.getElementById('cs-next');if(!r)return;
+    function step(d){var li=r.querySelector('li');if(!li)return;r.scrollBy({left:d*(li.getBoundingClientRect().width+8),behavior:'smooth'})}
+    function upd(){pv.disabled=r.scrollLeft<4;nx.disabled=r.scrollLeft+r.clientWidth>=r.scrollWidth-4}
+    pv.addEventListener('click',function(){step(-1)});nx.addEventListener('click',function(){step(1)});r.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd();window.csUpd=upd;})();
   function replay(el){if(!el)return;el.classList.remove('play');el.offsetWidth;el.classList.add('play')}
   function applyLang(l){
     lang=l;document.documentElement.lang=l;
@@ -1216,7 +1245,7 @@ html,body{transition:background-color 320ms ease}
   function route(){
     var path=location.pathname.replace(/\/+$/,''),h=location.hash.slice(1),v='home',m;
     if((m=path.match(/^\/(?:plug-ins\/)?m4l\/([a-z-]+)$/))&&DEV[m[1]]){v='plug';selectDev(m[1]);}
-    else if(/^\/(plug-ins(\/m4l)?|m4l)$/.test(path))v='plug';
+    else if(/^\/(plug-ins(\/m4l)?|m4l)$/.test(path)){v='plug';if(h==='bundles')selectDev('complete');}
     else if(path==='/plug-in'){v='util';try{history.replaceState(null,'','/afterimage#send')}catch(e){}}
     else if(/^\/utility(\/afterimage)?$/.test(path)||path==='/afterimage')v='util';
     else if(/^\/collect-(and-)?sort$/.test(path))v='cs';
@@ -1230,7 +1259,7 @@ html,body{transition:background-color 320ms ease}
     document.documentElement.className=v==='util'?'w-util':v==='cs'?'w-cs':v==='plug'?'w-m4l':'';
     [].slice.call(document.querySelectorAll('.links a[data-nav]')).forEach(function(a){if(a.getAttribute('data-nav')===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
     if(v==='util'){var w=document.querySelector('.ai-word');if(w){w.classList.remove('play');w.offsetWidth;w.classList.add('play')}armVis()}
-    else if(v==='cs'){replay(document.getElementById('cs-word'));armVis()}
+    else if(v==='cs'){replay(document.getElementById('cs-word'));armVis();if(window.csUpd)requestAnimationFrame(window.csUpd)}
     else if(v==='plug'){replay(document.getElementById('m4l-word'));replay(document.getElementById('chain'))}
     else if(v==='home')armVis();
   }
@@ -1286,13 +1315,13 @@ html,body{transition:background-color 320ms ease}
       document.getElementById('hs-u').textContent=P.until[lang]||P.until.en;
       var hsb=document.getElementById('h-shop');if(hsb)hsb.textContent={en:'Shop the sale',ko:'세일 보러 가기',ja:'セールを見る'}[lang]||'Shop the sale';}
     tabs.forEach(function(t){var id=t.getAttribute('data-dev'),d=DEV[id],n=t.querySelector('.num');if(!d||d.free||!n)return;
-      var v=n.textContent.split('·')[0].trim(),base=id==='name-tag'?'$12':d.price,s=pr(base,id.replace(/-/g,''),false);
+      var v=n.textContent.split('·')[0].trim(),base=id==='name-tag'?'$12':d.price,s=d.bundle?pr(base,'bundle',true):pr(base,id.replace(/-/g,''),false);
       n.innerHTML=v+' · '+(s?'<s>'+base+'</s> '+s.now:base);});
     [].slice.call(document.querySelectorAll('.bcard')).forEach(function(c){var bp=c.querySelector('.bp'),b=bp.querySelector('b'),x=bp.querySelector('s'),a=c.querySelector('a.buy');
       if(!bp.dataset.b){bp.dataset.b=b.textContent;bp.dataset.s=x.textContent;a.dataset.h=a.getAttribute('href')}
       var s=pr(bp.dataset.b,'bundle',true);b.textContent=s?s.now:bp.dataset.b;x.textContent=s?bp.dataset.b:bp.dataset.s;a.href=P?P.bundleUrl(a.dataset.h):a.dataset.h;});
     var bpp=document.getElementById('buy-p'),d=DEV[cur];
-    if(bpp&&d&&!d.free){var base=cur==='name-tag'?'$12':d.price,s=pr(base,cur.replace(/-/g,''),false);bpp.innerHTML=s?'<s>'+base+'</s> '+s.now:base;}
+    if(bpp&&d&&!d.free){var base=cur==='name-tag'?'$12':d.price,s=d.bundle?pr(base,'bundle',true):pr(base,cur.replace(/-/g,''),false);if(d.bundle&&P&&P.bundleUrl){var by2=document.getElementById('buy');if(by2)by2.href=P.bundleUrl(d.url)}bpp.innerHTML=s?'<s>'+base+'</s> '+s.now:base;}
   }
   applyLang(lang);
   route();
