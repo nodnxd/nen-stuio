@@ -451,7 +451,7 @@ html,body{transition:background-color 320ms ease}
 .w-cs .btn.alt:hover{background:#e3e0d9}
 .w-cs .tag{background:var(--ground)}
 .w-m4l .mark{background:var(--accent)}
-.panel.dropin .bands li,.panel.dropin figure,.panel.dropin .cards li,.panel.dropin .bgrid li,.panel.dropin .hubx,.panel.dropin .bsub{animation:pdrop 560ms var(--ease-out) calc(var(--i,0)*55ms) both}
+.panel.dropin .bands li,.panel.dropin figure,.panel.dropin .cards li,.panel.dropin .bgrid li,.panel.dropin .hubx,.panel.dropin .bm-head,.panel.dropin .bmedia li{animation:pdrop 560ms var(--ease-out) calc(var(--i,0)*55ms) both}
 @keyframes pdrop{0%{transform:translateY(-22px);opacity:0}100%{transform:none;opacity:1}}
 .bgrid.one{grid-template-columns:1fr;max-width:880px;margin-top:0}
 .bgrid.one .bcard{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
@@ -459,6 +459,12 @@ html,body{transition:background-color 320ms ease}
 .bgrid.one .bcard .buy{align-self:end}
 .bands-b{margin-top:var(--gap)}
 .bdl{color:var(--ink);text-underline-offset:4px}.bdl:hover{color:var(--accent)}
+.bm-head{display:flex;align-items:center;justify-content:space-between;margin:36px 0 12px}
+.bmedia{list-style:none;margin:0;padding:0 0 10px;display:flex;gap:var(--gap);overflow-x:auto;scroll-snap-type:x proximity;scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:#3a3a37 transparent;overscroll-behavior-x:contain}
+.bmedia li{position:relative;flex:0 0 auto;height:clamp(240px,30vw,400px);scroll-snap-align:start;background:#1d1d1d;padding:10px;display:grid;place-items:center}
+.bmedia img,.bmedia video{display:block;height:100%;width:auto;max-width:none;background:#000}
+.bmedia .bm-i img{height:auto;max-height:100%;max-width:min(78vw,900px)}
+.bml{position:absolute;left:10px;top:10px;z-index:1;padding:4px 8px;background:rgba(12,12,11,.82);font:700 11px/1 var(--face);font-variation-settings:"wdth" 125;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
 .bsub{margin:36px 0 0;font:700 13px/1.3 var(--face);font-variation-settings:"wdth" 125;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
 @media (max-width:860px){.bgrid.one .bcard{grid-template-columns:1fr}.bgrid.one .bcard img{grid-row:auto}}
 @media (prefers-reduced-motion:reduce){.panel.dropin *{animation:none!important}}
@@ -797,12 +803,8 @@ html,body{transition:background-color 320ms ease}
         <div class="bt"><h3>Space &amp; Time</h3><p class="bc">Elsewhere + Elsewhen</p><p class="bc" data-i18n="bd.st">Where a sound plays, and when.</p><p class="bp"><b>$39</b><s>$48</s></p></div>
         <a class="buy press" href="https://nodnxd.gumroad.com/l/spacetime" target="_blank" rel="noopener"><span data-i18n="bd.buy">Buy the bundle</span><span aria-hidden="true">→</span></a></li></ul>
         <ul class="bands bands-b"><li><span class="v">SPACE</span><span class="t"><span><a class="bdl" href="/m4l/elsewhere">Elsewhere</a></span><span class="n" data-i18n="n.elsewhere">14 places to put a sound, built from wood, concrete and metal. One knob moves it from here to there; Distance, Dirt, Room and Walk shape the rest.</span></span></li><li><span class="v">TIME</span><span class="t"><span><a class="bdl" href="/m4l/elsewhen">Elsewhen</a></span><span class="n" data-i18n="n.elsewhen">Eight pads that bend time: stutter, tape stop, reverse and more, played by hand or by a Glitch-style sequencer.</span></span></li></ul>
-        <h3 class="bsub">Elsewhere</h3>
-        <figure class="win"><img src="/img/ui/elsewhere-101.png" alt="Elsewhere device in Live: Outside Club, Concrete" width="990" height="291" loading="lazy"></figure>
-        <figure class="win devv portrait"><video class="dv" data-v="elsewhere" data-p="1" controls preload="none" playsinline width="1080" height="1920"></video></figure>
-        <h3 class="bsub">Elsewhen</h3>
-        <figure class="win"><img src="/img/ui/elsewhen-edit.png" alt="Elsewhen device in Live: three pads chained, Half/Double curve and before/after waveform" width="1264" height="232" loading="lazy"></figure>
-        <figure class="win devv"><video class="dv" data-v="elsewhen" data-p="0" controls preload="none" playsinline width="1920" height="1080"></video></figure>
+        <div class="bm-head"><span class="bsub" style="margin:0" data-i18n="bd.media">Screens and videos</span><div class="cs-nav"><button type="button" class="bm-prev" aria-label="Previous">←</button><button type="button" class="bm-next" aria-label="Next">→</button></div></div>
+        <ul class="bmedia"><li class="bm-i"><span class="bml">Elsewhere</span><img src="/img/ui/elsewhere-101.png" alt="Elsewhere device in Live: Outside Club, Concrete" width="990" height="291" loading="lazy"></li><li class="bm-v"><span class="bml">Elsewhere</span><video class="dv" data-v="elsewhere" data-p="1" controls preload="none" playsinline width="1080" height="1920"></video></li><li class="bm-i"><span class="bml">Elsewhen</span><img src="/img/ui/elsewhen-edit.png" alt="Elsewhen device in Live: three pads chained, Half/Double curve and before/after waveform" width="1264" height="232" loading="lazy"></li><li class="bm-v"><span class="bml">Elsewhen</span><video class="dv" data-v="elsewhen" data-p="0" controls preload="none" playsinline width="1920" height="1080"></video></li></ul>
       </div>
 
       <div class="panel" role="tabpanel" id="p-cut-slice" aria-labelledby="t-cut-slice" hidden>
@@ -811,12 +813,8 @@ html,body{transition:background-color 320ms ease}
         <div class="bt"><h3>Cut &amp; Slice</h3><p class="bc">Strip Silence + Drum Slicer</p><p class="bc" data-i18n="bd.cs">Clean the vocals. Chop the drums.</p><p class="bp"><b>$39</b><s>$48</s></p></div>
         <a class="buy press" href="https://nodnxd.gumroad.com/l/cutslice" target="_blank" rel="noopener"><span data-i18n="bd.buy">Buy the bundle</span><span aria-hidden="true">→</span></a></li></ul>
         <ul class="bands bands-b"><li><span class="v">VOCAL · CUT</span><span class="t"><span><a class="bdl" href="/m4l/strip-silence">Strip Silence</a></span><span class="n" data-i18n="n.strip-silence">Cuts the parts of a vocal clip under −38 dB from its loudest point and keeps gaps shorter than 250 ms. Breaths stay, duck by 12 dB, or go. One undo for every track.</span></span></li><li><span class="v">DRUMS · SLICE</span><span class="t"><span><a class="bdl" href="/m4l/drum-slicer">Drum Slicer</a></span><span class="n" data-i18n="n.drum-slicer">Finds every hit in a drum loop, names it by what plays (Kick, Snare, Kick+Hat) and builds a Drum Rack with MIDI, separate tracks, or audio. Runs inside Live, uploads nothing.</span></span></li></ul>
-        <h3 class="bsub">Strip Silence</h3>
-        <figure class="win"><img src="/img/ui/strip-silence-16.png" alt="Strip Silence device in Live" width="1594" height="256" loading="lazy"></figure>
-        <figure class="win devv"><video class="dv" data-v="strip-silence" data-p="0" controls preload="none" playsinline poster="/img/ui/strip-silence-poster.jpg" width="1920" height="1080"></video></figure>
-        <h3 class="bsub">Drum Slicer</h3>
-        <figure class="win"><img src="/img/ui/drum-slicer-131.png" alt="Drum Slicer device in Live" width="627" height="153" loading="lazy"></figure>
-        <figure class="win devv"><video class="dv" data-v="drum-slicer" data-p="0" controls preload="none" playsinline poster="/img/ui/drum-slicer-poster.jpg" width="1920" height="1080"></video></figure>
+        <div class="bm-head"><span class="bsub" style="margin:0" data-i18n="bd.media">Screens and videos</span><div class="cs-nav"><button type="button" class="bm-prev" aria-label="Previous">←</button><button type="button" class="bm-next" aria-label="Next">→</button></div></div>
+        <ul class="bmedia"><li class="bm-i"><span class="bml">Strip Silence</span><img src="/img/ui/strip-silence-16.png" alt="Strip Silence device in Live" width="1594" height="256" loading="lazy"></li><li class="bm-v"><span class="bml">Strip Silence</span><video class="dv" data-v="strip-silence" data-p="0" controls preload="none" playsinline poster="/img/ui/strip-silence-poster.jpg" width="1920" height="1080"></video></li><li class="bm-i"><span class="bml">Drum Slicer</span><img src="/img/ui/drum-slicer-131.png" alt="Drum Slicer device in Live" width="627" height="153" loading="lazy"></li><li class="bm-v"><span class="bml">Drum Slicer</span><video class="dv" data-v="drum-slicer" data-p="0" controls preload="none" playsinline poster="/img/ui/drum-slicer-poster.jpg" width="1920" height="1080"></video></li></ul>
       </div>
 
       <div class="panel" role="tabpanel" id="p-complete" aria-labelledby="t-complete" hidden>
@@ -825,21 +823,8 @@ html,body{transition:background-color 320ms ease}
         <div class="bt"><h3>NEN Complete</h3><p class="bc">Set Monitor + Elsewhere + Elsewhen + Strip Silence + Drum Slicer</p><p class="bc" data-i18n="bd.nc">5 devices in one bundle.</p><p class="bp"><b>$79</b><s>$125</s></p></div>
         <a class="buy press" href="https://nodnxd.gumroad.com/l/complete" target="_blank" rel="noopener"><span data-i18n="bd.buy">Buy the bundle</span><span aria-hidden="true">→</span></a></li></ul>
         <ul class="bands bands-b"><li><span class="v">MIX · LATENCY</span><span class="t"><span><a class="bdl" href="/m4l/set-monitor">Set Monitor</a></span><span class="n" data-i18n="n.set-monitor">Whole-set delay in ms and samples, and the plug-in behind the slowest path. Every track’s inserts, fader and real level in one window, with the main meter in LUFS.</span></span></li><li><span class="v">SPACE</span><span class="t"><span><a class="bdl" href="/m4l/elsewhere">Elsewhere</a></span><span class="n" data-i18n="n.elsewhere">14 places to put a sound, built from wood, concrete and metal. One knob moves it from here to there; Distance, Dirt, Room and Walk shape the rest.</span></span></li><li><span class="v">TIME</span><span class="t"><span><a class="bdl" href="/m4l/elsewhen">Elsewhen</a></span><span class="n" data-i18n="n.elsewhen">Eight pads that bend time: stutter, tape stop, reverse and more, played by hand or by a Glitch-style sequencer.</span></span></li><li><span class="v">VOCAL · CUT</span><span class="t"><span><a class="bdl" href="/m4l/strip-silence">Strip Silence</a></span><span class="n" data-i18n="n.strip-silence">Cuts the parts of a vocal clip under −38 dB from its loudest point and keeps gaps shorter than 250 ms. Breaths stay, duck by 12 dB, or go. One undo for every track.</span></span></li><li><span class="v">DRUMS · SLICE</span><span class="t"><span><a class="bdl" href="/m4l/drum-slicer">Drum Slicer</a></span><span class="n" data-i18n="n.drum-slicer">Finds every hit in a drum loop, names it by what plays (Kick, Snare, Kick+Hat) and builds a Drum Rack with MIDI, separate tracks, or audio. Runs inside Live, uploads nothing.</span></span></li></ul>
-        <h3 class="bsub">Set Monitor</h3>
-        <figure class="win"><img src="/img/ui/set-monitor-mixer.jpg" alt="Set Monitor track list: fader, pan, peak and latency per track, set latency 164.90 ms" width="1320" height="900" loading="lazy"></figure>
-        <figure class="win devv"><video class="dv" data-v="set-monitor" data-p="0" controls preload="none" playsinline poster="/img/ui/set-monitor-poster.jpg" width="1920" height="1080"></video></figure>
-        <h3 class="bsub">Elsewhere</h3>
-        <figure class="win"><img src="/img/ui/elsewhere-101.png" alt="Elsewhere device in Live: Outside Club, Concrete" width="990" height="291" loading="lazy"></figure>
-        <figure class="win devv portrait"><video class="dv" data-v="elsewhere" data-p="1" controls preload="none" playsinline width="1080" height="1920"></video></figure>
-        <h3 class="bsub">Elsewhen</h3>
-        <figure class="win"><img src="/img/ui/elsewhen-edit.png" alt="Elsewhen device in Live: three pads chained, Half/Double curve and before/after waveform" width="1264" height="232" loading="lazy"></figure>
-        <figure class="win devv"><video class="dv" data-v="elsewhen" data-p="0" controls preload="none" playsinline width="1920" height="1080"></video></figure>
-        <h3 class="bsub">Strip Silence</h3>
-        <figure class="win"><img src="/img/ui/strip-silence-16.png" alt="Strip Silence device in Live" width="1594" height="256" loading="lazy"></figure>
-        <figure class="win devv"><video class="dv" data-v="strip-silence" data-p="0" controls preload="none" playsinline poster="/img/ui/strip-silence-poster.jpg" width="1920" height="1080"></video></figure>
-        <h3 class="bsub">Drum Slicer</h3>
-        <figure class="win"><img src="/img/ui/drum-slicer-131.png" alt="Drum Slicer device in Live" width="627" height="153" loading="lazy"></figure>
-        <figure class="win devv"><video class="dv" data-v="drum-slicer" data-p="0" controls preload="none" playsinline poster="/img/ui/drum-slicer-poster.jpg" width="1920" height="1080"></video></figure>
+        <div class="bm-head"><span class="bsub" style="margin:0" data-i18n="bd.media">Screens and videos</span><div class="cs-nav"><button type="button" class="bm-prev" aria-label="Previous">←</button><button type="button" class="bm-next" aria-label="Next">→</button></div></div>
+        <ul class="bmedia"><li class="bm-i"><span class="bml">Set Monitor</span><img src="/img/ui/set-monitor-mixer.jpg" alt="Set Monitor track list: fader, pan, peak and latency per track, set latency 164.90 ms" width="1320" height="900" loading="lazy"></li><li class="bm-v"><span class="bml">Set Monitor</span><video class="dv" data-v="set-monitor" data-p="0" controls preload="none" playsinline poster="/img/ui/set-monitor-poster.jpg" width="1920" height="1080"></video></li><li class="bm-i"><span class="bml">Elsewhere</span><img src="/img/ui/elsewhere-101.png" alt="Elsewhere device in Live: Outside Club, Concrete" width="990" height="291" loading="lazy"></li><li class="bm-v"><span class="bml">Elsewhere</span><video class="dv" data-v="elsewhere" data-p="1" controls preload="none" playsinline width="1080" height="1920"></video></li><li class="bm-i"><span class="bml">Elsewhen</span><img src="/img/ui/elsewhen-edit.png" alt="Elsewhen device in Live: three pads chained, Half/Double curve and before/after waveform" width="1264" height="232" loading="lazy"></li><li class="bm-v"><span class="bml">Elsewhen</span><video class="dv" data-v="elsewhen" data-p="0" controls preload="none" playsinline width="1920" height="1080"></video></li><li class="bm-i"><span class="bml">Strip Silence</span><img src="/img/ui/strip-silence-16.png" alt="Strip Silence device in Live" width="1594" height="256" loading="lazy"></li><li class="bm-v"><span class="bml">Strip Silence</span><video class="dv" data-v="strip-silence" data-p="0" controls preload="none" playsinline poster="/img/ui/strip-silence-poster.jpg" width="1920" height="1080"></video></li><li class="bm-i"><span class="bml">Drum Slicer</span><img src="/img/ui/drum-slicer-131.png" alt="Drum Slicer device in Live" width="627" height="153" loading="lazy"></li><li class="bm-v"><span class="bml">Drum Slicer</span><video class="dv" data-v="drum-slicer" data-p="0" controls preload="none" playsinline poster="/img/ui/drum-slicer-poster.jpg" width="1920" height="1080"></video></li></ul>
       </div>
 
 
@@ -1200,8 +1185,8 @@ html,body{transition:background-color 320ms ease}
     ko:function(r){return '페이더 '+r.f+' dB · 팬 '+r.p+' · 피크 '+r.k+' dB · 레이턴시 '+r.l+' ms'+(r.m?' · 뮤트':'')+(r.ins?'<br>인서트: '+r.ins:'')},
     ja:function(r){return 'フェーダー '+r.f+' dB · パン '+r.p+' · ピーク '+r.k+' dB · レイテンシー '+r.l+' ms'+(r.m?' · ミュート':'')+(r.ins?'<br>インサート: '+r.ins:'')}
   };
-  Object.assign(T.ko,{'tab.dev':"디바이스",'cs.sub':"엉킨 Live 프로젝트 폴더를 넣으면, 곡마다 깔끔한 프로젝트 하나로",'cs.vh':"단계마다, 실제 앱 화면으로",'m4.sub':"Live 트랙에 올려 쓰는 디바이스 9개"});
-  Object.assign(T.ja,{'tab.dev':"デバイス",'cs.sub':"散らかったLiveプロジェクトフォルダから、曲ごとに整ったプロジェクトを1つずつ",'cs.vh':"各ステップを実際のアプリ画面で",'m4.sub':"Liveのトラックに載せて使う9つのデバイス"});
+  Object.assign(T.ko,{'bd.media':"화면과 영상",'tab.dev':"디바이스",'cs.sub':"엉킨 Live 프로젝트 폴더를 넣으면, 곡마다 깔끔한 프로젝트 하나로",'cs.vh':"단계마다, 실제 앱 화면으로",'m4.sub':"Live 트랙에 올려 쓰는 디바이스 9개"});
+  Object.assign(T.ja,{'bd.media':"画面と動画",'tab.dev':"デバイス",'cs.sub':"散らかったLiveプロジェクトフォルダから、曲ごとに整ったプロジェクトを1つずつ",'cs.vh':"各ステップを実際のアプリ画面で",'m4.sub':"Liveのトラックに載せて使う9つのデバイス"});
   var lang='en';
   try{var s=localStorage.getItem('nen-lang');if(s&&T[s])lang=s;}catch(e){}
 
@@ -1215,7 +1200,7 @@ html,body{transition:background-color 320ms ease}
   function buyLabel(){var d=DEV[cur];if(d.free)return lang==='en'?'Download '+d.name:lang==='ko'?d.name+' 다운로드':d.name+'をダウンロード';var b=lang==='en'?'Buy ':(T[lang].buy+' ');return lang==='en'?b+DEV[cur].name:DEV[cur].name+' '+T[lang].buy}
   function selectDev(id,focus){
     if(!DEV[id])return;var changed=cur!==id;cur=id;
-    var pn=document.getElementById('p-'+id);if(pn&&changed){var k=0;[].slice.call(pn.querySelectorAll('.bands li,figure,.cards li,.bgrid li,.hubx,.bsub')).forEach(function(x){x.style.setProperty('--i',Math.min(k++,8))});pn.classList.remove('dropin');pn.offsetWidth;pn.classList.add('dropin')}
+    var pn=document.getElementById('p-'+id);if(pn&&changed){var k=0;[].slice.call(pn.querySelectorAll('.bands li,figure,.cards li,.bgrid li,.hubx,.bm-head,.bmedia li')).forEach(function(x){x.style.setProperty('--i',Math.min(k++,8))});pn.classList.remove('dropin');pn.offsetWidth;pn.classList.add('dropin');[].slice.call(pn.querySelectorAll('.bmedia')).forEach(function(r){r.scrollLeft=0;if(r._upd)requestAnimationFrame(r._upd)})}
     tabs.forEach(function(t){var on=t.getAttribute('data-dev')===id;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!on;if(on&&focus)t.focus();if(on){var row=t.parentNode;if(row.scrollWidth>row.clientWidth)row.scrollLeft=Math.max(0,t.offsetLeft-row.offsetLeft-12);}});
     var by=document.getElementById('buy'),fr=!!DEV[id].free;
     by.href=DEV[id].url;
@@ -1260,6 +1245,13 @@ html,body{transition:background-color 320ms ease}
     function step(d){var li=r.querySelector('li');if(!li)return;r.scrollBy({left:d*(li.getBoundingClientRect().width+8),behavior:'smooth'})}
     function upd(){pv.disabled=r.scrollLeft<4;nx.disabled=r.scrollLeft+r.clientWidth>=r.scrollWidth-4}
     pv.addEventListener('click',function(){step(-1)});nx.addEventListener('click',function(){step(1)});r.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd();window.csUpd=upd;})();
+  [].slice.call(document.querySelectorAll('.bmedia')).forEach(function(r){var w=r.parentNode,pv=w.querySelector('.bm-prev'),nx=w.querySelector('.bm-next');
+    function upd(){pv.disabled=r.scrollLeft<4;nx.disabled=r.scrollLeft+r.clientWidth>=r.scrollWidth-4}
+    function step(d){var li=r.querySelector('li');r.scrollBy({left:d*Math.max(320,r.clientWidth*.6),behavior:'smooth'})}
+    pv.addEventListener('click',function(){step(-1)});nx.addEventListener('click',function(){step(1)});r.addEventListener('scroll',upd,{passive:true});
+    r.addEventListener('wheel',function(e){if(Math.abs(e.deltaX)>Math.abs(e.deltaY))return;var max=r.scrollWidth-r.clientWidth;if(max<=0)return;var at=r.scrollLeft;
+      if((e.deltaY>0&&at>=max-1)||(e.deltaY<0&&at<=0))return;e.preventDefault();r.style.scrollBehavior='auto';r.scrollLeft=at+e.deltaY;r.style.scrollBehavior='';},{passive:false});
+    window.addEventListener('resize',upd);r._upd=upd;upd();});
   function replay(el){if(!el)return;el.classList.remove('play');el.offsetWidth;el.classList.add('play')}
   function applyLang(l){
     lang=l;document.documentElement.lang=l;
