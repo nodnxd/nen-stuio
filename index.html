@@ -442,6 +442,53 @@ html,body{transition:background-color 320ms ease}
 :lang(ko) .ai-sub,:lang(ko) .door .dd,:lang(ko) .feat .rf,:lang(ko) .facts .rf{word-break:keep-all}
 @media (max-width:860px){.ai-top{grid-template-columns:1fr}.ai-topv{grid-template-rows:none;grid-template-columns:1fr 1fr 1fr}.ai-topv span{left:8px;bottom:8px;font-size:10px}.ai-topv li{aspect-ratio:1/1}.ai-duo{grid-template-columns:1fr}.ai-vert{max-width:240px}.ai-vis{grid-template-columns:1fr 1fr!important}.ai-buy .btn{flex:1 1 100%}}
 @media (prefers-reduced-motion:reduce){.ai-word.play::after{animation:none}html,body{transition:none}}
+
+/* ---------- worlds 2 ----------
+   Collect & Sort is the sorted world: the same two colours the other way round, paper ground and black ink, the folder-window corners
+   of the Finder. M4L is Live's device view: the warm dark stays, the mark turns amber and the devices sit in one chain. */
+.w-cs{--ground:#e8e6e0;--tile:#f3f1ec;--tile-2:#fbfaf7;--ink:#141412;--soft:#5f5d58;--accent:#141412;--accent-h:#2e2d29;--on-accent:#f3f1ec;--acc-ink:#9a6200;--r:6px;--line:#d3d0c8;--well:#f8f7f3;color:var(--ink);color-scheme:light}
+.w-cs .mark{background:#141412}.w-cs .mark text{fill:#ffb21f}
+.w-cs .btn.alt:hover{background:#e3e0d9}
+.w-cs .tag{background:var(--ground)}
+.w-m4l .mark{background:var(--accent)}
+.dhead.band.m4l-buy{min-height:0;padding:12px;justify-content:flex-end;background:transparent}
+.cs-hero,.m4l-hero{max-width:1320px;margin-inline:auto;padding:clamp(40px,6vw,88px) 0 0;display:grid;gap:20px}
+.cs-h1,.m4l-h1{display:grid;gap:clamp(14px,2vw,26px)}
+.cs-word{display:flex;flex-wrap:wrap;column-gap:.3em;row-gap:.06em;font-size:clamp(40px,7.6vw,116px);font-weight:900;font-variation-settings:"wdth" 125;letter-spacing:-.035em;line-height:.86;text-transform:uppercase;color:var(--ink)}
+.cs-word .w{display:inline-flex;white-space:nowrap}
+.cs-word i{font-style:normal;display:inline-block}
+.cs-word .amp{color:var(--acc-ink)}
+.cs-word.play i{animation:sortin 1100ms var(--ease-out) var(--dl,0ms) both}
+@keyframes sortin{0%{transform:translate(var(--dx),var(--dy)) rotate(var(--rt));opacity:.15}55%{opacity:1}100%{transform:none;opacity:1}}
+.cs-sub,.m4l-sub{display:block;font-size:clamp(24px,2.7vw,40px);font-weight:800;letter-spacing:-.02em;line-height:1.08;font-variation-settings:"wdth" 108;max-width:26ch;text-wrap:balance}
+.cs-top{display:grid;grid-template-columns:minmax(0,31fr) minmax(0,9fr);gap:var(--gap);margin-top:clamp(20px,3vw,36px);align-items:stretch}
+.cs-main,.cs-shot{margin:0;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:var(--well)}
+.cs-main{background:#0c0c0b}
+.cs-main video{display:block;width:100%;height:auto;background:#0c0c0b}
+.cs-shot img{display:block;width:100%;height:auto}
+.cs-finder{display:grid;align-content:start;background:#1e1e1e;border-color:#1e1e1e}
+.cs-clips{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap)}
+.cs-clips li{position:relative;border-radius:var(--r);overflow:hidden;background:#0c0c0b;aspect-ratio:16/9}
+.cs-clips video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.feat .fi-cs{border-radius:var(--r)}
+.feat .fi-cs video{display:block;width:100%;height:auto;background:#0c0c0b}
+.m4l-word{display:flex;gap:.04em;color:var(--accent);font-size:clamp(72px,15vw,220px);font-weight:900;font-variation-settings:"wdth" 125;letter-spacing:-.04em;line-height:.8}
+.m4l-word i{font-style:normal;display:inline-block}
+.m4l-word.play i{animation:drop 700ms var(--ease-out) var(--dl,0ms) both}
+@keyframes drop{0%{transform:translateY(-.35em);opacity:0}100%{transform:none;opacity:1}}
+.chain{list-style:none;margin:clamp(20px,3vw,36px) 0 0;padding:10px;display:flex;gap:6px;overflow-x:auto;background:#1b1b1b;scrollbar-width:thin;scrollbar-color:#3a3a37 transparent}
+.chain li{flex:0 0 auto;display:grid;grid-template-rows:22px auto;background:#2b2b2b}
+.chain a{display:contents;color:#d9d9d6;text-decoration:none}
+.chain .dh{display:flex;align-items:center;gap:7px;padding:0 8px;background:#3a3a38;font:700 11px/1 var(--face);letter-spacing:.02em;white-space:nowrap}
+.chain .dh::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px #1b1b1b inset}
+.chain img{display:block;height:clamp(110px,12vw,168px);width:auto;max-width:none}
+.chain li:hover .dh{background:#4a4945}
+.chain.play li{animation:slot 620ms var(--ease-out) var(--dl,0ms) both}
+@keyframes slot{0%{transform:translateX(40px);opacity:0}100%{transform:none;opacity:1}}
+:lang(ko) .cs-sub,:lang(ko) .m4l-sub{word-break:keep-all}
+@media (max-width:1000px){.cs-top{grid-template-columns:1fr}.cs-finder{max-width:340px}.cs-clips{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.cs-clips{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.cs-word.play i,.m4l-word.play i,.chain.play li{animation:none}}
 </style>
 <script src="/promo.js?v=2"></script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
@@ -486,7 +533,7 @@ html,body{transition:background-color 320ms ease}
   <div class="doors">
     <a class="door" href="/m4l"><span class="dk">M4L</span><span><b data-i18n="d.m4l">9 devices</b><span class="dd" data-i18n="d.m4ld">Six to buy, three free. For Ableton Live 12 with Max for Live.</span></span></a>
     <a class="door w-util" href="/afterimage"><span class="dk">AFTERIMAGE</span><span><b data-i18n="d.aib">Meter and visualizer</b><span class="dd" data-i18n="d.aid">Meters and a visualizer for Mac and Windows. $19 at launch.</span></span></a>
-    <a class="door" href="/collect-sort"><span class="dk">Collect &amp; Sort</span><span><b data-i18n="d.csb">One project per song</b><span class="dd" data-i18n="d.csd">A Mac app for your Live projects folder. Ableton Live 12. Out soon.</span></span></a>
+    <a class="door w-cs" href="/collect-sort"><span class="dk">Collect &amp; Sort</span><span><b data-i18n="d.csb">One project per song</b><span class="dd" data-i18n="d.csd">A Mac app for your Live projects folder. Ableton Live 12. Out soon.</span></span></a>
   </div>
 </header>
 
@@ -532,22 +579,12 @@ html,body{transition:background-color 320ms ease}
 </section>
 
 <section class="sec hsec" aria-labelledby="hp-h">
-  <a class="feat" href="/collect-sort">
+  <a class="feat w-cs" href="/collect-sort">
     <span class="ft"><span class="rl">LIVE PROJECTS · MAC APP</span><h2 class="fn" id="hp-h">Collect &amp; Sort</h2>
       <span class="rf" data-i18n="n.cs">Reads every .als in a folder, groups the sets into songs, keeps the latest, first and pre-bounce versions, and collects every sample into a new project per song. Originals are only read.</span>
       <span class="tag" data-i18n="cs.soon">Out soon on Gumroad</span>
       <span class="go" data-i18n="n.csgo">See Collect &amp; Sort →</span></span>
-    <span class="fi"><pre class="tree" data-i18n="cs.trees" aria-label="Folder structure Collect &amp; Sort writes"><b>FIXED/</b>
-  <b>001. Daisy Project/</b>
-    <i>01 LATEST - chu _ 3.als</i>
-    <i>00 FIRST - Daisy.als</i>
-    <i>02 PRE-BOUNCE - Daisy _ 3.als</i>
-    <b>Versions/</b>            other saved versions
-    <b>Backup/</b>              Live auto-backups
-    <b>Samples/Project/</b>     samples that were inside the project
-    <b>Samples/Collected/</b>   samples from Splice, Downloads, other drives…
-    <b>Melodyne/Transfers/</b>  Melodyne transfer audio
-    <b>Others/</b>              files the sets don't use (unused takes → Others/Unused Samples/)</pre></span>
+    <span class="fi fi-cs"><video class="av csl" muted loop playsinline preload="none" width="1920" height="1080" data-en="/video/cs/cs-en.mp4" data-ko="/video/cs/cs-ko.mp4" data-pen="/img/cs/cs-en-poster.jpg" data-pko="/img/cs/cs-ko-poster.jpg" poster="/img/cs/cs-en-poster.jpg" data-src="/video/cs/cs-en.mp4" aria-label="Collect &amp; Sort in 44 seconds, recorded from the app"></video></span>
   </a>
 </section>
 
@@ -564,11 +601,16 @@ html,body{transition:background-color 320ms ease}
 
 <main>
   <div class="view" id="v-plug" hidden>
-  <!-- PLUG-INS > M4L -->
+  <header class="m4l-hero">
+    <p class="eyebrow"><a class="crumb" href="/">NEN AUDIO</a> · Ableton Live 12 · Max for Live</p>
+    <h1 class="m4l-h1"><span class="m4l-word" id="m4l-word" aria-label="M4L"><i>M</i><i>4</i><i>L</i></span><span class="m4l-sub" data-i18n="m4.sub">Nine devices that sit on a track in Live</span></h1>
+    <ul class="chain" id="chain" aria-label="Devices in a chain, as in Live's device view"><li><a href="/m4l/set-monitor-lite"><span class="dh">Set Monitor Lite</span><img src="/img/ui/set-monitor-lite-10.jpg" alt="Set Monitor Lite in Ableton Live" width="1556" height="400" loading="lazy"></a></li><li><a href="/m4l/strip-silence"><span class="dh">Strip Silence</span><img src="/img/ui/strip-silence-16.png" alt="Strip Silence in Ableton Live" width="1594" height="256" loading="lazy"></a></li><li><a href="/m4l/drum-slicer"><span class="dh">Drum Slicer</span><img src="/img/ui/drum-slicer-131.png" alt="Drum Slicer in Ableton Live" width="627" height="153" loading="lazy"></a></li><li><a href="/m4l/elsewhere"><span class="dh">Elsewhere</span><img src="/img/ui/elsewhere-101.png" alt="Elsewhere in Ableton Live" width="990" height="291" loading="lazy"></a></li><li><a href="/m4l/elsewhen"><span class="dh">Elsewhen</span><img src="/img/ui/elsewhen-edit.png" alt="Elsewhen in Ableton Live" width="1264" height="232" loading="lazy"></a></li></ul>
+  </header>
+    <!-- PLUG-INS > M4L -->
   <section class="sec" id="plug-ins-m4l" aria-labelledby="dev-h">
     <span id="plug-ins" class="sr">M4L</span>
-    <div class="dhead band bg-racks">
-      <h2 class="h2 rise" id="dev-h"><span class="soft"><a class="crumb" href="/">NEN STUDIO</a> › <span>M4L</span></span><span data-i18n="dev.h2">Nine devices.</span></h2>
+    <div class="dhead band bg-racks m4l-buy">
+      <h2 class="h2 rise sr" id="dev-h"><span class="soft"><a class="crumb" href="/">NEN STUDIO</a> › <span>M4L</span></span><span data-i18n="dev.h2">Nine devices.</span></h2>
       <a class="buy press rise" id="buy" href="https://nodnxd.gumroad.com/l/setmonitor" target="_blank" rel="noopener"><span id="buy-l">Buy Set Monitor</span><span class="num" id="buy-p">$29</span></a>
     </div>
     <div class="dbody">
@@ -754,16 +796,35 @@ html,body{transition:background-color 320ms ease}
 
   </div>
   <div class="view" id="v-cs" hidden>
-  <header class="hero3">
+  <header class="cs-hero">
     <p class="eyebrow"><a class="crumb" href="/">NEN AUDIO</a> · Ableton Live 12 · macOS 13+</p>
-    <h1 class="h3t" style="max-width:20ch" data-i18n="cs.h1">Collect &amp; Sort: turns a messy Live projects folder into one clean project per song</h1>
+    <h1 class="cs-h1"><span class="cs-word" id="cs-word" aria-label="Collect &amp; Sort">Collect &amp; Sort</span><span class="cs-sub" data-i18n="cs.sub">A messy Live projects folder in, one clean project per song out</span></h1>
     <p class="h3p" data-i18n="cs.p">It reads every <b>.als</b> in a folder, groups the sets into <b>songs</b>, picks the <b>latest</b>, <b>first</b> and <b>pre-bounce</b> versions, and builds a new project per song with <b>every sample collected</b> and paths rewritten. Melodyne (non-ARA) transfer audio is collected too. Your originals are only read. Nothing is uploaded.</p>
     <div class="h3a">
       <span class="btn wait" data-i18n="cs.soon">Out soon on Gumroad</span>
       <a class="btn alt press" href="https://www.instagram.com/nenaudio/" target="_blank" rel="noopener" data-i18n="ai.ig">Release news: @nenaudio</a>
     </div>
     <p class="ai-note" data-i18n="cs.note">Activates with the licence key from your Gumroad receipt. There is no trial.</p>
+    <div class="cs-top">
+      <figure class="cs-main"><video class="av csl" muted loop playsinline controls preload="none" width="1920" height="1080" data-en="/video/cs/cs-en.mp4" data-ko="/video/cs/cs-ko.mp4" data-pen="/img/cs/cs-en-poster.jpg" data-pko="/img/cs/cs-ko-poster.jpg" poster="/img/cs/cs-en-poster.jpg" data-src="/video/cs/cs-en.mp4" aria-label="Collect &amp; Sort in 44 seconds, recorded from the app"></video></figure>
+      <figure class="cs-shot cs-finder"><img src="/img/cs/finder.jpg" alt="The FIXED folder in Finder: report, missing files list, and one project folder per song with its latest set, Ableton Project Info, Melodyne, Others and Samples" width="315" height="323" loading="lazy"></figure>
+    </div>
   </header>
+
+  <section class="sec hsec" aria-labelledby="csv">
+    <h2 class="h2" id="csv" style="margin-bottom:22px" data-i18n="cs.vh">Each step, in the app</h2>
+    <ul class="cs-clips">
+      <li><video class="av csl" muted loop playsinline preload="none" width="1920" height="1080" data-en="/video/cs/c-analyze-en.mp4" data-ko="/video/cs/c-analyze-ko.mp4" data-pen="/img/cs/c-analyze-en.jpg" data-pko="/img/cs/c-analyze-ko.jpg" poster="/img/cs/c-analyze-en.jpg" data-src="/video/cs/c-analyze-en.mp4" aria-label="Analyze"></video></li>
+      <li><video class="av csl" muted loop playsinline preload="none" width="1920" height="1080" data-en="/video/cs/c-group-en.mp4" data-ko="/video/cs/c-group-ko.mp4" data-pen="/img/cs/c-group-en.jpg" data-pko="/img/cs/c-group-ko.jpg" poster="/img/cs/c-group-en.jpg" data-src="/video/cs/c-group-en.mp4" aria-label="Group"></video></li>
+      <li><video class="av csl" muted loop playsinline preload="none" width="1920" height="1080" data-en="/video/cs/c-spot-en.mp4" data-ko="/video/cs/c-spot-ko.mp4" data-pen="/img/cs/c-spot-en.jpg" data-pko="/img/cs/c-spot-ko.jpg" poster="/img/cs/c-spot-en.jpg" data-src="/video/cs/c-spot-en.mp4" aria-label="Spot"></video></li>
+      <li><video class="av csl" muted loop playsinline preload="none" width="1920" height="1080" data-en="/video/cs/c-versions-en.mp4" data-ko="/video/cs/c-versions-ko.mp4" data-pen="/img/cs/c-versions-en.jpg" data-pko="/img/cs/c-versions-ko.jpg" poster="/img/cs/c-versions-en.jpg" data-src="/video/cs/c-versions-en.mp4" aria-label="Versions"></video></li>
+      <li><video class="av csl" muted loop playsinline preload="none" width="1920" height="1080" data-en="/video/cs/c-libraries-en.mp4" data-ko="/video/cs/c-libraries-ko.mp4" data-pen="/img/cs/c-libraries-en.jpg" data-pko="/img/cs/c-libraries-ko.jpg" poster="/img/cs/c-libraries-en.jpg" data-src="/video/cs/c-libraries-en.mp4" aria-label="Libraries"></video></li>
+      <li><video class="av csl" muted loop playsinline preload="none" width="1920" height="1080" data-en="/video/cs/c-collect-en.mp4" data-ko="/video/cs/c-collect-ko.mp4" data-pen="/img/cs/c-collect-en.jpg" data-pko="/img/cs/c-collect-ko.jpg" poster="/img/cs/c-collect-en.jpg" data-src="/video/cs/c-collect-en.mp4" aria-label="Collect"></video></li>
+      <li><video class="av csl" muted loop playsinline preload="none" width="1920" height="1080" data-en="/video/cs/c-verify-en.mp4" data-ko="/video/cs/c-verify-ko.mp4" data-pen="/img/cs/c-verify-en.jpg" data-pko="/img/cs/c-verify-ko.jpg" poster="/img/cs/c-verify-en.jpg" data-src="/video/cs/c-verify-en.mp4" aria-label="Verify"></video></li>
+      <li><video class="av csl" muted loop playsinline preload="none" width="1920" height="1080" data-en="/video/cs/c-result-en.mp4" data-ko="/video/cs/c-result-ko.mp4" data-pen="/img/cs/c-result-en.jpg" data-pko="/img/cs/c-result-ko.jpg" poster="/img/cs/c-result-en.jpg" data-src="/video/cs/c-result-en.mp4" aria-label="Result"></video></li>
+      </ul>
+    <figure class="cs-shot" style="margin-top:var(--gap)"><img src="/img/cs/app-libraries.jpg" alt="Collect &amp; Sort after Analyze: six songs with pre-bounce and Melodyne flags, and the sample folders to leave in place with file counts" width="1180" height="745" loading="lazy"></figure>
+  </section>
 
   <section class="sec hsec" aria-labelledby="cs0">
     <div class="cs-two">
@@ -1082,6 +1143,8 @@ html,body{transition:background-color 320ms ease}
     ko:function(r){return '페이더 '+r.f+' dB · 팬 '+r.p+' · 피크 '+r.k+' dB · 레이턴시 '+r.l+' ms'+(r.m?' · 뮤트':'')+(r.ins?'<br>인서트: '+r.ins:'')},
     ja:function(r){return 'フェーダー '+r.f+' dB · パン '+r.p+' · ピーク '+r.k+' dB · レイテンシー '+r.l+' ms'+(r.m?' · ミュート':'')+(r.ins?'<br>インサート: '+r.ins:'')}
   };
+  Object.assign(T.ko,{'cs.sub':"엉킨 Live 프로젝트 폴더를 넣으면, 곡마다 깔끔한 프로젝트 하나로",'cs.vh':"단계마다, 실제 앱 화면으로",'m4.sub':"Live 트랙에 올려 쓰는 디바이스 9개"});
+  Object.assign(T.ja,{'cs.sub':"散らかったLiveプロジェクトフォルダから、曲ごとに整ったプロジェクトを1つずつ",'cs.vh':"各ステップを実際のアプリ画面で",'m4.sub':"Liveのトラックに載せて使う9つのデバイス"});
   var lang='en';
   try{var s=localStorage.getItem('nen-lang');if(s&&T[s])lang=s;}catch(e){}
 
@@ -1128,12 +1191,20 @@ html,body{transition:background-color 320ms ease}
     ans.textContent=FAQ[lang][sel][1];
   }
 
+  function csVids(){var k=lang==='ko'?'ko':'en';[].slice.call(document.querySelectorAll('video.csl')).forEach(function(v){var src=v.getAttribute('data-'+k),po=v.getAttribute('data-p'+k);if(po&&v.getAttribute('poster')!==po)v.setAttribute('poster',po);if(v.getAttribute('data-src')!==src){v.setAttribute('data-src',src);if(v.getAttribute('src')){var was=!v.paused;v.src=src;if(was&&v.play){var q=v.play();if(q&&q.catch)q.catch(function(){})}}}})}
+  (function(){var w=document.getElementById('cs-word');if(!w)return;var t=w.textContent,h='',n=0;
+    t.split(' ').forEach(function(word,wi){h+='<span class="w">';for(var i=0;i<word.length;i++){var c=word[i],r=function(a){return (Math.random()*2-1)*a};
+      h+='<i'+(c==='&'?' class="amp"':'')+' style="--dx:'+r(.9).toFixed(2)+'em;--dy:'+r(.7).toFixed(2)+'em;--rt:'+r(28).toFixed(0)+'deg;--dl:'+(n*45)+'ms">'+(c==='&'?'&amp;':c)+'</i>';n++}h+='</span>'});
+    w.innerHTML=h;
+    [].slice.call(document.querySelectorAll('#m4l-word i')).forEach(function(x,i){x.style.setProperty('--dl',i*90+'ms')});
+    [].slice.call(document.querySelectorAll('#chain li')).forEach(function(x,i){x.style.setProperty('--dl',250+i*90+'ms')});})();
+  function replay(el){if(!el)return;el.classList.remove('play');el.offsetWidth;el.classList.add('play')}
   function applyLang(l){
     lang=l;document.documentElement.lang=l;
     nodes.forEach(function(n){var k=n.getAttribute('data-i18n');n.innerHTML=(l!=='en'&&T[l][k])?T[l][k]:n.getAttribute('data-en')});
     [].slice.call(document.querySelectorAll('.lang button')).forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-lang')===l)});
     try{localStorage.setItem('nen-lang',l)}catch(e){}
-    selectDev(cur);drawFaq();paintSale();
+    selectDev(cur);drawFaq();paintSale();csVids();
   }
   [].slice.call(document.querySelectorAll('.lang button')).forEach(function(b){b.addEventListener('click',function(){applyLang(b.getAttribute('data-lang'))})});
 
@@ -1156,9 +1227,11 @@ html,body{transition:background-color 320ms ease}
     Object.keys(V).forEach(function(k){V[k].hidden=k!==v});
     [].slice.call(document.querySelectorAll('.pre')).forEach(function(el){el.classList.remove('pre')});
     document.title=v==='plug'?'M4L · NEN STUDIO':v==='cs'?'Collect & Sort · NEN AUDIO':v==='util'?'AFTERIMAGE · NEN AUDIO':v==='support'?'Support · NEN STUDIO':'NEN STUDIO';
-    document.documentElement.className=v==='util'?'w-util':'';
+    document.documentElement.className=v==='util'?'w-util':v==='cs'?'w-cs':v==='plug'?'w-m4l':'';
     [].slice.call(document.querySelectorAll('.links a[data-nav]')).forEach(function(a){if(a.getAttribute('data-nav')===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
     if(v==='util'){var w=document.querySelector('.ai-word');if(w){w.classList.remove('play');w.offsetWidth;w.classList.add('play')}armVis()}
+    else if(v==='cs'){replay(document.getElementById('cs-word'));armVis()}
+    else if(v==='plug'){replay(document.getElementById('m4l-word'));replay(document.getElementById('chain'))}
     else if(v==='home')armVis();
   }
   document.addEventListener('click',function(e){
