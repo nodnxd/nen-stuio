@@ -474,6 +474,11 @@ html,body{transition:background-color 320ms ease}
 #plug-ins-m4l .tab{flex:0 0 auto;min-width:150px}
 #plug-ins-m4l .tabsep{flex:0 0 auto;writing-mode:vertical-rl;transform:rotate(180deg);margin:0 4px 0 10px;padding:0;font-size:12px;letter-spacing:.18em;align-self:center}
 #plug-ins-m4l .tabsep:first-child{margin-left:0}
+#plug-ins-m4l .panel{max-width:1120px;margin-inline:auto;width:100%}
+#plug-ins-m4l .panel .win,#plug-ins-m4l .panel .cards,#plug-ins-m4l .panel .gal2,#plug-ins-m4l .panel .bgrid.one{max-width:none;margin-left:auto;margin-right:auto}
+#plug-ins-m4l .panel .win img{width:auto;max-width:100%;margin-inline:auto}
+#plug-ins-m4l .panel .hubx{margin-left:auto;margin-right:auto;text-align:center}
+#plug-ins-m4l .panel .bsub{text-align:center}
 .panel.dropin .bands li,.panel.dropin figure,.panel.dropin .cards li,.panel.dropin .bgrid li,.panel.dropin .hubx,.panel.dropin .bsub{animation:pdrop 560ms var(--ease-out) calc(var(--i,0)*55ms) both}
 @keyframes pdrop{0%{transform:translateY(-22px);opacity:0}100%{transform:none;opacity:1}}
 .bgrid.one{grid-template-columns:1fr;max-width:880px;margin-top:0}
