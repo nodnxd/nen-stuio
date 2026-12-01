@@ -451,12 +451,15 @@ html,body{transition:background-color 320ms ease}
 .w-cs .btn.alt:hover{background:#e3e0d9}
 .w-cs .tag{background:var(--ground)}
 .w-m4l .mark{background:var(--accent)}
-.panel.dropin .bands li,.panel.dropin figure,.panel.dropin .cards li,.panel.dropin .bgrid li,.panel.dropin .hubx{animation:pdrop 560ms var(--ease-out) calc(var(--i,0)*55ms) both}
+.panel.dropin .bands li,.panel.dropin figure,.panel.dropin .cards li,.panel.dropin .bgrid li,.panel.dropin .hubx,.panel.dropin .bsub{animation:pdrop 560ms var(--ease-out) calc(var(--i,0)*55ms) both}
 @keyframes pdrop{0%{transform:translateY(-22px);opacity:0}100%{transform:none;opacity:1}}
 .bgrid.one{grid-template-columns:1fr;max-width:880px;margin-top:0}
 .bgrid.one .bcard{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
 .bgrid.one .bcard img{grid-row:1/3;height:100%}
 .bgrid.one .bcard .buy{align-self:end}
+.bands-b{margin-top:var(--gap)}
+.bdl{color:var(--ink);text-underline-offset:4px}.bdl:hover{color:var(--accent)}
+.bsub{margin:36px 0 0;font:700 13px/1.3 var(--face);font-variation-settings:"wdth" 125;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
 @media (max-width:860px){.bgrid.one .bcard{grid-template-columns:1fr}.bgrid.one .bcard img{grid-row:auto}}
 @media (prefers-reduced-motion:reduce){.panel.dropin *{animation:none!important}}
 .dhead.band.m4l-buy{min-height:0;padding:12px;justify-content:flex-end;background:transparent}
@@ -793,6 +796,13 @@ html,body{transition:background-color 320ms ease}
         <ul class="bgrid one"><li class="bcard"><img src="/img/bundle/spacetime.jpg" alt="Space &amp; Time bundle: Elsewhere and Elsewhen" width="1600" height="900" loading="lazy">
         <div class="bt"><h3>Space &amp; Time</h3><p class="bc">Elsewhere + Elsewhen</p><p class="bc" data-i18n="bd.st">Where a sound plays, and when.</p><p class="bp"><b>$39</b><s>$48</s></p></div>
         <a class="buy press" href="https://nodnxd.gumroad.com/l/spacetime" target="_blank" rel="noopener"><span data-i18n="bd.buy">Buy the bundle</span><span aria-hidden="true">→</span></a></li></ul>
+        <ul class="bands bands-b"><li><span class="v">SPACE</span><span class="t"><span><a class="bdl" href="/m4l/elsewhere">Elsewhere</a></span><span class="n" data-i18n="n.elsewhere">14 places to put a sound, built from wood, concrete and metal. One knob moves it from here to there; Distance, Dirt, Room and Walk shape the rest.</span></span></li><li><span class="v">TIME</span><span class="t"><span><a class="bdl" href="/m4l/elsewhen">Elsewhen</a></span><span class="n" data-i18n="n.elsewhen">Eight pads that bend time: stutter, tape stop, reverse and more, played by hand or by a Glitch-style sequencer.</span></span></li></ul>
+        <h3 class="bsub">Elsewhere</h3>
+        <figure class="win"><img src="/img/ui/elsewhere-101.png" alt="Elsewhere device in Live: Outside Club, Concrete" width="990" height="291" loading="lazy"></figure>
+        <figure class="win devv portrait"><video class="dv" data-v="elsewhere" data-p="1" controls preload="none" playsinline width="1080" height="1920"></video></figure>
+        <h3 class="bsub">Elsewhen</h3>
+        <figure class="win"><img src="/img/ui/elsewhen-edit.png" alt="Elsewhen device in Live: three pads chained, Half/Double curve and before/after waveform" width="1264" height="232" loading="lazy"></figure>
+        <figure class="win devv"><video class="dv" data-v="elsewhen" data-p="0" controls preload="none" playsinline width="1920" height="1080"></video></figure>
       </div>
 
       <div class="panel" role="tabpanel" id="p-cut-slice" aria-labelledby="t-cut-slice" hidden>
@@ -800,6 +810,13 @@ html,body{transition:background-color 320ms ease}
         <ul class="bgrid one"><li class="bcard"><img src="/img/bundle/cutslice.jpg" alt="Cut &amp; Slice bundle: Strip Silence and Drum Slicer" width="1600" height="900" loading="lazy">
         <div class="bt"><h3>Cut &amp; Slice</h3><p class="bc">Strip Silence + Drum Slicer</p><p class="bc" data-i18n="bd.cs">Clean the vocals. Chop the drums.</p><p class="bp"><b>$39</b><s>$48</s></p></div>
         <a class="buy press" href="https://nodnxd.gumroad.com/l/cutslice" target="_blank" rel="noopener"><span data-i18n="bd.buy">Buy the bundle</span><span aria-hidden="true">→</span></a></li></ul>
+        <ul class="bands bands-b"><li><span class="v">VOCAL · CUT</span><span class="t"><span><a class="bdl" href="/m4l/strip-silence">Strip Silence</a></span><span class="n" data-i18n="n.strip-silence">Cuts the parts of a vocal clip under −38 dB from its loudest point and keeps gaps shorter than 250 ms. Breaths stay, duck by 12 dB, or go. One undo for every track.</span></span></li><li><span class="v">DRUMS · SLICE</span><span class="t"><span><a class="bdl" href="/m4l/drum-slicer">Drum Slicer</a></span><span class="n" data-i18n="n.drum-slicer">Finds every hit in a drum loop, names it by what plays (Kick, Snare, Kick+Hat) and builds a Drum Rack with MIDI, separate tracks, or audio. Runs inside Live, uploads nothing.</span></span></li></ul>
+        <h3 class="bsub">Strip Silence</h3>
+        <figure class="win"><img src="/img/ui/strip-silence-16.png" alt="Strip Silence device in Live" width="1594" height="256" loading="lazy"></figure>
+        <figure class="win devv"><video class="dv" data-v="strip-silence" data-p="0" controls preload="none" playsinline poster="/img/ui/strip-silence-poster.jpg" width="1920" height="1080"></video></figure>
+        <h3 class="bsub">Drum Slicer</h3>
+        <figure class="win"><img src="/img/ui/drum-slicer-131.png" alt="Drum Slicer device in Live" width="627" height="153" loading="lazy"></figure>
+        <figure class="win devv"><video class="dv" data-v="drum-slicer" data-p="0" controls preload="none" playsinline poster="/img/ui/drum-slicer-poster.jpg" width="1920" height="1080"></video></figure>
       </div>
 
       <div class="panel" role="tabpanel" id="p-complete" aria-labelledby="t-complete" hidden>
@@ -807,6 +824,22 @@ html,body{transition:background-color 320ms ease}
         <ul class="bgrid one"><li class="bcard all"><img src="/img/bundle/complete.jpg?v=2" alt="NEN Complete: 5 devices in one bundle" width="1600" height="900" loading="lazy">
         <div class="bt"><h3>NEN Complete</h3><p class="bc">Set Monitor + Elsewhere + Elsewhen + Strip Silence + Drum Slicer</p><p class="bc" data-i18n="bd.nc">5 devices in one bundle.</p><p class="bp"><b>$79</b><s>$125</s></p></div>
         <a class="buy press" href="https://nodnxd.gumroad.com/l/complete" target="_blank" rel="noopener"><span data-i18n="bd.buy">Buy the bundle</span><span aria-hidden="true">→</span></a></li></ul>
+        <ul class="bands bands-b"><li><span class="v">MIX · LATENCY</span><span class="t"><span><a class="bdl" href="/m4l/set-monitor">Set Monitor</a></span><span class="n" data-i18n="n.set-monitor">Whole-set delay in ms and samples, and the plug-in behind the slowest path. Every track’s inserts, fader and real level in one window, with the main meter in LUFS.</span></span></li><li><span class="v">SPACE</span><span class="t"><span><a class="bdl" href="/m4l/elsewhere">Elsewhere</a></span><span class="n" data-i18n="n.elsewhere">14 places to put a sound, built from wood, concrete and metal. One knob moves it from here to there; Distance, Dirt, Room and Walk shape the rest.</span></span></li><li><span class="v">TIME</span><span class="t"><span><a class="bdl" href="/m4l/elsewhen">Elsewhen</a></span><span class="n" data-i18n="n.elsewhen">Eight pads that bend time: stutter, tape stop, reverse and more, played by hand or by a Glitch-style sequencer.</span></span></li><li><span class="v">VOCAL · CUT</span><span class="t"><span><a class="bdl" href="/m4l/strip-silence">Strip Silence</a></span><span class="n" data-i18n="n.strip-silence">Cuts the parts of a vocal clip under −38 dB from its loudest point and keeps gaps shorter than 250 ms. Breaths stay, duck by 12 dB, or go. One undo for every track.</span></span></li><li><span class="v">DRUMS · SLICE</span><span class="t"><span><a class="bdl" href="/m4l/drum-slicer">Drum Slicer</a></span><span class="n" data-i18n="n.drum-slicer">Finds every hit in a drum loop, names it by what plays (Kick, Snare, Kick+Hat) and builds a Drum Rack with MIDI, separate tracks, or audio. Runs inside Live, uploads nothing.</span></span></li></ul>
+        <h3 class="bsub">Set Monitor</h3>
+        <figure class="win"><img src="/img/ui/set-monitor-mixer.jpg" alt="Set Monitor track list: fader, pan, peak and latency per track, set latency 164.90 ms" width="1320" height="900" loading="lazy"></figure>
+        <figure class="win devv"><video class="dv" data-v="set-monitor" data-p="0" controls preload="none" playsinline poster="/img/ui/set-monitor-poster.jpg" width="1920" height="1080"></video></figure>
+        <h3 class="bsub">Elsewhere</h3>
+        <figure class="win"><img src="/img/ui/elsewhere-101.png" alt="Elsewhere device in Live: Outside Club, Concrete" width="990" height="291" loading="lazy"></figure>
+        <figure class="win devv portrait"><video class="dv" data-v="elsewhere" data-p="1" controls preload="none" playsinline width="1080" height="1920"></video></figure>
+        <h3 class="bsub">Elsewhen</h3>
+        <figure class="win"><img src="/img/ui/elsewhen-edit.png" alt="Elsewhen device in Live: three pads chained, Half/Double curve and before/after waveform" width="1264" height="232" loading="lazy"></figure>
+        <figure class="win devv"><video class="dv" data-v="elsewhen" data-p="0" controls preload="none" playsinline width="1920" height="1080"></video></figure>
+        <h3 class="bsub">Strip Silence</h3>
+        <figure class="win"><img src="/img/ui/strip-silence-16.png" alt="Strip Silence device in Live" width="1594" height="256" loading="lazy"></figure>
+        <figure class="win devv"><video class="dv" data-v="strip-silence" data-p="0" controls preload="none" playsinline poster="/img/ui/strip-silence-poster.jpg" width="1920" height="1080"></video></figure>
+        <h3 class="bsub">Drum Slicer</h3>
+        <figure class="win"><img src="/img/ui/drum-slicer-131.png" alt="Drum Slicer device in Live" width="627" height="153" loading="lazy"></figure>
+        <figure class="win devv"><video class="dv" data-v="drum-slicer" data-p="0" controls preload="none" playsinline poster="/img/ui/drum-slicer-poster.jpg" width="1920" height="1080"></video></figure>
       </div>
 
 
@@ -1182,7 +1215,7 @@ html,body{transition:background-color 320ms ease}
   function buyLabel(){var d=DEV[cur];if(d.free)return lang==='en'?'Download '+d.name:lang==='ko'?d.name+' 다운로드':d.name+'をダウンロード';var b=lang==='en'?'Buy ':(T[lang].buy+' ');return lang==='en'?b+DEV[cur].name:DEV[cur].name+' '+T[lang].buy}
   function selectDev(id,focus){
     if(!DEV[id])return;var changed=cur!==id;cur=id;
-    var pn=document.getElementById('p-'+id);if(pn&&changed){var k=0;[].slice.call(pn.querySelectorAll('.bands li,figure,.cards li,.bgrid li,.hubx')).forEach(function(x){x.style.setProperty('--i',Math.min(k++,8))});pn.classList.remove('dropin');pn.offsetWidth;pn.classList.add('dropin')}
+    var pn=document.getElementById('p-'+id);if(pn&&changed){var k=0;[].slice.call(pn.querySelectorAll('.bands li,figure,.cards li,.bgrid li,.hubx,.bsub')).forEach(function(x){x.style.setProperty('--i',Math.min(k++,8))});pn.classList.remove('dropin');pn.offsetWidth;pn.classList.add('dropin')}
     tabs.forEach(function(t){var on=t.getAttribute('data-dev')===id;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!on;if(on&&focus)t.focus();if(on){var row=t.parentNode;if(row.scrollWidth>row.clientWidth)row.scrollLeft=Math.max(0,t.offsetLeft-row.offsetLeft-12);}});
     var by=document.getElementById('buy'),fr=!!DEV[id].free;
     by.href=DEV[id].url;
