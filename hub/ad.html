@@ -60,10 +60,10 @@
   </div>
 </div>
 <a class="card" id="card" role="link">
-  <div class="vid"><video muted playsinline autoplay preload="auto" poster="../img/soon/stripsilence-ad.jpg" aria-label="Strip Silence">
-    <source src="../video/stripsilence-ad.webm?v=1" type="video/webm"><source src="../video/stripsilence-ad.mp4?v=1" type="video/mp4"></video></div>
+  <div class="vid"><video muted playsinline autoplay preload="auto" poster="../img/soon/stripsilencepro-ad.jpg" aria-label="Strip Silence Pro">
+    <source src="../video/stripsilencepro-ad.webm?v=1" type="video/webm"><source src="../video/stripsilencepro-ad.mp4?v=1" type="video/mp4"></video></div>
   <div class="cap">
-    <div class="row"><span class="name">Strip Silence</span><span class="price">$19</span></div>
+    <div class="row"><span class="name">Strip Silence Pro</span><span class="price">$29</span></div>
     <p class="desc" data-t="desc"></p>
     <p class="desc" data-t="own"></p>
     <div class="cta"><span data-t="cta"></span><span>→</span></div>
@@ -71,11 +71,11 @@
 </a>
 <script>
 /* HUB 오른쪽 광고 칸 — 지금 홍보할 제품 하나만. 바꿀 때는 이 파일만 고치면 됨 */
-const URL_ = "https://nodnxd.gumroad.com/l/stripsilence?utm_source=hub&utm_medium=device&utm_content=side";
+const URL_ = "https://nodnxd.gumroad.com/l/stripsilencepro?utm_source=hub&utm_medium=device&utm_content=side";
 const T = {
-  en:{tag:"Updated · v1.6", desc:"Removes silence from vocal takes. Now you see every cut before you strip, and breaths are cut whole.", own:"Already own it? v1.6 is a free update.", cta:"Get Strip Silence"},
-  ko:{tag:"업데이트 · v1.6", desc:"보컬 테이크의 빈 구간을 정리해요. 이제 자르기 전에 잘리는 곳이 다 보이고, 숨소리는 통째로 잘려요.", own:"이미 갖고 계시면 v1.6은 무료 업데이트예요.", cta:"Strip Silence 받기"},
-  ja:{tag:"アップデート · v1.6", desc:"ボーカルテイクの無音をカット。カット前にすべての切れ目が見え、ブレスは丸ごとカット。", own:"お持ちの方は v1.6 に無料でアップデートできます。", cta:"Strip Silence を入手"}
+  en:{tag:"New · v1.0", desc:"Pick the lead vocal: doubles and harmonies are cut where it rests. Listen to any piece and fix it by hand, every lane in one window.", own:"Own Strip Silence? Get Pro for $5 with code SSPROUPGRADE.", cta:"Get Strip Silence Pro"},
+  ko:{tag:"신제품 · v1.0", desc:"리드 보컬을 고르면 더블·화음은 리드가 쉬는 곳에서 잘려요. 모든 레인을 한 창에서 듣고 손으로 고쳐요.", own:"Strip Silence가 있다면 코드 SSPROUPGRADE로 Pro를 $5에.", cta:"Strip Silence Pro 받기"},
+  ja:{tag:"新発売 · v1.0", desc:"リードボーカルを選ぶと、ダブルやハモリはリードが休む所でカット。全レーンを1画面で聴いて手で直せます。", own:"Strip Silence をお持ちならコード SSPROUPGRADE で Pro が $5。", cta:"Strip Silence Pro を入手"}
 };
 let LASTOPEN = 0;
 function openExternal(url){
@@ -98,7 +98,7 @@ document.querySelectorAll(".lang button").forEach(b => b.onclick = () => { LANG 
 render();
 /* ---- 세일 기간이면 칸 전체를 세일 안내로 (promo.js 일정) ---- */
 const PR = window.NEN_PROMO;
-const SALE_ITEMS = [["Set Monitor","$29","setmonitor"],["Strip Silence","$19","stripsilence"],["Drum Slicer","$29","drumslicer"],["Elsewhere","$29","elsewhere"],["Elsewhen","$19","elsewhen"],[(window.NEN_PROMO&&window.NEN_PROMO.key==="bf")?"Name Tag · code NAMETAG30":"Name Tag","$12","nametag"],["NEN Complete · 5 devices","$79","complete",1]];
+const SALE_ITEMS = [["Set Monitor","$29","setmonitor"],["Strip Silence","$19","stripsilence"],["Strip Silence Pro","$29","stripsilencepro"],["Drum Slicer","$29","drumslicer"],["Elsewhere","$29","elsewhere"],["Elsewhen","$19","elsewhen"],[(window.NEN_PROMO&&window.NEN_PROMO.key==="bf")?"Name Tag · code NAMETAG30":"Name Tag","$12","nametag"],["NEN Complete · 5 devices","$79","complete",1]];
 const SALE_T = {
   en:{tag:"Sale", cta:"Shop the sale", off:"OFF"}, ko:{tag:"세일", cta:"세일 보러 가기", off:"할인"}, ja:{tag:"セール", cta:"セールを見る", off:"オフ"}
 };

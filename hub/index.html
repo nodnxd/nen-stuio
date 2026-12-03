@@ -144,19 +144,20 @@ const LIB = "https://app.gumroad.com/library";
 const SALE_OVER = Date.now() > Date.parse("2026-12-07T23:59:59+09:00");   // Name Tag 출시 할인(NAMETAG30) 끝나면 자동으로 정가 표시
 const DEVICES = [
   { id:"setmonitor", name:"Set Monitor",   ver:"v4.11.1",  price:"$29", badge:"up",  url:SITE+"/set-monitor" },
-  { id:"stripsilence", name:"Strip Silence", ver:"v1.6",   price:"$19", badge:"up",  url:SITE+"/strip-silence" },
+  { id:"stripsilence", name:"Strip Silence", ver:"v1.8",   price:"$19", badge:"up",  url:SITE+"/strip-silence" },
+  { id:"stripsilencepro", name:"Strip Silence Pro", ver:"v1.0", price:"$29", badge:"new", url:SITE+"/strip-silence-pro", sideOnly:true },
   { id:"drumslicer", name:"Drum Slicer",   ver:"v1.2.0", price:"$29", badge:"up",  url:SITE+"/drum-slicer" },
   { id:"elsewhere", name:"Elsewhere",     ver:"v1.0",   price:"$29", badge:"",    url:SITE+"/elsewhere" },
   { id:"elsewhen", name:"Elsewhen",      ver:"v1.1", price:"$19", badge:"new", url:SITE+"/elsewhen" },
   { id:"nametag", name:"Name Tag",      ver:"v1.3.0", price:SALE_OVER ? "$12" : "$8.40", badge:"new", url:SALE_OVER ? SITE+"/name-tag" : GR+"/nametag/NAMETAG30", sideOnly:true }   // 칸이 하나인 옛 HUB에선 높이가 넘쳐서 SIDE일 때만
 ];
 /* 맨 위 큰 칸: 곧 나올 제품 (없으면 SOON = null → NEN Complete 대신 hero 쓰려면 PRODUCTS에 hero:true) */
-const SOON = { name:"Name Tag", price:SALE_OVER ? "$12" : "$8.40", was:SALE_OVER ? "" : "$12", url:GR+(SALE_OVER ? "/nametag" : "/nametag/NAMETAG30"),
-  video:["../video/nametag-soon.webm","../video/nametag-soon.mp4"], poster:"../img/soon/nametag.jpg",
-  tag:{ en:"Out now", ko:"출시", ja:"発売" },
-  desc:{ en:"Launch sale −30% · code NAMETAG30 · until Dec 7, 2026",
-         ko:"출시 기념 30% 할인 · 코드 NAMETAG30 · 2026년 12월 7일까지",
-         ja:"発売記念30%オフ · NAMETAG30 · 2026/12/7まで" } };
+const SOON = { name:"Strip Silence Pro", price:"$29", was:"", url:GR+"/stripsilencepro",
+  video:["../video/stripsilencepro-ad.webm","../video/stripsilencepro-ad.mp4"], poster:"../img/soon/stripsilencepro-ad.jpg",
+  tag:{ en:"New", ko:"신제품", ja:"新発売" },
+  desc:{ en:"Lead first, doubles follow. Own Strip Silence? Pro for $5 with code SSPROUPGRADE.",
+         ko:"리드 먼저, 더블은 따라서. Strip Silence가 있다면 코드 SSPROUPGRADE로 $5.",
+         ja:"リードが先、ダブルは追従。Strip Silence をお持ちならコード SSPROUPGRADE で $5。" } };
 /* HUB 1.6.3+는 오른쪽에 광고 칸(ad.html)을 따로 띄우고 주소에 side=2를 붙임 → 여기서는 Name Tag 칸을 빼고 NEN Complete를 위로 */
 const SIDE = /[?&]side=2/.test(location.search);
 const PRODUCTS = [
@@ -235,7 +236,6 @@ function render(){
   const hero = document.getElementById("hero"), list = document.getElementById("products");
   hero.textContent = ""; list.textContent = "";
   if (SOON && !SIDE){
-    if (SALE_OVER) SOON.desc = { en:"Clean track names in one click.", ko:"트랙 이름 정리, 클릭 한 번.", ja:"トラック名をワンクリックで整理。" };
     hero.className = "hero pic soon";
     hero.innerHTML = '<video muted loop playsinline autoplay preload="auto"></video><div class="cap"><div class="meta"><span><span class="new"></span> <span class="t"></span></span><span class="price"></span></div><p class="d"></p></div>';
     const v = hero.querySelector("video"); v.poster = SOON.poster; v.setAttribute("aria-label", SOON.name);
