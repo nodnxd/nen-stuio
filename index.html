@@ -654,7 +654,7 @@ html,body{transition:background-color 320ms ease}
   <a class="feat w-cs" href="/collect-sort">
     <span class="ft"><span class="rl">LIVE PROJECTS · MAC APP</span><h2 class="fn" id="hp-h">Collect &amp; Sort</h2>
       <span class="rf" data-i18n="n.cs">Reads every .als in a folder, groups the sets into songs, keeps the latest, first and pre-bounce versions, and collects every sample into a new project per song. Originals are only read.</span>
-      <span class="tag" data-i18n="cs.soon">Out soon on Gumroad</span>
+      <span class="tag" id="cs-tag" data-i18n="cs.soon">Out soon on Gumroad</span>
       <span class="go" data-i18n="n.csgo">See Collect &amp; Sort →</span></span>
     <span class="fi fi-cs"><video class="av csl" muted loop playsinline preload="none" width="1920" height="1080" data-en="/video/cs/cs-en.mp4" data-ko="/video/cs/cs-ko.mp4" data-pen="/img/cs/cs-en-poster.jpg" data-pko="/img/cs/cs-ko-poster.jpg" poster="/img/cs/cs-en-poster.jpg" data-src="/video/cs/cs-en.mp4" aria-label="Collect &amp; Sort in 44 seconds, recorded from the app"></video></span>
   </a>
@@ -969,7 +969,8 @@ html,body{transition:background-color 320ms ease}
     <h1 class="cs-h1"><span class="cs-word" id="cs-word" aria-label="Collect &amp; Sort">Collect &amp; Sort</span><span class="cs-sub" data-i18n="cs.sub">A messy Live projects folder in, one clean project per song out</span></h1>
     <p class="h3p" data-i18n="cs.p">It reads every <b>.als</b> in a folder, groups the sets into <b>songs</b>, picks the <b>latest</b>, <b>first</b> and <b>pre-bounce</b> versions, and builds a new project per song with <b>every sample collected</b> and paths rewritten. Melodyne (non-ARA) transfer audio is collected too. Your originals are only read. Nothing is uploaded.</p>
     <div class="h3a">
-      <span class="btn wait" data-i18n="cs.soon">Out soon on Gumroad</span>
+      <a class="btn pri press" id="cs-buy" href="#" target="_blank" rel="noopener" hidden><span data-i18n="ai.buy">Buy on Gumroad</span>&nbsp;· $24</a>
+      <span class="btn wait" id="cs-wait" data-i18n="cs.soon">Out soon on Gumroad</span>
       <a class="btn alt press" href="https://www.instagram.com/nenaudio/" target="_blank" rel="noopener" data-i18n="ai.ig">Release news: @nenaudio</a>
     </div>
     <p class="ai-note" data-i18n="cs.note">Activates with the licence key from your Gumroad receipt. There is no trial.</p>
@@ -1472,6 +1473,11 @@ html,body{transition:background-color 320ms ease}
   var V={home:document.getElementById('v-home'),plug:document.getElementById('v-plug'),cs:document.getElementById('v-cs'),util:document.getElementById('v-util'),support:document.getElementById('v-support')};
   /* AFTERIMAGE: put the Gumroad address here when the product exists; until then the page says it is out soon */
   var AI={url:''};
+  // Collect & Sort: Gumroad 상품을 공개하면 url에 'https://nodnxd.gumroad.com/l/collectsort' 를 넣으면 구매 버튼($24)으로 바뀜
+  var CS={url:'',price:'$24'};
+  (function(){if(!CS.url)return;var b=document.getElementById('cs-buy'),w=document.getElementById('cs-wait'),t=document.getElementById('cs-tag');
+    if(b&&w){b.href=CS.url;b.hidden=false;w.hidden=true}
+    if(t){var x=CS.price+' · Gumroad';t.removeAttribute('data-i18n');t.setAttribute('data-en',x);t.textContent=x}})();
   (function(){['','2'].forEach(function(x){var b=document.getElementById('ai-buy'+x),w=document.getElementById('ai-wait'+x);if(!b||!w)return;if(AI.url){b.href=AI.url;b.hidden=false;w.hidden=true}})})();
   function route(){
     var path=location.pathname.replace(/\/+$/,''),h=location.hash.slice(1),v='home',m;
