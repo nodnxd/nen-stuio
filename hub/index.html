@@ -152,12 +152,12 @@ const DEVICES = [
   { id:"nametag", name:"Name Tag",      ver:"v1.3.0", price:SALE_OVER ? "$12" : "$8.40", badge:"new", url:SALE_OVER ? SITE+"/name-tag" : GR+"/nametag/NAMETAG30", sideOnly:true }   // 칸이 하나인 옛 HUB에선 높이가 넘쳐서 SIDE일 때만
 ];
 /* 맨 위 큰 칸: 곧 나올 제품 (없으면 SOON = null → NEN Complete 대신 hero 쓰려면 PRODUCTS에 hero:true) */
-const SOON = { name:"Strip Silence Pro", price:"$29", was:"", url:GR+"/stripsilencepro",
-  video:["../video/stripsilencepro-ad.webm","../video/stripsilencepro-ad.mp4"], poster:"../img/soon/stripsilencepro-ad.jpg",
-  tag:{ en:"New", ko:"신제품", ja:"新発売" },
-  desc:{ en:"Lead first, doubles follow. Own Strip Silence? Pro for $5 with code SSPROUPGRADE.",
-         ko:"리드 먼저, 더블은 따라서. Strip Silence가 있다면 코드 SSPROUPGRADE로 $5.",
-         ja:"リードが先、ダブルは追従。Strip Silence をお持ちならコード SSPROUPGRADE で $5。" } };
+const SOON = { name:"Collect & Sort", price:"$24", was:"", url:GR+"/collectsort",
+  video:["../video/cs/cs-ad-en.mp4"], poster:"../img/cs/cs-ad-poster.jpg",
+  tag:{ en:"New Mac app", ko:"새 Mac 앱", ja:"新しいMacアプリ" },
+  desc:{ en:"Every Live set sorted into songs, every sample collected.",
+         ko:"Live 세트를 곡별로 정리하고 샘플을 전부 모아요.",
+         ja:"Liveのセットを曲ごとに整理し、サンプルをすべて集めます。" } };
 /* HUB 1.6.3+는 오른쪽에 광고 칸(ad.html)을 따로 띄우고 주소에 side=2를 붙임 → 여기서는 Name Tag 칸을 빼고 NEN Complete를 위로 */
 const SIDE = /[?&]side=2/.test(location.search);
 const PRODUCTS = [
