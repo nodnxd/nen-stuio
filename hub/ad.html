@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>NEN AUDIO · Collect &amp; Sort</title>
+<title>NEN AUDIO · AFTERIMAGE</title>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800;900&display=swap" rel="stylesheet">
 <style>
   :root.light .item .price,:root.light .mini .price,:root.light .cap .price,:root.light .sale,:root.light .hero.soon .d,:root.light .hero.soon .price{color:#b86f00;border-color:#b86f00}
@@ -62,9 +62,9 @@
   </div>
 </div>
 <a class="card" id="card" role="link">
-  <div class="vid cs"><video muted playsinline autoplay preload="auto" poster="../img/cs/cs-ad-poster.jpg" aria-label="Collect &amp; Sort"></video></div>
+  <div class="vid cs"><video muted playsinline autoplay loop preload="auto" poster="../img/ai/mix-poster.jpg" aria-label="AFTERIMAGE"></video></div>
   <div class="cap">
-    <div class="row"><span class="name">Collect &amp; Sort</span><span class="price">$24</span></div>
+    <div class="row"><span class="name">AFTERIMAGE</span><span class="price"><s>$39</s>$29</span></div>
     <p class="desc" data-t="desc"></p>
     <p class="desc" data-t="own"></p>
     <div class="cta"><span data-t="cta"></span><span>→</span></div>
@@ -72,13 +72,13 @@
 </a>
 <script>
 /* HUB 오른쪽 광고 칸 — 지금 홍보할 제품 하나만. 바꿀 때는 이 파일만 고치면 됨 */
-const URL_ = "https://nodnxd.gumroad.com/l/collectsort?utm_source=hub&utm_medium=device&utm_content=side";
+const URL_ = "https://nodnxd.gumroad.com/l/afterimage?utm_source=hub&utm_medium=device&utm_content=side";
 const T = {
-  en:{tag:"New · Mac app", desc:"Point it at your Live projects folder: every set grouped into songs, latest, first and pre-bounce versions kept, every sample collected. Originals are only read.", own:"macOS 13+ · Ableton Live 12 projects", cta:"Get Collect & Sort"},
-  ko:{tag:"신제품 · Mac 앱", desc:"Live 프로젝트 폴더를 고르면 세트를 곡별로 묶고, 최신·처음·바운스 전 버전을 남기고, 샘플을 전부 모아요. 원본은 읽기만 해요.", own:"macOS 13 이상 · Ableton Live 12 프로젝트", cta:"Collect & Sort 받기"},
-  ja:{tag:"新発売 · Macアプリ", desc:"Liveのプロジェクトフォルダを選ぶと、セットを曲ごとにまとめ、最新・最初・バウンス前を残し、サンプルをすべて集めます。元ファイルは読むだけ。", own:"macOS 13以降 · Ableton Live 12 プロジェクト", cta:"Collect & Sort を入手"}
+  en:{tag:"New · Mac · Windows", desc:"LUFS, true peak, spectrum and stereo for anything the computer plays, in a bar that docks to your DAW window. 25 visuals move to the same sound.", own:"Launch price until June 2027 · 14-day free trial", cta:"Get AFTERIMAGE"},
+  ko:{tag:"신제품 · Mac · Windows", desc:"컴퓨터에서 나는 모든 소리의 LUFS, 트루 피크, 스펙트럼, 스테레오를 DAW 창에 붙는 바로 보여줘요. 같은 소리에 비주얼 25종이 움직여요.", own:"출시가는 2027년 6월까지 · 14일 무료 체험", cta:"AFTERIMAGE 받기"},
+  ja:{tag:"新発売 · Mac · Windows", desc:"コンピュータで鳴るすべての音のLUFS、トゥルーピーク、スペクトラム、ステレオを、DAWウインドウに付くバーで表示。同じ音で25種のビジュアルが動きます。", own:"発売価格は2027年6月まで · 14日間無料体験", cta:"AFTERIMAGE を入手"}
 };
-const VID = { en:"../video/cs/cs-ad-en.mp4?v=1", ko:"../video/cs/cs-ad-ko.mp4?v=1", ja:"../video/cs/cs-ad-en.mp4?v=1" };
+const VID = { en:"../video/ai-mix.mp4?v=1", ko:"../video/ai-mix.mp4?v=1", ja:"../video/ai-mix.mp4?v=1" };
 let LASTOPEN = 0;
 function openExternal(url){
   const now = Date.now(); if (now - LASTOPEN < 1000) return; LASTOPEN = now;

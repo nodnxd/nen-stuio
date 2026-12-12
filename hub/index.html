@@ -152,12 +152,12 @@ const DEVICES = [
   { id:"nametag", name:"Name Tag",      ver:"v1.3.0", price:SALE_OVER ? "$12" : "$8.40", badge:"new", url:SALE_OVER ? SITE+"/name-tag" : GR+"/nametag/NAMETAG30", sideOnly:true }   // 칸이 하나인 옛 HUB에선 높이가 넘쳐서 SIDE일 때만
 ];
 /* 맨 위 큰 칸: 곧 나올 제품 (없으면 SOON = null → NEN Complete 대신 hero 쓰려면 PRODUCTS에 hero:true) */
-const SOON = { name:"Collect & Sort", price:"$24", was:"", url:GR+"/collectsort",
-  video:["../video/cs/cs-ad-en.mp4"], poster:"../img/cs/cs-ad-poster.jpg",
-  tag:{ en:"New Mac app", ko:"새 Mac 앱", ja:"新しいMacアプリ" },
-  desc:{ en:"Every Live set sorted into songs, every sample collected.",
-         ko:"Live 세트를 곡별로 정리하고 샘플을 전부 모아요.",
-         ja:"Liveのセットを曲ごとに整理し、サンプルをすべて集めます。" } };
+const SOON = { name:"AFTERIMAGE", price:"$29", was:"$39", url:GR+"/afterimage",
+  video:["../video/ai-mix.mp4"], poster:"../img/ai/mix-poster.jpg",
+  tag:{ en:"New app · Mac · Windows", ko:"새 앱 · Mac · Windows", ja:"新アプリ · Mac · Windows" },
+  desc:{ en:"Meters and a live visualizer for everything your computer plays.",
+         ko:"컴퓨터에서 나는 모든 소리의 미터와 비주얼라이저.",
+         ja:"コンピュータで鳴るすべての音のメーターとビジュアライザー。" } };
 /* HUB 1.6.3+는 오른쪽에 광고 칸(ad.html)을 따로 띄우고 주소에 side=2를 붙임 → 여기서는 Name Tag 칸을 빼고 NEN Complete를 위로 */
 const SIDE = /[?&]side=2/.test(location.search);
 const PRODUCTS = [
