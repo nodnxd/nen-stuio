@@ -349,7 +349,7 @@ html,body{transition:background-color 320ms ease}
 .links a[aria-current="page"]{color:var(--ink);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px;text-decoration-color:var(--accent)}
 
 /* ---------- home: a quiet shelf. three doors, then one shelf per kind ---------- */
-.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);margin-top:clamp(20px,3vw,36px)}
+.doors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap);margin-top:clamp(20px,3vw,36px)}
 .door{display:grid;gap:14px;align-content:space-between;min-height:176px;padding:22px 24px;background:var(--tile);border-radius:var(--r);text-decoration:none;color:var(--ink);transition:transform 180ms var(--ease-out),background-color 180ms ease}
 .door:hover{transform:translateY(-2px);background:var(--tile-2)}
 .dk{font:700 13px/1.3 var(--face);font-variation-settings:"wdth" 125;letter-spacing:.06em;text-transform:uppercase;color:var(--acc-ink)}
@@ -390,7 +390,7 @@ html,body{transition:background-color 320ms ease}
 @media (max-width:860px){.rrow.two{grid-template-columns:1fr}}
 .tag{display:inline-block;align-self:start;font-size:13px;font-weight:700;padding:3px 8px;background:var(--tile-2);color:var(--soft);border-radius:calc(var(--r)/2)}
 @media (max-width:1000px){.rack.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.feat{grid-template-columns:1fr}}
-@media (max-width:860px){.doors{grid-template-columns:1fr}.door{min-height:0}.links{overflow-x:auto}}
+@media (max-width:860px){.doors{grid-template-columns:repeat(2,minmax(0,1fr))}.door{min-height:0}.links{overflow-x:auto}}
 @media (max-width:640px){.rack.g3{grid-template-columns:1fr}}
 
 /* ---------- Collect & Sort: same warm world as the M4L devices, the folder tree is the picture ---------- */
@@ -490,6 +490,22 @@ html,body{transition:background-color 320ms ease}
 .w-cs .btn.alt:hover{background:#e3e0d9}
 .w-cs .tag{background:var(--ground)}
 .w-m4l .mark{background:var(--accent)}
+/* Plug-ins (VST3/AU) world = the plug-in panel itself: slate layers, steel blue, ink-inverse buttons (NEN_Design_Guide_v2) */
+.w-vp{--ground:#1b1d21;--tile:#212429;--tile-2:#282c32;--ink:#e6e8ec;--soft:#9aa1ab;--accent:#e6e8ec;--accent-h:#ffffff;--on-accent:#17191d;--acc-ink:#79b9e6;--r:0px;--line:#0c0d10;--well:#16181c;color:var(--ink)}
+.w-vp .mark{background:#79b9e6}.w-vp .mark text{fill:#17191d}
+.w-vp .btn.alt:hover{background:#30353c}
+.door.w-vp{background:#212429;color:#e6e8ec}.door.w-vp:hover{background:#282c32}.door.w-vp .dk{color:#79b9e6}.door.w-vp .dd{color:#9aa1ab}
+.vp-word{font-size:clamp(44px,8vw,124px);font-weight:900;font-variation-settings:"wdth" 125;letter-spacing:-.035em;line-height:.86;text-transform:uppercase;color:var(--ink)}
+.vp-shot{margin:clamp(12px,2vw,24px) 0 0;background:var(--line);padding:3px}
+.vp-shot img{display:block;width:100%;height:auto}
+.vp-shot video{display:block;width:100%;height:auto;background:#000}.vp-vid{margin:0 0 clamp(16px,2vw,24px)}
+.vp-rows .rrow{grid-template-columns:180px minmax(0,1fr);cursor:default}
+.vp-rows .rrow:hover{transform:none;background:var(--tile)}
+.vp-kbd{display:inline-block;min-width:1.6em;padding:1px 6px;margin:0 2px;background:var(--tile-2);color:var(--ink);font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
+.vp-note{margin-top:var(--gap);background:var(--tile-2);padding:20px 24px;font-size:var(--t4);font-weight:600}
+.vp-note b{color:var(--acc-ink)}
+:lang(ko) .vp-rows .rf,:lang(ko) .vp-sub{word-break:keep-all}
+@media (max-width:860px){.vp-rows .rrow{grid-template-columns:1fr;gap:10px}.vp-shot{margin-inline:-16px;padding:2px 0}}
 /* M4L: every device in one column on the left (like Live's browser), its panel on the right */
 #plug-ins-m4l .dbody{grid-template-columns:minmax(0,232px) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
 #plug-ins-m4l .tabs{display:flex;flex-direction:column;gap:4px;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#3a3a37 transparent;z-index:5;background:transparent;padding:0}
@@ -581,6 +597,7 @@ html,body{transition:background-color 320ms ease}
   </a>
   <div class="links">
     <a href="/m4l" data-nav="plug">M4L</a>
+    <a href="/plug-ins" data-nav="vp">Plug-ins</a>
     <a href="/afterimage" data-nav="util">AFTERIMAGE</a>
     <a href="/collect-sort" data-nav="cs">Collect &amp; Sort</a>
     <a class="wide-only" href="/support" data-nav="support" data-i18n="nav.support">Support</a>
@@ -596,7 +613,7 @@ html,body{transition:background-color 320ms ease}
 
 <div class="view" id="v-home">
 <header class="hero3">
-  <p class="eyebrow">NEN AUDIO · M4L · AFTERIMAGE · Collect &amp; Sort</p>
+  <p class="eyebrow">NEN AUDIO · M4L · AFTERIMAGE · Collect &amp; Sort · Plug-ins</p>
   <h1 class="h3t" data-i18n="n.h1">Small tools for people who finish songs</h1>
   <p class="h3p" data-i18n="n.p"><b>Ten Max for Live devices</b> for Ableton Live. <b>AFTERIMAGE</b>, a meter and visualizer for Mac and Windows. <b>Collect &amp; Sort</b>, a Mac app that turns a messy Live projects folder into one project per song. Everything runs on your computer. Nothing is uploaded.</p>
   <div class="h3a"><span class="h3sale" id="hsale" hidden><b class="num" id="hs-p">−20%</b> <span id="hs-l">Black Friday</span> · <span id="hs-u"></span><span class="sr" id="hs-line"></span></span></div>
@@ -604,6 +621,7 @@ html,body{transition:background-color 320ms ease}
     <a class="door" href="/m4l"><span class="dk">M4L</span><span><b data-i18n="d.m4l">10 devices</b><span class="dd" data-i18n="d.m4ld">Seven to buy, three free. For Ableton Live 12 with Max for Live.</span></span></a>
     <a class="door w-util" href="/afterimage"><span class="dk">AFTERIMAGE</span><span><b data-i18n="d.aib">Meter and visualizer</b><span class="dd" data-i18n="d.aid">Meters and a visualizer for Mac and Windows. $29 at launch.</span></span></a>
     <a class="door w-cs" href="/collect-sort"><span class="dk">Collect &amp; Sort</span><span><b data-i18n="d.csb">One project per song</b><span class="dd" data-i18n="d.csd">A Mac app for your Live projects folder. Ableton Live 12. $24.</span></span></a>
+    <a class="door w-vp" href="/plug-ins/vocal-prep"><span class="dk">Plug-ins · VST3 · AU</span><span><b>Vocal Prep</b><span class="dd" data-i18n="d.vpd">Silence and breaths on every vocal track, in one playthrough. Any DAW. $29 at launch.</span></span></a>
   </div>
 </header>
 
@@ -963,6 +981,36 @@ html,body{transition:background-color 320ms ease}
   
 
   </div>
+  <div class="view" id="v-vp" hidden>
+  <header class="cs-hero" id="vocal-prep">
+    <p class="eyebrow"><a class="crumb" href="/">NEN AUDIO</a> · Plug-ins · VST3 · AU · <span data-i18n="vp.os">macOS 11+, Windows 10/11</span></p>
+    <h1 class="cs-h1"><span class="vp-word">Vocal Prep</span><span class="cs-sub vp-sub" data-i18n="vp.sub">Silence and breaths on every vocal track, sorted in one playthrough</span></h1>
+    <p class="h3p" data-i18n="vp.p">Put it <b>first</b> on each <b>dry vocal</b> and play the song once. It finds the <b>silence</b>, the <b>breaths</b> and the tails a double should drop, brings the phrases closer in level, and you change any part with one key. Play it back from any point, then <b>drag the result into Live</b> as a 32-bit WAV. It runs on your computer and uploads nothing.</p>
+    <div class="h3a">
+      <a class="btn pri press" href="https://nodnxd.gumroad.com/l/vocalprep?code=VOCALPREP29" target="_blank" rel="noopener"><span data-i18n="ai.buy">Buy on Gumroad</span>&nbsp;·&nbsp;<s>$39</s>&nbsp;<span class="num">$29</span></a>
+      <a class="btn alt press" href="https://www.instagram.com/nenaudio/" target="_blank" rel="noopener" data-i18n="ai.ig">Release news: @nenaudio</a>
+    </div>
+    <p class="ai-note" data-i18n="vp.own">Own Strip Silence, Strip Silence Pro or the Cut &amp; Slice Bundle? Vocal Prep is free for you: check out with code SSVOCALPREP using the same email.</p>
+    <figure class="vp-shot"><img id="vp-img" src="/img/vp/vp-en.jpg" width="2360" height="1400" alt="Vocal Prep with two captured vocal tracks, a lead and a double: silence hatched, breaths marked in blue, and the STRIP, BREATH, LEVEL and FOLLOW controls below"></figure>
+  </header>
+
+  <section class="sec hsec" aria-labelledby="vp-h1">
+    <h2 class="h2" id="vp-h1" data-i18n="vp.h2">What it does to each track</h2>
+    <ul class="rack vp-rows">
+      <li class="rrow"><span class="rl">CAPTURE</span><span class="rt"><b class="rn" data-i18n="vp.c1">One playthrough for every track</b><span class="rf" data-i18n="vp.c1d">Press CAPTURE ALL, play the song, stop. Every Vocal Prep in the set listens at once. Freezing the track works too.</span></span></li>
+      <li class="rrow"><span class="rl">STRIP</span><span class="rt"><b class="rn" data-i18n="vp.c2">Silence goes down</b><span class="rf" data-i18n="vp.c2d">Anything under −38 dB from the loudest part drops by 30 dB, or by as much as you set. Room noise and headphone bleed go with it.</span></span></li>
+      <li class="rrow"><span class="rl">BREATH</span><span class="rt"><b class="rn" data-i18n="vp.c3">Keep, lower or cut every breath</b><span class="rf" data-i18n="vp.c3d">One switch for the whole track: KEEP, LOWER (−9 dB on a lead) or CUT. Short breaths between words are found too, not only the ones in the gaps.</span></span></li>
+      <li class="rrow"><span class="rl">LEVEL</span><span class="rt"><b class="rn" data-i18n="vp.c4">Phrases closer in level</b><span class="rf" data-i18n="vp.c4d">Quiet lines come up, loud ones come down, by the amount you choose. The track shows how far apart the phrases still are in dB.</span></span></li>
+      <li class="rrow"><span class="rl">FOLLOW</span><span class="rt"><b class="rn" data-i18n="vp.c5">Doubles end with the lead</b><span class="rf" data-i18n="vp.c5d">Set a track to DOUBLE, HARMONY or AD-LIB and it drops the tail that hangs on after the lead has stopped, 30 ms after the lead by default.</span></span></li>
+      <li class="rrow"><span class="rl">EDIT</span><span class="rt"><b class="rn" data-i18n="vp.c6">Fix any part with one key</b><span class="rf" data-i18n="vp.c6d"><span class="vp-kbd">←</span><span class="vp-kbd">→</span> jump only between the parts it changed. <span class="vp-kbd">1</span> keep, <span class="vp-kbd">2</span> breath, <span class="vp-kbd">3</span> cut, <span class="vp-kbd">4</span> back to auto. Undo and redo for every change.</span></span></li>
+      <li class="rrow"><span class="rl">PLAY</span><span class="rt"><b class="rn" data-i18n="vp.c7">Hear it from any point</b><span class="rf" data-i18n="vp.c7d">Click to place the cursor, press <span class="vp-kbd">Space</span>. Every captured vocal plays together, exactly as edited. The cursor follows Live while Live plays.</span></span></li>
+      <li class="rrow"><span class="rl">EXPORT</span><span class="rt"><b class="rn" data-i18n="vp.c8">Drag the result into Live</b><span class="rf" data-i18n="vp.c8d">32-bit float WAV, starting at 1.1.1, one file per track with EXPORT ALL. Drop it at 1.1.1 with Warp off and it lines up.</span></span></li>
+    </ul>
+    <figure class="vp-shot vp-vid"><video class="av" muted loop playsinline controls preload="none" width="1920" height="1080" poster="/img/vp/vp-demo-poster.jpg" data-src="/video/vp/vp-demo.mp4" aria-label="Vocal Prep in 32 seconds: capture, breaths found, LEVEL, export"></video></figure>
+    <p class="vp-note" data-i18n="vp.note"><b>Best on a dry vocal.</b> Put Vocal Prep first on the track, before reverb and delay.</p>
+  </section>
+  </div>
+
   <div class="view" id="v-cs" hidden>
   <header class="cs-hero">
     <p class="eyebrow"><a class="crumb" href="/">NEN AUDIO</a> · Ableton Live 12 · macOS 13+</p>
@@ -1256,6 +1304,8 @@ html,body{transition:background-color 320ms ease}
       <li><a href="/m4l">M4L</a></li>
       <li><a href="/afterimage">AFTERIMAGE</a></li>
       <li><a href="/collect-sort">Collect &amp; Sort</a></li>
+      <li><a href="/plug-ins">Plug-ins</a></li>
+      <li><a href="/plug-ins/vocal-prep">Vocal Prep</a></li>
       <li><a href="/m4l/set-monitor">Set Monitor</a></li>
       <li><a href="/m4l/strip-silence">Strip Silence</a></li>
       <li><a href="/m4l/strip-silence-pro">Strip Silence Pro</a></li>
@@ -1396,6 +1446,8 @@ html,body{transition:background-color 320ms ease}
     ko:function(r){return '페이더 '+r.f+' dB · 팬 '+r.p+' · 피크 '+r.k+' dB · 레이턴시 '+r.l+' ms'+(r.m?' · 뮤트':'')+(r.ins?'<br>인서트: '+r.ins:'')},
     ja:function(r){return 'フェーダー '+r.f+' dB · パン '+r.p+' · ピーク '+r.k+' dB · レイテンシー '+r.l+' ms'+(r.m?' · ミュート':'')+(r.ins?'<br>インサート: '+r.ins:'')}
   };
+  Object.assign(T.ko,{"vp.own": "Strip Silence, Strip Silence Pro, Cut & Slice 번들을 갖고 있다면 Vocal Prep은 무료예요. 같은 이메일로 결제하면서 코드 SSVOCALPREP을 넣으세요.", "d.vpd": "보컬 트랙마다 무음과 숨을 한 번 재생으로 정리. 어느 DAW에서나. 출시가 $29.", "vp.os": "macOS 11 이상, Windows 10/11", "vp.sub": "보컬 트랙마다 무음과 숨을, 한 번 재생으로 정리", "vp.p": "<b>드라이 보컬</b> 트랙 <b>맨 앞</b>에 꽂고 곡을 한 번 재생하세요. <b>무음</b>과 <b>숨</b>, 더블이 남기면 안 되는 꼬리를 찾고, 구절 사이 레벨을 가깝게 맞춰요. 고치고 싶은 곳은 키 하나로 바꾸고, 아무 곳에서나 다시 들어본 뒤 결과를 <b>Live로 드래그</b>하면 32-bit WAV로 들어가요. 컴퓨터 안에서만 돌고 아무것도 보내지 않아요.", "vp.h2": "트랙마다 하는 일", "vp.c1": "모든 트랙을 한 번 재생으로", "vp.c1d": "전체 캡처를 누르고 곡을 재생한 뒤 멈추면 끝. 세트 안의 Vocal Prep이 한꺼번에 들어요. 트랙 프리즈로도 돼요.", "vp.c2": "무음은 낮춰요", "vp.c2d": "가장 큰 소리보다 38 dB 이상 작은 곳을 30 dB(또는 정한 만큼) 낮춰요. 방 소음과 헤드폰 새는 소리도 같이 줄어요.", "vp.c3": "숨은 남기거나, 줄이거나, 자르거나", "vp.c3d": "트랙 전체를 스위치 하나로: 남김, 줄임(리드는 −9 dB), 자름. 빈 곳의 숨뿐 아니라 말과 말 사이의 짧은 숨도 찾아요.", "vp.c4": "구절 레벨을 가깝게", "vp.c4d": "작은 줄은 올리고 큰 줄은 내려요. 얼마나 맞출지는 직접 정하고, 구절끼리 아직 몇 dB 차이 나는지 트랙에 보여요.", "vp.c5": "더블은 리드와 같이 끝나게", "vp.c5d": "트랙을 더블, 하모니, 애드립으로 두면 리드가 끝난 뒤에 남는 꼬리를 줄여요. 기본은 리드보다 30 ms 뒤.", "vp.c6": "고칠 곳은 키 하나로", "vp.c6d": "<span class=\"vp-kbd\">←</span><span class=\"vp-kbd\">→</span> 바뀐 곳만 차례로 넘겨요. <span class=\"vp-kbd\">1</span> 남김, <span class=\"vp-kbd\">2</span> 숨, <span class=\"vp-kbd\">3</span> 자름, <span class=\"vp-kbd\">4</span> 자동으로. 바꾼 건 전부 되돌리기·다시 하기가 돼요.", "vp.c7": "아무 곳에서나 들어보기", "vp.c7d": "클릭해서 커서를 두고 <span class=\"vp-kbd\">Space</span>. 캡처한 보컬이 고친 그대로 다 같이 나와요. Live가 재생 중이면 커서가 Live를 따라가요.", "vp.c8": "결과는 Live로 드래그", "vp.c8d": "32-bit float WAV, 1.1.1부터. 전체 내보내기면 트랙마다 하나씩. 1.1.1에 놓고 Warp를 끄면 자리가 딱 맞아요.", "vp.note": "<b>드라이 보컬에서 제일 잘 돼요.</b> Vocal Prep을 트랙 맨 앞, 리버브와 딜레이보다 앞에 두세요."});
+  Object.assign(T.ja,{"vp.own": "Strip Silence、Strip Silence Pro、Cut & Slice バンドルをお持ちなら Vocal Prep は無料です。同じメールアドレスでコード SSVOCALPREP を入力してください。", "d.vpd": "ボーカルトラックごとの無音とブレスを、一回の再生で整理。どのDAWでも。発売価格 $29。", "vp.os": "macOS 11 以降、Windows 10/11", "vp.sub": "ボーカルトラックごとの無音とブレスを、一回の再生で整理", "vp.p": "<b>ドライボーカル</b>の<b>先頭</b>に挿して、曲を一度再生してください。<b>無音</b>と<b>ブレス</b>、ダブルが残してはいけない語尾を見つけ、フレーズ同士の音量を近づけます。直したい箇所はキー一つで変更、どこからでも聴き直して、結果を<b>Live へドラッグ</b>すれば 32-bit WAV で入ります。コンピューターの中だけで動き、何も送信しません。", "vp.h2": "トラックごとにすること", "vp.c1": "全トラックを一回の再生で", "vp.c1d": "全部キャプチャを押して曲を再生し、止めれば完了。セット内の Vocal Prep が同時に聴きます。トラックのフリーズでも動きます。", "vp.c2": "無音を下げる", "vp.c2d": "一番大きい部分より 38 dB 以上小さいところを 30 dB(または設定した分)下げます。部屋のノイズやヘッドホンの漏れも一緒に下がります。", "vp.c3": "ブレスは残す・下げる・カット", "vp.c3d": "トラック全体をスイッチ一つで: 残す、下げる(リードは −9 dB)、カット。隙間のブレスだけでなく、言葉と言葉の間の短いブレスも見つけます。", "vp.c4": "フレーズの音量を近づける", "vp.c4d": "小さい行は上げ、大きい行は下げます。どれだけ揃えるかは自分で決め、フレーズ同士がまだ何 dB 離れているかがトラックに表示されます。", "vp.c5": "ダブルはリードと一緒に終わる", "vp.c5d": "トラックをダブル、ハモリ、アドリブにすると、リードが終わった後に残る語尾を下げます。初期値はリードの 30 ms 後。", "vp.c6": "直す箇所はキー一つで", "vp.c6d": "<span class=\"vp-kbd\">←</span><span class=\"vp-kbd\">→</span> 変更した箇所だけを順に移動。<span class=\"vp-kbd\">1</span> 残す、<span class=\"vp-kbd\">2</span> ブレス、<span class=\"vp-kbd\">3</span> カット、<span class=\"vp-kbd\">4</span> 自動に戻す。すべての変更は取り消し・やり直しできます。", "vp.c7": "どこからでも聴く", "vp.c7d": "クリックでカーソルを置いて <span class=\"vp-kbd\">Space</span>。キャプチャしたボーカルが編集どおりに一緒に鳴ります。Live の再生中はカーソルが Live に付いていきます。", "vp.c8": "結果は Live へドラッグ", "vp.c8d": "32-bit float WAV、1.1.1 から。全部書き出しならトラックごとに 1 ファイル。1.1.1 に置いて Warp をオフにすればぴったり合います。", "vp.note": "<b>ドライボーカルで一番よく動きます。</b> Vocal Prep はトラックの先頭、リバーブやディレイより前に挿してください。"});
   Object.assign(T.ko,{'tab.dev':"디바이스",'cs.sub':"엉킨 Live 프로젝트 폴더를 넣으면, 곡마다 깔끔한 프로젝트 하나로",'cs.vh':"단계마다, 실제 앱 화면으로",'m4.sub':"Live 트랙에 올려 쓰는 디바이스 10개"});
   Object.assign(T.ja,{'tab.dev':"デバイス",'cs.sub':"散らかったLiveプロジェクトフォルダから、曲ごとに整ったプロジェクトを1つずつ",'cs.vh':"各ステップを実際のアプリ画面で",'m4.sub':"Liveのトラックに載せて使う10のデバイス"});
   Object.assign(T.ko,{"n.strip-silence-pro": "리드 보컬을 가이드로 고르면 더블·화음은 리드가 쉬는 곳에서, 애드립은 자기 소리대로 잘려요. 한 창에 레인 최대 8개. Alt + 클릭으로 듣고, 드래그로 남김·숨·컷을 칠해요.", "b.sp1t": "리드 먼저, 더블은 따라서", "b.sp1n": "리드 보컬을 고르세요. 팔로우 레인은 리드가 쉬는 곳에서, 따로 레인(애드립)은 자기 소리대로 잘려요.", "b.sp2t": "트랙 최대 8개를 한 창에", "b.sp2n": "디바이스를 넣은 트랙, 또는 그 그룹 안의 오디오 트랙 전부. 레인은 언제든 더하고 빼요.", "b.sp3t": "듣고 정하기", "b.sp3n": "Alt + 클릭하면 그 조각을 솔로로 문장 끝까지 들어요. 남김·숨·컷 버튼이 바로 그 위에 떠요.", "b.sp4t": "어느 조각이든 손으로", "b.sp4n": "레인 위를 드래그해 남김·숨·컷·자동을 칠해요. Z는 되돌리기, Shift + Z는 다시 실행.", "b.sp5t": "클립에 바로 잘라 넣기", "b.sp5n": "모든 레인을 한 번에. 역할, 칠한 표시, 설정은 세트에 저장돼요.", "sp.one": "한 트랙씩이면 충분하다면 Strip Silence($19)로도 돼요. 이미 갖고 있다면 코드 SSPROUPGRADE로 Pro를 $5에.", "sp.oneg": "Strip Silence →"});
@@ -1466,11 +1518,12 @@ html,body{transition:background-color 320ms ease}
     [].slice.call(document.querySelectorAll('.lang button')).forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-lang')===l)});
     try{localStorage.setItem('nen-lang',l)}catch(e){}
     selectDev(cur);drawFaq();paintSale();csVids();
+    var vi=document.getElementById('vp-img');if(vi)vi.src='/img/vp/vp-'+(l==='ko'||l==='ja'?l:'en')+'.jpg';
   }
   [].slice.call(document.querySelectorAll('.lang button')).forEach(function(b){b.addEventListener('click',function(){applyLang(b.getAttribute('data-lang'))})});
 
   /* views: home, plug-ins page, support page */
-  var V={home:document.getElementById('v-home'),plug:document.getElementById('v-plug'),cs:document.getElementById('v-cs'),util:document.getElementById('v-util'),support:document.getElementById('v-support')};
+  var V={vp:document.getElementById('v-vp'),home:document.getElementById('v-home'),plug:document.getElementById('v-plug'),cs:document.getElementById('v-cs'),util:document.getElementById('v-util'),support:document.getElementById('v-support')};
   /* AFTERIMAGE: put the Gumroad address here when the product exists; until then the page says it is out soon */
   var AI={url:'https://nodnxd.gumroad.com/l/afterimage'};
   // Collect & Sort: Gumroad 상품을 공개하면 url에 'https://nodnxd.gumroad.com/l/collectsort' 를 넣으면 구매 버튼($24)으로 바뀜
@@ -1482,7 +1535,8 @@ html,body{transition:background-color 320ms ease}
   function route(){
     var path=location.pathname.replace(/\/+$/,''),h=location.hash.slice(1),v='home',m;
     if((m=path.match(/^\/(?:plug-ins\/)?m4l\/([a-z-]+)$/))&&DEV[m[1]]){v='plug';selectDev(m[1]);}
-    else if(/^\/(plug-ins(\/m4l)?|m4l)$/.test(path)){v='plug';if(h==='bundles')selectDev('complete');}
+    else if(/^\/(plug-ins\/m4l|m4l)$/.test(path)){v='plug';if(h==='bundles')selectDev('complete');}
+    else if(/^\/plug-ins(\/vocal-prep)?$/.test(path))v='vp';
     else if(path==='/plug-in'){v='util';try{history.replaceState(null,'','/afterimage#send')}catch(e){}}
     else if(/^\/utility(\/afterimage)?$/.test(path)||path==='/afterimage')v='util';
     else if(/^\/collect-(and-)?sort$/.test(path))v='cs';
@@ -1492,8 +1546,8 @@ html,body{transition:background-color 320ms ease}
     else if(h==='support')v='support';
     Object.keys(V).forEach(function(k){V[k].hidden=k!==v});
     [].slice.call(document.querySelectorAll('.pre')).forEach(function(el){el.classList.remove('pre')});
-    document.title=v==='plug'?'M4L · NEN STUDIO':v==='cs'?'Collect & Sort · NEN AUDIO':v==='util'?'AFTERIMAGE · NEN AUDIO':v==='support'?'Support · NEN STUDIO':'NEN STUDIO';
-    document.documentElement.className=v==='util'?'w-util':v==='cs'?'w-cs':v==='plug'?'w-m4l':'';
+    document.title=v==='vp'?'Vocal Prep · Plug-ins · NEN AUDIO':v==='plug'?'M4L · NEN STUDIO':v==='cs'?'Collect & Sort · NEN AUDIO':v==='util'?'AFTERIMAGE · NEN AUDIO':v==='support'?'Support · NEN STUDIO':'NEN STUDIO';
+    document.documentElement.className=v==='vp'?'w-vp':v==='util'?'w-util':v==='cs'?'w-cs':v==='plug'?'w-m4l':'';
     [].slice.call(document.querySelectorAll('.links a[data-nav]')).forEach(function(a){if(a.getAttribute('data-nav')===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
     if(v==='util'){var w=document.querySelector('.ai-word');if(w){w.classList.remove('play');w.offsetWidth;w.classList.add('play')}armVis()}
     else if(v==='cs'){replay(document.getElementById('cs-word'));armVis();if(window.csUpd)requestAnimationFrame(window.csUpd)}
