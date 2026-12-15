@@ -50,8 +50,21 @@
   .salebox li{display:flex;justify-content:space-between;align-items:baseline;padding:4px 0;border-bottom:1px solid #2C2B28;font:800 13px/1.2 var(--sans)}
   .salebox li .pr{color:var(--amber);white-space:nowrap}
   .salebox li s{color:#8E8A82;font-weight:500;margin-right:6px}
+
+  /* HUB 1.9 look (?look=d): HUB 창과 같은 색 — Live 회색 + Live 노랑, 모서리 0, 점선 머리 */
+  :root.d{--ink:#262626;--card:#333333;--card-h:#3A3A3A;--paper:#EDEDED;--amber:#F5B12F;--amber-deep:#E3A31F;--mute:#A8A8A8;--line:#3A3A3A;--row:#2F2F2F}
+  :root.d.light{--ink:#E2E1DE;--card:#CFCECA;--card-h:#C6C5C1;--paper:#1A1A1A;--mute:#5C5B57;--line:#C4C3BE;--row:#ECEBE8}
+  :root.d.light .item .price,:root.d.light .mini .price,:root.d.light .cap .price,:root.d.light .price,:root.d.light .sale,:root.d.light .hero.soon .d,:root.d.light .hero.soon .price{color:#8A5E00;border-color:#8A5E00}
+  :root.d *{border-radius:0!important}
+  :root.d.light .hero:not(.soon),:root.d.light .badge.up,:root.d.light .tag,:root.d.light .cta,:root.d.light .logo{color:#161616}
+  :root.d.light .hero .new{background:#161616;color:#F5B12F}
+  :root.d .name{font-weight:800}
+  :root.d .vid{background:#2C2C2C}
+  :root.d .salebox{background:#262626;color:#EDEDED}
+  :root.d .salebox ul,:root.d .salebox li{border-color:#3A3A3A}
 </style>
 <script src="../promo.js?v=2"></script>
+<script>if(/[?&]look=d/.test(location.search))document.documentElement.classList.add("d");</script>
 <script>if(/[?&]theme=light/.test(location.search))document.documentElement.classList.add("light");</script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
 </head>
