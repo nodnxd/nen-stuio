@@ -78,7 +78,10 @@ const T = {
   ko:{tag:"신제품 · Mac · Windows", desc:"컴퓨터에서 나는 모든 소리의 LUFS, 트루 피크, 스펙트럼, 스테레오를 DAW 창에 붙는 바로 보여줘요. 같은 소리에 비주얼 25종이 움직여요.", own:"출시가는 2027년 6월까지 · 14일 무료 체험", cta:"AFTERIMAGE 받기"},
   ja:{tag:"新発売 · Mac · Windows", desc:"コンピュータで鳴るすべての音のLUFS、トゥルーピーク、スペクトラム、ステレオを、DAWウインドウに付くバーで表示。同じ音で25種のビジュアルが動きます。", own:"発売価格は2027年6月まで · 14日間無料体験", cta:"AFTERIMAGE を入手"}
 };
-const VID = { en:"../video/hub-ai-daw.mp4?v=1", ko:"../video/hub-ai-daw.mp4?v=1", ja:"../video/hub-ai-daw.mp4?v=1" };
+// HUB 안의 웹 창(Max jweb)은 H.264(mp4)를 못 틀어서 webm을 먼저 씀 → mp4를 못 트는 곳에서는 정지 화면만 보였음
+const CAN_MP4 = (() => { try { return !!document.createElement("video").canPlayType('video/mp4; codecs="avc1.64001F"'); } catch(e) { return false; } })();
+const V1 = CAN_MP4 ? "../video/hub-ai-daw.mp4?v=1" : "../video/hub-ai-daw.webm?v=1";
+const VID = { en:V1, ko:V1, ja:V1 };
 let LASTOPEN = 0;
 function openExternal(url){
   const now = Date.now(); if (now - LASTOPEN < 1000) return; LASTOPEN = now;
