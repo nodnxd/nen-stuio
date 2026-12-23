@@ -1,5 +1,5 @@
 // 폰에서 이메일을 남기면 컴퓨터에서 열 다운로드 링크를 보냄 (Resend).
-// 필요한 환경변수: RESEND_API_KEY / 선택: RESEND_AUDIENCE_ID (소식 메일에 동의한 사람만 저장)
+// 필요한 환경변수: RESEND_API_KEY (Full access). 소식 메일에 동의한 사람만 Resend 연락처에 저장
 const SITE = "https://www.nen-audio.com";
 const T = {
   en: { s: "Your AFTERIMAGE download links", h: "Open this on your computer", p: "AFTERIMAGE runs on a Mac or a Windows PC, so here are the installers. The first 14 days are free with every feature. No card, no account.", mac: "Download for Mac", win: "Download for Windows", r: "Mac: Apple silicon (M1 or later). Windows: 10 or 11, 64-bit.", w: "You get this mail because this address was typed in at nen-audio.com. If it wasn't you, ignore it. Nothing else will come." , n: "You also asked for news. Reply \"stop\" any time and we'll take you off the list." },
@@ -26,8 +26,10 @@ module.exports = async (req, res) => {
   try {
     const r = await fetch("https://api.resend.com/emails", { method: "POST", headers: H, body: JSON.stringify({ from: "NEN AUDIO <hello@send.nen-audio.com>", reply_to: "contact@nen-audio.com", to: [email], subject: t.s, html, text }) });
     if (!r.ok) { console.error("resend", r.status); return out(502, { ok: false, why: "send" }); }
-    const aud = process.env.RESEND_AUDIENCE_ID;
-    if (b.news === true && aud) await fetch(`https://api.resend.com/audiences/${aud}/contacts`, { method: "POST", headers: H, body: JSON.stringify({ email, unsubscribed: false }) }).catch(() => {});
+    if (b.news === true) {
+      const c = await fetch("https://api.resend.com/contacts", { method: "POST", headers: H, body: JSON.stringify({ email, unsubscribed: false }) }).catch(() => null);
+      if (!c || !c.ok) console.error("contact", c ? c.status : "net");
+    }
     return out(200, { ok: true });
   } catch (e) { console.error("trial", e.message); return out(502, { ok: false, why: "send" }); }
 };
