@@ -575,6 +575,14 @@ html,body{transition:background-color 320ms ease}
 @media (max-width:1000px){.cs-top{grid-template-columns:1fr}.cs-finder{max-width:340px}}
 @media (max-width:640px){.cs-clips li{flex-basis:88%}}
 @media (prefers-reduced-motion:reduce){.cs-word.play i,.m4l-word.play i,.chain.play li{animation:none}}
+/* cover art (same pictures as the Gumroad and KVR covers): home doors and the closing buy band */
+.door.art,.door.art:hover{background:#0a0909 var(--art) center/cover no-repeat;color:#fff;min-height:300px;position:relative;isolation:isolate;overflow:hidden}
+.door.art::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(6,5,5,.35),rgba(6,5,5,0) 30%,rgba(6,5,5,.88) 72%)}
+.door.art .dk{color:#fff}:lang(ko) .door b{word-break:keep-all}.door.art .dd{color:#dcd9d3}
+.ai-end.art{background:#060505 var(--art) right center/cover no-repeat;color:#fff;min-height:clamp(300px,34vw,460px);flex-direction:column;align-items:flex-start;justify-content:flex-end}
+.ai-end.art .soft{color:#dcd9d3}
+@media (min-width:861px){.w-cs .ai-end.art,#v-cs .ai-end.art{justify-content:flex-start}}
+@media (max-width:860px){.door.art{min-height:250px}:lang(ko) .door b{font-size:24px}.door.art::before{background:rgba(6,5,5,.55)}.ai-end.art{min-height:460px;background-image:linear-gradient(rgba(6,5,5,0) 35%,rgba(6,5,5,.9) 72%),var(--art);background-position:center,72% center}}
 </style>
 <script src="/promo.js?v=2"></script>
 <script src="/xmas.js?v=1"></script>
@@ -620,8 +628,8 @@ html,body{transition:background-color 320ms ease}
   <div class="h3a"><span class="h3sale" id="hsale" hidden><b class="num" id="hs-p">−20%</b> <span id="hs-l">Black Friday</span> · <span id="hs-u"></span><span class="sr" id="hs-line"></span></span></div>
   <div class="doors">
     <a class="door" href="/m4l"><span class="dk">M4L</span><span><b data-i18n="d.m4l">10 devices</b><span class="dd" data-i18n="d.m4ld">Seven to buy, three free. For Ableton Live 12 with Max for Live.</span></span></a>
-    <a class="door w-util" href="/afterimage"><span class="dk">AFTERIMAGE</span><span><b data-i18n="d.aib">Meter and visualizer</b><span class="dd" data-i18n="d.aid">Meters and a visualizer for Mac and Windows. $29 at launch.</span></span></a>
-    <a class="door w-cs" href="/collect-sort"><span class="dk">Collect &amp; Sort</span><span><b data-i18n="d.csb">One project per song</b><span class="dd" data-i18n="d.csd">A Mac app for your Live projects folder. Ableton Live 12. $24.</span></span></a>
+    <a class="door w-util art" style="--art:url(/img/art/afterimage-door.jpg)" href="/afterimage"><span class="dk">AFTERIMAGE</span><span><b data-i18n="d.aib">Meter and visualizer</b><span class="dd" data-i18n="d.aid">Meters and a visualizer for Mac and Windows. $29 at launch.</span></span></a>
+    <a class="door w-cs art" style="--art:url(/img/art/collect-sort-door.jpg)" href="/collect-sort"><span class="dk">Collect &amp; Sort</span><span><b data-i18n="d.csb">One project per song</b><span class="dd" data-i18n="d.csd">A Mac app for your Live projects folder. Ableton Live 12. $24.</span></span></a>
     <a class="door w-vp" href="/plug-ins/vocal-prep"><span class="dk">Plug-ins · VST3 · AU</span><span><b>Vocal Prep</b><span class="dd" data-i18n="d.vpd">Silence and breaths on every vocal track, in one playthrough. Any DAW. $29 at launch.</span></span></a>
   </div>
 </header>
@@ -1099,6 +1107,13 @@ html,body{transition:background-color 320ms ease}
       <li><span class="rl">LICENCE</span><span class="rt"><b data-i18n="cs.lict">On first launch the app asks for the license key from your Gumroad receipt.</b><span class="rf" data-i18n="cs.licd">Activation sends only the key to Gumroad, once; after that the app works offline. One key covers up to 5 activations (your Macs and reinstalls). Remove it from a Mac in Settings › License.</span></span></li>
     </ul>
   </section>
+
+  <section class="sec ai-sec" aria-label="Buy">
+    <div class="ai-end art" style="--art:url(/img/art/collect-sort.jpg)">
+      <h2 class="h2">Collect &amp; Sort <span class="soft num">$24</span></h2>
+      <a class="btn press" style="background:#fff;color:#141412" href="https://nodnxd.gumroad.com/l/collectsort" target="_blank" rel="noopener" data-i18n="ai.buy">Buy on Gumroad</a>
+    </div>
+  </section>
   </div>
 
   <div class="view" id="v-util" hidden>
@@ -1269,7 +1284,7 @@ html,body{transition:background-color 320ms ease}
   </section>
 
   <section class="sec ai-sec" aria-label="Buy">
-    <div class="ai-end">
+    <div class="ai-end art" style="--art:url(/img/art/afterimage.jpg)">
       <h2 class="h2">AFTERIMAGE <span class="soft num"><s>$39</s> $29 · <span data-i18n="ai.launch">launch price</span></span></h2>
       <div class="ai-buy" style="margin:0">
         <a class="btn pri press" id="ai-buy2" href="#" target="_blank" rel="noopener" hidden data-i18n="ai.buy">Buy on Gumroad</a>
