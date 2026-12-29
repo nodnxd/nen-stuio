@@ -166,7 +166,7 @@ const DEVICES = [
   { id:"stripsilence", name:"Strip Silence", ver:"v1.8.1",   price:"$19", badge:"up",  url:SITE+"/strip-silence" },
   { id:"stripsilencepro", name:"Strip Silence Pro", ver:"v1.0.1", price:"$29", badge:"new", url:SITE+"/strip-silence-pro", sideOnly:true },
   { id:"drumslicer", name:"Drum Slicer",   ver:"v1.5.0", price:"$29", badge:"up",  url:SITE+"/drum-slicer" },
-  { id:"elsewhere", name:"Elsewhere",     ver:"v1.0.1",   price:"$29", badge:"",    url:SITE+"/elsewhere" },
+  { id:"elsewhere", name:"Elsewhere",     ver:"v2.0.0",   price:"$29", badge:"",    url:SITE+"/elsewhere" },
   { id:"elsewhen", name:"Elsewhen",      ver:"v1.1", price:"$19", badge:"new", url:SITE+"/elsewhen" },
   { id:"nametag", name:"Name Tag",      ver:"v1.4.1", price:SALE_OVER ? "$12" : "$8.40", badge:"new", url:SALE_OVER ? SITE+"/name-tag" : GR+"/nametag/NAMETAG30", sideOnly:true }   // 칸이 하나인 옛 HUB에선 높이가 넘쳐서 SIDE일 때만
 ];
@@ -182,12 +182,12 @@ const SIDE = /[?&]side=2/.test(location.search);
 const PRODUCTS = [
   { id:"complete", name:"NEN Complete", price:"$79", ver:"5 devices · save $46", hero:SIDE,
     tag:{ en:"New bundle", ko:"새 번들", ja:"新バンドル" },
-    url:GR+"/complete", img:"../img/bundle/complete.jpg?v=3",
+    url:GR+"/complete", img:"../img/bundle/complete.jpg?v=4",
     desc:{ en:"5 devices in one bundle. Save $46.",
            ko:"디바이스 5개를 한 번에. $46 할인.",
            ja:"5つのデバイスをひとつに。$46お得。" } },
   { id:"spacetime", name:"Space & Time", price:"$39",
-    url:GR+"/spacetime", img:"../img/bundle/spacetime.jpg?v=3",
+    url:GR+"/spacetime", img:"../img/bundle/spacetime.jpg?v=4",
     desc:{ en:"Elsewhere + Elsewhen. Save $9.",
            ko:"Elsewhere + Elsewhen. $9 할인.",
            ja:"Elsewhere + Elsewhen。$9お得。" } },
