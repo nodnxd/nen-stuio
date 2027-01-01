@@ -1,4 +1,7 @@
 {
+  "redirects": [
+    { "source": "/plug-ins/vocal-prep", "destination": "/plug-ins/dry-run", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/(.*)", "destination": "/index.html" }
   ]
