@@ -109,6 +109,8 @@
   :root.d.light .badge.new{background:#BDBCB7}
   :root.d .logo{background:var(--amber);color:#161616}
   :root.d .all{background:var(--card);border-color:var(--card)}
+  /* side panel inside HUB is 400 x 732: nine devices fit without scrolling */
+  .side .mini{padding-top:2.4px;padding-bottom:2.4px}.side .item{padding-top:5px;padding-bottom:5px}
 </style>
 <script>if(/[?&]look=d/.test(location.search))document.documentElement.classList.add("d");</script>
 <script>if(/[?&]theme=light/.test(location.search))document.documentElement.classList.add("light");</script>
@@ -164,11 +166,13 @@ const SALE_OVER = Date.now() > Date.parse("2026-12-07T23:59:59+09:00");   // Nam
 const DEVICES = [
   { id:"setmonitor", name:"Set Monitor",   ver:"v4.13",  price:"$29", badge:"up",  url:SITE+"/set-monitor" },
   { id:"stripsilence", name:"Strip Silence", ver:"v1.8.1",   price:"$19", badge:"up",  url:SITE+"/strip-silence" },
-  { id:"stripsilencepro", name:"Strip Silence Pro", ver:"v1.0.1", price:"$29", badge:"new", url:SITE+"/strip-silence-pro", sideOnly:true },
+  { id:"stripsilencepro", name:"Strip Silence Pro", ver:"v1.0.1", price:"$29", badge:"", url:SITE+"/strip-silence-pro", sideOnly:true },
   { id:"drumslicer", name:"Drum Slicer",   ver:"v1.5.0", price:"$29", badge:"up",  url:SITE+"/drum-slicer" },
   { id:"elsewhere", name:"Elsewhere",     ver:"v2.0.0",   price:"$29", badge:"",    url:SITE+"/elsewhere" },
   { id:"elsewhen", name:"Elsewhen",      ver:"v2.1.0", price:"$19", badge:"up", url:SITE+"/elsewhen" },
-  { id:"nametag", name:"Name Tag",      ver:"v1.4.1", price:SALE_OVER ? "$12" : "$8.40", badge:"new", url:SALE_OVER ? SITE+"/name-tag" : GR+"/nametag/NAMETAG30", sideOnly:true }   // 칸이 하나인 옛 HUB에선 높이가 넘쳐서 SIDE일 때만
+  { id:"videofloat", name:"Video Float", ver:"v1.9.0", price:"$19", badge:"new", url:SITE+"/video-float", sideOnly:true },
+  { id:"nametag", name:"Name Tag",      ver:"v1.4.1", price:SALE_OVER ? "$12" : "$8.40", badge:"", url:SALE_OVER ? SITE+"/name-tag" : GR+"/nametag/NAMETAG30", sideOnly:true },
+  { id:"dryrun", name:"Dry Run", ver:"VST3 · AU", price:"$29", badge:"new", url:"https://nen-stuio.vercel.app/plug-ins/dry-run", sideOnly:true }   // 칸이 하나인 옛 HUB에선 높이가 넘쳐서 SIDE일 때만
 ];
 /* 맨 위 큰 칸: 곧 나올 제품 (없으면 SOON = null → NEN Complete 대신 hero 쓰려면 PRODUCTS에 hero:true) */
 const SOON = { name:"AFTERIMAGE", price:"$29", was:"$39", url:GR+"/afterimage",
@@ -179,6 +183,7 @@ const SOON = { name:"AFTERIMAGE", price:"$29", was:"$39", url:GR+"/afterimage",
          ja:"コンピュータで鳴るすべての音のメーターとビジュアライザー。" } };
 /* HUB 1.6.3+는 오른쪽에 광고 칸(ad.html)을 따로 띄우고 주소에 side=2를 붙임 → 여기서는 Name Tag 칸을 빼고 NEN Complete를 위로 */
 const SIDE = /[?&]side=2/.test(location.search);
+if (SIDE) document.documentElement.classList.add("side");
 const PRODUCTS = [
   { id:"complete", name:"NEN Complete", price:"$79", ver:"5 devices · save $46", hero:SIDE,
     tag:{ en:"New bundle", ko:"새 번들", ja:"新バンドル" },

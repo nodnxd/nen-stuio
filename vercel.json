@@ -1,4 +1,8 @@
 {
+  "buildCommand": "node build.js",
+  "installCommand": "",
+  "framework": null,
+  "outputDirectory": ".",
   "redirects": [
     {
       "source": "/plug-ins/vocal-prep",
@@ -7,6 +11,110 @@
     }
   ],
   "rewrites": [
+    {
+      "source": "/m4l",
+      "destination": "/p/m4l.html"
+    },
+    {
+      "source": "/m4l/",
+      "destination": "/p/m4l.html"
+    },
+    {
+      "source": "/plug-ins/m4l",
+      "destination": "/p/m4l.html"
+    },
+    {
+      "source": "/plug-ins/m4l/",
+      "destination": "/p/m4l.html"
+    },
+    {
+      "source": "/m4l/:d(set-monitor|strip-silence|strip-silence-pro|drum-slicer|elsewhere|elsewhen|video-float|name-tag|hub|deliver|set-monitor-lite|space-time|cut-slice|complete)",
+      "destination": "/p/m4l-:d.html"
+    },
+    {
+      "source": "/m4l/:d(set-monitor|strip-silence|strip-silence-pro|drum-slicer|elsewhere|elsewhen|video-float|name-tag|hub|deliver|set-monitor-lite|space-time|cut-slice|complete)/",
+      "destination": "/p/m4l-:d.html"
+    },
+    {
+      "source": "/plug-ins/m4l/:d(set-monitor|strip-silence|strip-silence-pro|drum-slicer|elsewhere|elsewhen|video-float|name-tag|hub|deliver|set-monitor-lite|space-time|cut-slice|complete)",
+      "destination": "/p/m4l-:d.html"
+    },
+    {
+      "source": "/plug-ins/m4l/:d(set-monitor|strip-silence|strip-silence-pro|drum-slicer|elsewhere|elsewhen|video-float|name-tag|hub|deliver|set-monitor-lite|space-time|cut-slice|complete)/",
+      "destination": "/p/m4l-:d.html"
+    },
+    {
+      "source": "/plug-ins",
+      "destination": "/p/dry-run.html"
+    },
+    {
+      "source": "/plug-ins/",
+      "destination": "/p/dry-run.html"
+    },
+    {
+      "source": "/plug-ins/dry-run",
+      "destination": "/p/dry-run.html"
+    },
+    {
+      "source": "/plug-ins/dry-run/",
+      "destination": "/p/dry-run.html"
+    },
+    {
+      "source": "/afterimage",
+      "destination": "/p/afterimage.html"
+    },
+    {
+      "source": "/afterimage/",
+      "destination": "/p/afterimage.html"
+    },
+    {
+      "source": "/utility",
+      "destination": "/p/afterimage.html"
+    },
+    {
+      "source": "/utility/",
+      "destination": "/p/afterimage.html"
+    },
+    {
+      "source": "/utility/afterimage",
+      "destination": "/p/afterimage.html"
+    },
+    {
+      "source": "/utility/afterimage/",
+      "destination": "/p/afterimage.html"
+    },
+    {
+      "source": "/plug-in",
+      "destination": "/p/afterimage.html"
+    },
+    {
+      "source": "/plug-in/",
+      "destination": "/p/afterimage.html"
+    },
+    {
+      "source": "/collect-sort",
+      "destination": "/p/collect-sort.html"
+    },
+    {
+      "source": "/collect-sort/",
+      "destination": "/p/collect-sort.html"
+    },
+    {
+      "source": "/collect-and-sort",
+      "destination": "/p/collect-sort.html"
+    },
+    {
+      "source": "/collect-and-sort/",
+      "destination": "/p/collect-sort.html"
+    },
+    {
+      "source": "/support",
+      "destination": "/p/support.html"
+    },
+    {
+      "source": "/support/",
+      "destination": "/p/support.html"
+    },
     {
       "source": "/(m4l|plug-ins|plug-in|utility|afterimage|collect-sort|collect-and-sort|support)",
       "destination": "/index.html"
