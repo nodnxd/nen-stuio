@@ -1,8 +1,19 @@
 {
   "redirects": [
-    { "source": "/plug-ins/vocal-prep", "destination": "/plug-ins/dry-run", "permanent": true }
+    {
+      "source": "/plug-ins/vocal-prep",
+      "destination": "/plug-ins/dry-run",
+      "permanent": true
+    }
   ],
   "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+    {
+      "source": "/(m4l|plug-ins|plug-in|utility|afterimage|collect-sort|collect-and-sort|support)",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/(m4l|plug-ins|utility)/:path*",
+      "destination": "/index.html"
+    }
   ]
 }
